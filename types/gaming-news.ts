@@ -7,4 +7,6 @@ export type GamingNewsArticle = {
   href: string;
   /** Image URLs parsed from Steam news HTML / BBCode when present. */
   imageGallery?: string[];
+  /** Steam app this news item belongs to (GetNewsForApp); used for header fallback art. */
+  steamAppId?: number;
 };

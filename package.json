@@ -6,7 +6,9 @@
     "lib": "lib"
   },
   "scripts": {
+    "predev": "node ./scripts/check-node-version.mjs",
     "dev": "next dev",
+    "prebuild": "node ./scripts/check-node-version.mjs",
     "build": "next build",
     "start": "next start",
     "cerebras:example": "node --no-deprecation --import tsx --env-file=.env ./scripts/cerebras-example.ts",
@@ -19,7 +21,7 @@
   "private": true,
   "packageManager": "pnpm@10.28.2",
   "engines": {
-    "node": "22.x"
+    "node": ">=20.9.0 <23"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

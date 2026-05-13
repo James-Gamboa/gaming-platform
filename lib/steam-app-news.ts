@@ -46,6 +46,20 @@ const normalizeMediaUrl = (raw: string): string | null => {
   return null;
 };
 
+const extractUrlsFromPlaintext = (text: string): string[] => {
+  const found: string[] = [];
+  const re =
+    /\b(https?:\/\/[^\s<>"']+\.(?:jpg|jpeg|png|webp|gif))(?:\?[^\s<>"']*)?\b/gi;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text)) !== null && found.length < 12) {
+    const n = normalizeMediaUrl(m[1]);
+    if (n) {
+      found.push(n);
+    }
+  }
+  return found;
+};
+
 const extractImageGalleryFromContents = (contents: string): string[] => {
   const found: string[] = [];
   const push = (candidate: string) => {
@@ -64,6 +78,13 @@ const extractImageGalleryFromContents = (contents: string): string[] => {
   const bbImg = /\[img\]([^\]]+?)\[\/img\]/gi;
   while ((m = bbImg.exec(contents)) !== null && found.length < 12) {
     push(m[1]);
+  }
+
+  for (const u of extractUrlsFromPlaintext(contents)) {
+    if (found.length >= 12) {
+      break;
+    }
+    push(u);
   }
 
   return [...new Set(found)];
@@ -107,6 +128,7 @@ export const fetchSteamAppNewsArticles = async (params: {
         sourceLabel: item.feedlabel || item.feedname || "Steam",
         publishedAt: new Date(item.date * 1000).toISOString(),
         href: item.url,
+        steamAppId: appId,
         ...(gallery.length > 0 ? { imageGallery: gallery } : {}),
       };
     });

@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Input } from "@/components/ui/input";
 import { buildNewsPath } from "@/lib/home-nav";
+import { getArticleImageGalleryUrls } from "@/lib/gaming-news-images";
 import { cn } from "@/lib/utils";
 import type { GamingNewsArticle } from "@/types/gaming-news";
 import type { Locale } from "@/lang/locales";
@@ -55,9 +56,6 @@ const buildNewsQueryString = (params: Record<string, string | undefined>) => {
   return s.length > 0 ? `?${s}` : "";
 };
 
-const articleCarouselImages = (article: GamingNewsArticle): string[] =>
-  article.imageGallery?.filter((u) => u && u.length > 0) ?? [];
-
 export const NewsPageTemplate = ({
   locale,
   messages,
@@ -73,12 +71,15 @@ export const NewsPageTemplate = ({
   const brandMark = <JamesXpMark className="size-9 sm:size-10" />;
   const base = buildNewsPath(locale);
 
-  const featuredImages =
-    featured && featured.imageGallery && featured.imageGallery.length > 0
-      ? featured.imageGallery
-      : featured && railGames[0]
-        ? [railGames[0].coverSrc]
-        : [];
+  const featuredImages = featured
+    ? (() => {
+        const urls = getArticleImageGalleryUrls(featured);
+        if (urls.length > 0) {
+          return urls;
+        }
+        return railGames[0] ? [railGames[0].coverSrc] : [];
+      })()
+    : [];
 
   const chip = (key: "all" | "updates" | "community", label: string) => {
     const nextQs = buildNewsQueryString({
@@ -294,7 +295,7 @@ export const NewsPageTemplate = ({
                   <li key={article.id}>
                     <article className="flex h-full flex-col overflow-hidden rounded-[20px] border border-[var(--color-border)]/40 bg-[var(--color-surface-elevated)]/90 shadow-[var(--shadow-card)] transition-transform duration-200 hover:-translate-y-0.5">
                       <MiniImageCarousel
-                        images={articleCarouselImages(article)}
+                        images={getArticleImageGalleryUrls(article)}
                         alt={article.title}
                         sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
                       />

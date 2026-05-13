@@ -12,6 +12,8 @@ const steamImageHosts = [
   "media.steampowered.com",
   "store.steampowered.com",
   "clan.fastly.steamstatic.com",
+  "clan.akamai.steamstatic.com",
+  "clan.cloudflare.steamstatic.com",
 ];
 
 const nextConfig = {

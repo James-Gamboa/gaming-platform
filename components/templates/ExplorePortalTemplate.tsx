@@ -3,7 +3,6 @@ import { Suspense } from "react";
 
 import { JamesXpMark } from "@/components/atoms/svg/JamesXpMark";
 import { HomeStage } from "@/components/atoms/home/HomeStage";
-import { ExploreDeskToolbar, type ExploreDeskOption } from "@/components/molecules/explore/ExploreDeskToolbar";
 import { HomeFooter } from "@/components/organisms/home/HomeFooter";
 import { HomeHeader } from "@/components/organisms/home/HomeHeader";
 import { HubGamesFeed } from "@/components/organisms/hub/HubGamesFeed";
@@ -22,19 +21,6 @@ export type ExplorePortalTemplateProps = {
   desk: ExploreDesk;
 };
 
-const deskOptions = (
-  messages: Awaited<ReturnType<typeof getMessages>>,
-): ExploreDeskOption[] => {
-  const d = messages.explore.desks;
-  return [
-    { value: "trends", label: d.trends.label },
-    { value: "esports", label: d.esports.label },
-    { value: "top-games", label: d["top-games"].label },
-    { value: "new-releases", label: d["new-releases"].label },
-    { value: "community", label: d.community.label },
-  ];
-};
-
 export const ExplorePortalTemplate = ({
   locale,
   messages,
@@ -51,34 +37,25 @@ export const ExplorePortalTemplate = ({
       <main className="w-full">
         <section className="border-b border-[var(--color-border)]/25 bg-[var(--color-overlay-dark-medium)] py-12 sm:py-16">
           <HomeStage>
-            <div className="flex w-full flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
-              <div className="max-w-3xl space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--color-text-accent)]">
-                  {explore.pageEyebrow}
-                </p>
-                <h1 className="font-[family-name:var(--font-family-sans)] text-3xl font-bold leading-tight sm:text-4xl">
-                  {deskMeta.title}
-                </h1>
-                <p className="text-base leading-relaxed text-[var(--color-text-primary)]/90 sm:text-lg">
-                  {deskMeta.intro}
-                </p>
-                <Link
-                  href={buildHomeNavHref(locale, "top")}
-                  className={cn(
-                    buttonVariants({ variant: "default", size: "lg" }),
-                    "inline-flex h-11 rounded-full border-0 bg-[var(--color-brand-primary)] px-8 text-[var(--color-text-primary)] hover:bg-[var(--color-brand-accent)]",
-                  )}
-                >
-                  {explore.ctaHome}
-                </Link>
-              </div>
-              <ExploreDeskToolbar
-                locale={locale}
-                currentDesk={desk}
-                options={deskOptions(messages)}
-                filterLabel={explore.filterLabel}
-                ariaLabel={explore.filterAria}
-              />
+            <div className="max-w-3xl space-y-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--color-text-accent)]">
+                {explore.pageEyebrow}
+              </p>
+              <h1 className="font-[family-name:var(--font-family-sans)] text-3xl font-bold leading-tight sm:text-4xl">
+                {deskMeta.title}
+              </h1>
+              <p className="text-base leading-relaxed text-[var(--color-text-primary)]/90 sm:text-lg">
+                {deskMeta.intro}
+              </p>
+              <Link
+                href={buildHomeNavHref(locale, "top")}
+                className={cn(
+                  buttonVariants({ variant: "default", size: "lg" }),
+                  "inline-flex h-11 rounded-full border-0 bg-[var(--color-brand-primary)] px-8 text-[var(--color-text-primary)] hover:bg-[var(--color-brand-accent)]",
+                )}
+              >
+                {explore.ctaHome}
+              </Link>
             </div>
           </HomeStage>
         </section>

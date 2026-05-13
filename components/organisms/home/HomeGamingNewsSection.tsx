@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { homeStageClassName } from "@/constants/home-layout";
 import { MiniImageCarousel } from "@/components/molecules/media/MiniImageCarousel";
+import { getArticleImageGalleryUrls } from "@/lib/gaming-news-images";
 import { cn } from "@/lib/utils";
 import type { GamingNewsArticle } from "@/types/gaming-news";
 import type { Locale } from "@/lang/locales";
@@ -36,9 +37,6 @@ const formatDate = (iso: string, locale: Locale) => {
     dateStyle: "medium",
   }).format(date);
 };
-
-const articleCarouselImages = (article: GamingNewsArticle): string[] =>
-  article.imageGallery?.filter((u) => u && u.length > 0) ?? [];
 
 export const HomeGamingNewsSection = ({
   locale,
@@ -83,7 +81,7 @@ export const HomeGamingNewsSection = ({
               <li key={article.id}>
                 <article className="flex h-full flex-col overflow-hidden rounded-[20px] border border-[var(--color-border)]/40 bg-[var(--color-surface-elevated)]/90 shadow-[var(--shadow-card)] transition-transform duration-200 hover:-translate-y-0.5">
                   <MiniImageCarousel
-                    images={articleCarouselImages(article)}
+                    images={getArticleImageGalleryUrls(article)}
                     alt={article.title}
                     sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
                   />
