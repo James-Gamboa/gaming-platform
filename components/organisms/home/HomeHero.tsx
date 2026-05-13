@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { HomeStage } from "@/components/atoms/home/HomeStage";
 import { BRAND_MEDIA } from "@/constants/brand-media";
-import { buildNewsPath, buildTrendingHubPath } from "@/lib/home-nav";
+import { buildExplorePath, buildNewsPath } from "@/lib/home-nav";
 import { fetchRawgGames } from "@/lib/rawg/rawg-fetch";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lang/locales";
@@ -104,7 +104,7 @@ export const HomeHero = async ({ locale, copy, className }: HomeHeroProps) => {
                 {copy.ctaPrimary}
               </Link>
               <Link
-                href={buildTrendingHubPath(locale)}
+                href={buildExplorePath(locale, "trends")}
                 aria-label={copy.a11y.ctaSecondary}
                 className="inline-flex min-h-12 min-w-[180px] items-center justify-center rounded-full border border-[var(--color-border)]/60 bg-[var(--color-surface-glass)]/80 px-7 text-sm font-semibold text-[var(--color-text-primary)] backdrop-blur-sm transition-colors hover:border-[var(--color-brand-primary)]/50 hover:text-[var(--color-text-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] sm:text-base"
               >

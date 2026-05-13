@@ -7,6 +7,7 @@ import {
   LOCALE_REQUEST_HEADER,
   parseLocaleParam,
 } from "@/lang/locales";
+import { getSiteUrl } from "@/lib/site-url";
 
 import "../styles/globals.css";
 import { Geist } from "next/font/google";
@@ -16,12 +17,14 @@ import { cn } from "@/lib/utils";
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
+  metadataBase: getSiteUrl(),
   title: {
-    default: "JamesXP — Gaming news & trends",
+    default: "Home",
     template: "%s | JamesXP",
   },
   description:
     "JamesXP is James’ independent gaming news desk — headlines, RAWG charts, and esports energy.",
+  applicationName: "JamesXP",
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/icon.svg", type: "image/svg+xml" }],

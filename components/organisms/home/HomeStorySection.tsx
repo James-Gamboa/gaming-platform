@@ -18,7 +18,7 @@ export const HomeStorySection = ({
 }: HomeStorySectionProps) => {
   return (
     <section
-      id="about"
+      id="editorial"
       className={cn("w-full pb-12 sm:pb-16 lg:pb-20", className)}
     >
       <HomeStage>

@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { NewsPageTemplate } from "@/components/templates/NewsPageTemplate";
 import { getMessages } from "@/lang/getMessages";
 import { parseLocaleParam } from "@/lang/locales";
+import { buildRouteMetadata } from "@/lib/metadata/build-route-metadata";
 import {
   filterNewsArticles,
   parseNewsCategory,
@@ -49,6 +51,23 @@ const mapRailGames = (
 type NewsPageProps = {
   params: Promise<{ locale: string }>;
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
+};
+
+export const generateMetadata = async ({
+  params,
+}: NewsPageProps): Promise<Metadata> => {
+  const { locale: raw } = await params;
+  const locale = parseLocaleParam(raw);
+  if (!locale) {
+    return { title: "JamesXP" };
+  }
+  const messages = await getMessages(locale);
+  return buildRouteMetadata({
+    locale,
+    path: `/${locale}/news`,
+    title: messages.seo.pages.news.title,
+    description: messages.seo.pages.news.description,
+  });
 };
 
 const NewsPage = async ({ params, searchParams }: NewsPageProps) => {

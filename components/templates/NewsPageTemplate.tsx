@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { JamesXpMark } from "@/components/atoms/svg/JamesXpMark";
 import { HomeStage } from "@/components/atoms/home/HomeStage";
+import { MiniImageCarousel } from "@/components/molecules/media/MiniImageCarousel";
 import { HomeFooter } from "@/components/organisms/home/HomeFooter";
 import { HomeHeader } from "@/components/organisms/home/HomeHeader";
 import { Button } from "@/components/ui/button";
@@ -54,6 +55,9 @@ const buildNewsQueryString = (params: Record<string, string | undefined>) => {
   return s.length > 0 ? `?${s}` : "";
 };
 
+const articleCarouselImages = (article: GamingNewsArticle): string[] =>
+  article.imageGallery?.filter((u) => u && u.length > 0) ?? [];
+
 export const NewsPageTemplate = ({
   locale,
   messages,
@@ -68,6 +72,13 @@ export const NewsPageTemplate = ({
   const { news, common, home } = messages;
   const brandMark = <JamesXpMark className="size-9 sm:size-10" />;
   const base = buildNewsPath(locale);
+
+  const featuredImages =
+    featured && featured.imageGallery && featured.imageGallery.length > 0
+      ? featured.imageGallery
+      : featured && railGames[0]
+        ? [railGames[0].coverSrc]
+        : [];
 
   const chip = (key: "all" | "updates" | "community", label: string) => {
     const nextQs = buildNewsQueryString({
@@ -163,22 +174,20 @@ export const NewsPageTemplate = ({
           >
             <HomeStage>
               <article className="grid gap-8 overflow-hidden rounded-[24px] border border-[var(--color-border)]/40 bg-[var(--color-surface-elevated)]/80 shadow-[var(--shadow-card)] lg:grid-cols-[1.1fr_0.9fr]">
-                <div className="relative min-h-[280px] w-full bg-[var(--color-background-surface)]">
-                  {railGames[0] ? (
-                    <Image
-                      src={railGames[0].coverSrc}
+                <div className="relative min-h-[280px] w-full overflow-hidden bg-[var(--color-background-surface)]">
+                  <div className="relative z-20 min-h-[280px] w-full">
+                    <MiniImageCarousel
+                      images={featuredImages}
                       alt={featured.title}
-                      fill
-                      className="object-cover"
+                      aspectClassName="min-h-[280px] aspect-[16/10]"
                       sizes="(max-width: 1024px) 100vw, 50vw"
-                      priority
                     />
-                  ) : null}
+                  </div>
                   <div
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
+                    className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
                     aria-hidden
                   />
-                  <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                  <div className="absolute inset-x-0 bottom-0 z-20 p-6 sm:p-8">
                     <p className="text-xs font-semibold uppercase tracking-wide text-[var(--color-text-accent)]">
                       {news.featuredEyebrow}
                     </p>
@@ -283,27 +292,34 @@ export const NewsPageTemplate = ({
               <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 xl:gap-6">
                 {articles.map((article) => (
                   <li key={article.id}>
-                    <article className="flex h-full flex-col rounded-[20px] border border-[var(--color-border)]/40 bg-[var(--color-surface-elevated)]/90 p-5 shadow-[var(--shadow-card)] transition-transform duration-200 hover:-translate-y-0.5">
-                      <p className="text-xs font-medium uppercase tracking-wide text-[var(--color-text-accent)]">
-                        {article.sourceLabel}
-                      </p>
-                      <h3 className="mt-2 line-clamp-2 text-lg font-semibold leading-snug text-[var(--color-text-primary)]">
-                        {article.title}
-                      </h3>
-                      <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[var(--color-text-primary)]/85">
-                        {article.excerpt}
-                      </p>
-                      <p className="mt-3 text-xs text-[var(--color-text-muted)]">
-                        {formatDate(article.publishedAt, locale)}
-                      </p>
-                      <Link
-                        href={article.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[var(--color-text-accent)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]"
-                      >
-                        {home.gamingNews.readMore}
-                      </Link>
+                    <article className="flex h-full flex-col overflow-hidden rounded-[20px] border border-[var(--color-border)]/40 bg-[var(--color-surface-elevated)]/90 shadow-[var(--shadow-card)] transition-transform duration-200 hover:-translate-y-0.5">
+                      <MiniImageCarousel
+                        images={articleCarouselImages(article)}
+                        alt={article.title}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                      />
+                      <div className="flex flex-1 flex-col p-5">
+                        <p className="text-xs font-medium uppercase tracking-wide text-[var(--color-text-accent)]">
+                          {article.sourceLabel}
+                        </p>
+                        <h3 className="mt-2 line-clamp-2 text-lg font-semibold leading-snug text-[var(--color-text-primary)]">
+                          {article.title}
+                        </h3>
+                        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[var(--color-text-primary)]/85">
+                          {article.excerpt}
+                        </p>
+                        <p className="mt-3 text-xs text-[var(--color-text-muted)]">
+                          {formatDate(article.publishedAt, locale)}
+                        </p>
+                        <Link
+                          href={article.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[var(--color-text-accent)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]"
+                        >
+                          {home.gamingNews.readMore}
+                        </Link>
+                      </div>
                     </article>
                   </li>
                 ))}
@@ -368,7 +384,7 @@ export const NewsPageTemplate = ({
         brandName={common.appName}
         brandMark={brandMark}
         copy={{
-          aboutTitle: home.footer.aboutTitle,
+          linksColumnTitle: home.footer.linksColumnTitle,
           aboutBody: home.footer.aboutBody,
           midBody: home.footer.midBody,
           contactTitle: home.footer.contactTitle,

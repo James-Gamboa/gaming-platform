@@ -8,6 +8,18 @@
       "languageSwitchTo": "Switch language to"
     }
   },
+  "seo": {
+    "pages": {
+      "home": {
+        "title": "Home",
+        "description": "JamesXP — independent gaming news, Steam wires, RAWG charts, and esports energy."
+      },
+      "news": {
+        "title": "News",
+        "description": "Steam patch wires, RAWG rails, and a modern news desk layout."
+      }
+    }
+  },
   "home": {
     "meta": {
       "title": "JamesXP — Gaming news, trends & releases",
@@ -15,16 +27,15 @@
     },
     "nav": {
       "home": "Home",
-      "about": "About",
       "news": "News",
-      "trending": "Trending",
-      "reviews": "Reviews",
-      "upcoming": "Upcoming",
-      "esports": "Esports",
-      "guides": "Guides",
-      "topGames": "Top games",
-      "releases": "Releases",
-      "community": "Community",
+      "discover": "Discover",
+      "discoverDesks": {
+        "trends": "Trends",
+        "esports": "Esports",
+        "topGames": "Top games",
+        "newReleases": "New releases",
+        "community": "Community"
+      },
       "more": "More",
       "contactCta": "Tip us",
       "seeAll": "SEE ALL",
@@ -36,7 +47,8 @@
         "brandLink": "Go to JamesXP home",
         "contactCta": "Send a tip or contact JamesXP",
         "seeAllTrending": "See all trending games",
-        "seeAllProjects": "See all projects"
+        "seeAllProjects": "See all projects",
+        "discoverMenu": "Open discover desks menu"
       }
     },
     "hero": {
@@ -44,10 +56,10 @@
       "title": "The player’s wire — reviews, leaks-adjacent truth, and charts that refresh while you scroll",
       "description": "JamesXP is a solo-run gaming newsroom built for speed: Steam headlines, RAWG catalog pulses, and a layout that feels closer to IGN than a pitch deck.",
       "ctaPrimary": "Open the news desk",
-      "ctaSecondary": "Trending hub",
+      "ctaSecondary": "Discover desks",
       "a11y": {
         "ctaPrimary": "Open the JamesXP news desk",
-        "ctaSecondary": "Open the trending games hub",
+        "ctaSecondary": "Open discover RAWG desks",
         "heroBackdrop": "Atmospheric gaming arena photography",
         "livePicks": "Live picks from RAWG"
       }
@@ -137,7 +149,7 @@
       }
     },
     "footer": {
-      "aboutTitle": "About JamesXP",
+      "linksColumnTitle": "Navigate",
       "aboutBody": "JamesXP is an independent gaming news desk run by James — built to feel like a modern media outlet, not a services agency.",
       "midBody": "Headlines lean on Steam’s public wires, charts lean on RAWG, and the voice stays human.",
       "contactTitle": "Tip us",
@@ -145,8 +157,9 @@
       "phone": "+1 (555) 014‑2200",
       "brandHandle": "@jamesxp",
       "links": [
-        { "label": "About", "href": "#about" },
-        { "label": "News desk", "href": "/en/news" },
+        { "label": "News desk", "href": "/news" },
+        { "label": "Discover desks", "href": "/explore" },
+        { "label": "Editorial", "href": "#editorial" },
         { "label": "New releases", "href": "#new-releases" },
         { "label": "Spotlight", "href": "#showcase" },
         { "label": "Contact", "href": "#contact" }
@@ -190,6 +203,67 @@
       "featured": "Featured gaming article",
       "rail": "RAWG games rail",
       "pagination": "Pagination"
+    }
+  },
+  "explore": {
+    "pageEyebrow": "Discover",
+    "filterLabel": "Desk",
+    "filterAria": "Choose a RAWG-powered discovery desk",
+    "ctaHome": "Back to home",
+    "desks": {
+      "trends": {
+        "label": "Trends",
+        "title": "Trends",
+        "intro": "What’s gaining traction in the catalog — closest proxy to a live trending wire."
+      },
+      "esports": {
+        "label": "Esports",
+        "title": "Esports",
+        "intro": "Competitive multiplayer slice from RAWG — a bridge into LAN energy while schedules wire up."
+      },
+      "top-games": {
+        "label": "Top games",
+        "title": "Top games",
+        "intro": "Community-rated leaders — the same RAWG signal as the homepage charts, expanded for deep dives."
+      },
+      "new-releases": {
+        "label": "New releases",
+        "title": "New releases",
+        "intro": "Recently shipped titles — day-one patch hooks and review angles land here."
+      },
+      "community": {
+        "label": "Community",
+        "title": "Community",
+        "intro": "Indie momentum and community-forward picks — fertile ground for spotlights and reader votes."
+      }
+    },
+    "meta": {
+      "default": {
+        "title": "Discover",
+        "description": "Switch between RAWG-powered desks — trends, esports, top games, new releases, and community picks."
+      },
+      "desks": {
+        "trends": {
+          "title": "Trends",
+          "description": "Trending catalog pulse from RAWG — what players are booting up right now."
+        },
+        "esports": {
+          "title": "Esports",
+          "description": "Esports-adjacent multiplayer slice from RAWG with strong community ratings."
+        },
+        "top-games": {
+          "title": "Top games",
+          "description": "Top-rated games on RAWG — charts that refresh on ISR."
+        },
+        "new-releases": {
+          "title": "New releases",
+          "description": "Recently shipped games from RAWG — newest releases first."
+        },
+        "community": {
+          "title": "Community",
+          "description": "Indie-forward picks from RAWG — community and spotlight energy."
+        }
+      }
     }
   },
   "hubCommon": {

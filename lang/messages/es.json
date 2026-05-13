@@ -8,6 +8,18 @@
       "languageSwitchTo": "Cambiar idioma a"
     }
   },
+  "seo": {
+    "pages": {
+      "home": {
+        "title": "Inicio",
+        "description": "JamesXP — noticias gaming independientes, cables Steam, gráficos RAWG y energía esports."
+      },
+      "news": {
+        "title": "Noticias",
+        "description": "Cables de parches Steam, carril RAWG y sala de noticias editorial."
+      }
+    }
+  },
   "home": {
     "meta": {
       "title": "JamesXP — Noticias, tendencias y lanzamientos gaming",
@@ -15,16 +27,15 @@
     },
     "nav": {
       "home": "Inicio",
-      "about": "Nosotros",
       "news": "Noticias",
-      "trending": "Tendencias",
-      "reviews": "Análisis",
-      "upcoming": "Próximos",
-      "esports": "Esports",
-      "guides": "Guías",
-      "topGames": "Top juegos",
-      "releases": "Lanzamientos",
-      "community": "Comunidad",
+      "discover": "Descubrir",
+      "discoverDesks": {
+        "trends": "Tendencias",
+        "esports": "Esports",
+        "topGames": "Top juegos",
+        "newReleases": "Nuevos lanzamientos",
+        "community": "Comunidad"
+      },
       "more": "Más",
       "contactCta": "Contacto",
       "seeAll": "VER TODO",
@@ -36,7 +47,8 @@
         "brandLink": "Ir al inicio de JamesXP",
         "contactCta": "Enviar un aviso o contactar a JamesXP",
         "seeAllTrending": "Ver todos los juegos en tendencia",
-        "seeAllProjects": "Ver todos los proyectos"
+        "seeAllProjects": "Ver todos los proyectos",
+        "discoverMenu": "Abrir menú de escritorios Descubrir"
       }
     },
     "hero": {
@@ -44,10 +56,10 @@
       "title": "El cable del jugador — análisis, verdad sin humo y gráficos que se refrescan mientras lees",
       "description": "JamesXP es un newsroom en solitario pensado para velocidad: titulares Steam, latidos del catálogo RAWG y un layout que se siente más IGN que un deck comercial.",
       "ctaPrimary": "Abrir la sala de noticias",
-      "ctaSecondary": "Hub de tendencias",
+      "ctaSecondary": "Escritorios Descubrir",
       "a11y": {
         "ctaPrimary": "Abrir la sala de noticias de JamesXP",
-        "ctaSecondary": "Abrir el hub de juegos en tendencia",
+        "ctaSecondary": "Abrir escritorios RAWG Descubrir",
         "heroBackdrop": "Fotografía atmosférica de arena gaming",
         "livePicks": "Selección en vivo desde RAWG"
       }
@@ -137,7 +149,7 @@
       }
     },
     "footer": {
-      "aboutTitle": "Sobre JamesXP",
+      "linksColumnTitle": "Navegación",
       "aboutBody": "JamesXP es una mesa de noticias gaming independiente de James — pensada como un medio moderno, no como una agencia de servicios.",
       "midBody": "Los titulares se apoyan en cables públicos de Steam, los gráficos en RAWG y la voz sigue siendo humana.",
       "contactTitle": "Contacto",
@@ -145,8 +157,9 @@
       "phone": "+34 900 000 220",
       "brandHandle": "@jamesxp",
       "links": [
-        { "label": "Nosotros", "href": "#about" },
-        { "label": "Sala de noticias", "href": "/es/news" },
+        { "label": "Sala de noticias", "href": "/news" },
+        { "label": "Descubrir escritorios", "href": "/explore" },
+        { "label": "Editorial", "href": "#editorial" },
         { "label": "Nuevos lanzamientos", "href": "#new-releases" },
         { "label": "Spotlight", "href": "#showcase" },
         { "label": "Contacto", "href": "#contact" }
@@ -190,6 +203,67 @@
       "featured": "Artículo gaming destacado",
       "rail": "Carril de juegos RAWG",
       "pagination": "Paginación"
+    }
+  },
+  "explore": {
+    "pageEyebrow": "Descubrir",
+    "filterLabel": "Escritorio",
+    "filterAria": "Elige un escritorio de descubrimiento con RAWG",
+    "ctaHome": "Volver al inicio",
+    "desks": {
+      "trends": {
+        "label": "Tendencias",
+        "title": "Tendencias",
+        "intro": "Lo que gana tracción en el catálogo — el cable en vivo más cercano a “trending”."
+      },
+      "esports": {
+        "label": "Esports",
+        "title": "Esports",
+        "intro": "Multijugador competitivo desde RAWG — puente hacia energía LAN mientras llegan calendarios."
+      },
+      "top-games": {
+        "label": "Top juegos",
+        "title": "Top juegos",
+        "intro": "Líderes por nota de comunidad — la misma señal RAWG que en el inicio, ampliada."
+      },
+      "new-releases": {
+        "label": "Nuevos lanzamientos",
+        "title": "Nuevos lanzamientos",
+        "intro": "Salidas recientes — anclaje para parches day-one y análisis."
+      },
+      "community": {
+        "label": "Comunidad",
+        "title": "Comunidad",
+        "intro": "Impulso indie y picks con mirada comunitaria — terreno para spotlights."
+      }
+    },
+    "meta": {
+      "default": {
+        "title": "Descubrir",
+        "description": "Cambia entre escritorios RAWG: tendencias, esports, top juegos, nuevos lanzamientos y comunidad."
+      },
+      "desks": {
+        "trends": {
+          "title": "Tendencias",
+          "description": "Pulso trending del catálogo RAWG — lo que la gente arranca ahora."
+        },
+        "esports": {
+          "title": "Esports",
+          "description": "Multijugador competitivo en RAWG con buenas valoraciones."
+        },
+        "top-games": {
+          "title": "Top juegos",
+          "description": "Juegos mejor valorados en RAWG — charts con ISR."
+        },
+        "new-releases": {
+          "title": "Nuevos lanzamientos",
+          "description": "Lanzamientos recientes en RAWG — lo más nuevo primero."
+        },
+        "community": {
+          "title": "Comunidad",
+          "description": "Picks indie desde RAWG — energía de comunidad."
+        }
+      }
     }
   },
   "hubCommon": {

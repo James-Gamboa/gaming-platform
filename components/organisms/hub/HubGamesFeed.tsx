@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { HomeStage } from "@/components/atoms/home/HomeStage";
+import { MiniImageCarousel } from "@/components/molecules/media/MiniImageCarousel";
 import { buttonVariants } from "@/components/ui/button-variants";
 import type { getMessages } from "@/lang/getMessages";
 import type { Locale } from "@/lang/locales";
@@ -14,15 +14,17 @@ import { cn } from "@/lib/utils";
 import type { HubDeskSlug } from "@/types/hub-desk";
 import type { RawgGameResult } from "@/types/rawg";
 
-const pickCover = (game: RawgGameResult): string | null => {
+const pickGallery = (game: RawgGameResult): string[] => {
+  const urls: string[] = [];
   if (game.background_image && game.background_image.length > 0) {
-    return game.background_image;
+    urls.push(game.background_image);
   }
-  const shot = game.short_screenshots?.[0]?.image;
-  if (shot && shot.length > 0) {
-    return shot;
+  for (const shot of game.short_screenshots ?? []) {
+    if (shot?.image && shot.image.length > 0) {
+      urls.push(shot.image);
+    }
   }
-  return null;
+  return [...new Set(urls)];
 };
 
 const formatReleased = (iso: string | null, locale: Locale): string => {
@@ -148,7 +150,7 @@ export const HubGamesFeed = async ({
         >
           {results.map((game) => {
             const href = `https://rawg.io/games/${game.slug}`;
-            const cover = pickCover(game);
+            const gallery = pickGallery(game);
             const released = formatReleased(game.released, locale);
             const userRating =
               game.rating > 0 ? game.rating.toFixed(1) : "—";
@@ -164,36 +166,17 @@ export const HubGamesFeed = async ({
             return (
               <li key={game.id} className="h-full">
                 <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--color-border)]/35 bg-[var(--color-surface-elevated)]/45 shadow-[var(--shadow-card)] transition-transform duration-300 hover:-translate-y-0.5 hover:border-[var(--color-brand-primary)]/35">
-                  <Link
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${game.name}. ${common.a11y.externalGame}`}
-                    className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]"
-                  >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-overlay-dark-medium)]">
-                      {cover ? (
-                        <Image
-                          src={cover}
-                          alt={game.name}
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                        />
-                      ) : (
-                        <div
-                          className="flex h-full min-h-[120px] items-center justify-center bg-gradient-to-br from-[var(--color-brand-primary)]/25 to-[var(--color-background-surface)] px-4 text-center text-sm font-semibold text-[var(--color-text-primary)]"
-                          aria-hidden
-                        >
-                          {game.name}
-                        </div>
-                      )}
-                      <div
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80"
-                        aria-hidden
-                      />
-                    </div>
-                  </Link>
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-overlay-dark-medium)]">
+                    <MiniImageCarousel
+                      images={gallery}
+                      alt={game.name}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    />
+                    <div
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80"
+                      aria-hidden
+                    />
+                  </div>
 
                   <div className="flex flex-1 flex-col gap-3 p-4">
                     <h3 className="line-clamp-2 text-base font-semibold leading-snug text-[var(--color-text-primary)]">

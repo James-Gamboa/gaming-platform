@@ -91,7 +91,7 @@ export const HomePageTemplate = ({
         brandName={common.appName}
         brandMark={brandMark}
         copy={{
-          aboutTitle: home.footer.aboutTitle,
+          linksColumnTitle: home.footer.linksColumnTitle,
           aboutBody: home.footer.aboutBody,
           midBody: home.footer.midBody,
           contactTitle: home.footer.contactTitle,

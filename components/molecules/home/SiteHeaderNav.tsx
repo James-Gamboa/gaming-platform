@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { ChevronDown, Menu } from "lucide-react";
 
 import { LanguageSwitcher } from "@/components/molecules/LanguageSwitcher";
@@ -34,6 +34,8 @@ export type SiteHeaderNavProps = {
   brandLabel: string;
   brandMark?: ReactNode;
   links: SiteHeaderNavLink[];
+  /** Rendered after primary links (e.g. Discover popover). */
+  extraNavBlock?: ReactNode;
   /** First N links stay in the desktop bar; the rest appear under “More”. Mobile lists all `links`. */
   desktopHeadCount?: number;
   moreMenuLabel?: string;
@@ -68,10 +70,13 @@ export const SiteHeaderNav = ({
   a11y,
   language,
   className,
+  extraNavBlock,
 }: SiteHeaderNavProps) => {
   const [open, setOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const deskParam = searchParams.get("desk");
   const [hash, setHash] = useState("");
 
   useEffect(() => {
@@ -108,6 +113,7 @@ export const SiteHeaderNav = ({
       locale,
       pathname,
       hash,
+      exploreDesk: deskParam,
     });
     return (
       <Link
@@ -149,6 +155,9 @@ export const SiteHeaderNav = ({
           className="flex min-w-0 items-center gap-4 xl:gap-6 2xl:gap-8"
         >
           {headLinks.map((item) => renderNavLink(item))}
+          {extraNavBlock ? (
+            <div className="flex shrink-0 items-center">{extraNavBlock}</div>
+          ) : null}
           {tailLinks.length > 0 ? (
             <Popover open={moreOpen} onOpenChange={setMoreOpen}>
               <PopoverTrigger
@@ -253,6 +262,7 @@ export const SiteHeaderNav = ({
                   locale,
                   pathname,
                   hash,
+                  exploreDesk: deskParam,
                 });
                 return (
                   <Link
@@ -270,6 +280,11 @@ export const SiteHeaderNav = ({
                   </Link>
                 );
               })}
+              {extraNavBlock ? (
+                <div className="border-t border-[var(--color-border)]/30 pt-3">
+                  {extraNavBlock}
+                </div>
+              ) : null}
               <Link
                 href={contactHref}
                 onClick={handleNavigate}

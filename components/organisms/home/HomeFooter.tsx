@@ -19,7 +19,7 @@ export type HomeFooterProps = {
   brandName: string;
   brandMark?: ReactNode;
   copy: {
-    aboutTitle: string;
+    linksColumnTitle: string;
     aboutBody: string;
     midBody: string;
     contactTitle: string;
@@ -42,6 +42,10 @@ export type HomeFooterProps = {
 
 const resolveFooterHref = (locale: Locale, href: string) => {
   if (href.startsWith("#")) {
+    return `/${locale}${href}`;
+  }
+
+  if (href.startsWith("/") && !href.startsWith(`/${locale}/`)) {
     return `/${locale}${href}`;
   }
 
@@ -108,7 +112,7 @@ export const HomeFooter = ({
             </div>
             <div className="space-y-4">
               <h2 className="text-[1.0625rem] font-medium text-[var(--color-text-primary)]">
-                {copy.aboutTitle}
+                {copy.linksColumnTitle}
               </h2>
               <ul className="flex flex-col gap-2 text-base leading-relaxed">
                 {copy.links.map((item) => (

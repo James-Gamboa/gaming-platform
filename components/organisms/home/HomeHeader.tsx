@@ -1,20 +1,10 @@
 import type { ReactNode } from "react";
 
+import { ExploreNavMenu } from "@/components/molecules/explore/ExploreNavMenu";
 import type { getMessages } from "@/lang/getMessages";
 import { SiteHeaderNav } from "@/components/molecules/home/SiteHeaderNav";
 import { HomeStage } from "@/components/atoms/home/HomeStage";
-import {
-  buildCommunityPath,
-  buildEsportsPath,
-  buildGuidesPath,
-  buildHomeNavHref,
-  buildNewsPath,
-  buildReviewsPath,
-  buildReleasesHubPath,
-  buildTopGamesPath,
-  buildTrendingHubPath,
-  buildUpcomingPath,
-} from "@/lib/home-nav";
+import { buildHomeNavHref, buildNewsPath } from "@/lib/home-nav";
 import type { Locale } from "@/lang/locales";
 
 export type HomeMessagesBundle = Awaited<ReturnType<typeof getMessages>>;
@@ -31,20 +21,29 @@ export const HomeHeader = ({
   brandMark,
 }: HomeHeaderProps) => {
   const { home, common } = messages;
+  const d = home.nav.discoverDesks;
+
+  const exploreItems = [
+    { desk: "trends" as const, label: d.trends },
+    { desk: "esports" as const, label: d.esports },
+    { desk: "top-games" as const, label: d.topGames },
+    { desk: "new-releases" as const, label: d.newReleases },
+    { desk: "community" as const, label: d.community },
+  ];
 
   const links = [
     { href: `/${locale}`, label: home.nav.home },
     { href: buildNewsPath(locale), label: home.nav.news },
-    { href: buildTrendingHubPath(locale), label: home.nav.trending },
-    { href: buildReviewsPath(locale), label: home.nav.reviews },
-    { href: buildUpcomingPath(locale), label: home.nav.upcoming },
-    { href: buildEsportsPath(locale), label: home.nav.esports },
-    { href: buildGuidesPath(locale), label: home.nav.guides },
-    { href: buildTopGamesPath(locale), label: home.nav.topGames },
-    { href: buildReleasesHubPath(locale), label: home.nav.releases },
-    { href: buildCommunityPath(locale), label: home.nav.community },
-    { href: buildHomeNavHref(locale, "about"), label: home.nav.about },
   ];
+
+  const exploreMenu = (
+    <ExploreNavMenu
+      locale={locale}
+      triggerLabel={home.nav.discover}
+      ariaLabel={home.nav.a11y.discoverMenu}
+      items={exploreItems}
+    />
+  );
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[var(--color-border)]/20 bg-[var(--color-overlay-dark-medium)] backdrop-blur-[var(--blur-backdrop-strong)]">
@@ -55,7 +54,8 @@ export const HomeHeader = ({
             brandLabel={common.appName}
             brandMark={brandMark}
             links={links}
-            desktopHeadCount={6}
+            extraNavBlock={exploreMenu}
+            desktopHeadCount={2}
             moreMenuLabel={home.nav.more}
             moreMenuAriaLabel={home.nav.a11y.moreMenu}
             contactHref={buildHomeNavHref(locale, "contact")}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { homeStageClassName } from "@/constants/home-layout";
+import { MiniImageCarousel } from "@/components/molecules/media/MiniImageCarousel";
 import { cn } from "@/lib/utils";
 import type { GamingNewsArticle } from "@/types/gaming-news";
 import type { Locale } from "@/lang/locales";
@@ -35,6 +36,9 @@ const formatDate = (iso: string, locale: Locale) => {
     dateStyle: "medium",
   }).format(date);
 };
+
+const articleCarouselImages = (article: GamingNewsArticle): string[] =>
+  article.imageGallery?.filter((u) => u && u.length > 0) ?? [];
 
 export const HomeGamingNewsSection = ({
   locale,
@@ -77,28 +81,35 @@ export const HomeGamingNewsSection = ({
           >
             {articles.map((article) => (
               <li key={article.id}>
-                <article className="flex h-full flex-col rounded-[20px] border border-[var(--color-border)]/40 bg-[var(--color-surface-elevated)]/90 p-5 shadow-[var(--shadow-card)] transition-transform duration-200 hover:-translate-y-0.5">
-                  <p className="text-xs font-medium uppercase tracking-wide text-[var(--color-text-accent)]">
-                    {article.sourceLabel}
-                  </p>
-                  <h3 className="mt-2 line-clamp-2 text-lg font-semibold leading-snug text-[var(--color-text-primary)]">
-                    {article.title}
-                  </h3>
-                  <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[var(--color-text-primary)]/85">
-                    {article.excerpt}
-                  </p>
-                  <p className="mt-3 text-xs text-[var(--color-text-muted)]">
-                    {formatDate(article.publishedAt, locale)}
-                  </p>
-                  <Link
-                    href={article.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${copy.a11y.external}: ${article.title}`}
-                    className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[var(--color-text-accent)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]"
-                  >
-                    {copy.readMore}
-                  </Link>
+                <article className="flex h-full flex-col overflow-hidden rounded-[20px] border border-[var(--color-border)]/40 bg-[var(--color-surface-elevated)]/90 shadow-[var(--shadow-card)] transition-transform duration-200 hover:-translate-y-0.5">
+                  <MiniImageCarousel
+                    images={articleCarouselImages(article)}
+                    alt={article.title}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                  />
+                  <div className="flex flex-1 flex-col p-5">
+                    <p className="text-xs font-medium uppercase tracking-wide text-[var(--color-text-accent)]">
+                      {article.sourceLabel}
+                    </p>
+                    <h3 className="mt-2 line-clamp-2 text-lg font-semibold leading-snug text-[var(--color-text-primary)]">
+                      {article.title}
+                    </h3>
+                    <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[var(--color-text-primary)]/85">
+                      {article.excerpt}
+                    </p>
+                    <p className="mt-3 text-xs text-[var(--color-text-muted)]">
+                      {formatDate(article.publishedAt, locale)}
+                    </p>
+                    <Link
+                      href={article.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${copy.a11y.external}: ${article.title}`}
+                      className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[var(--color-text-accent)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]"
+                    >
+                      {copy.readMore}
+                    </Link>
+                  </div>
                 </article>
               </li>
             ))}

@@ -32,6 +32,43 @@ const stripHtml = (value: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
+const normalizeMediaUrl = (raw: string): string | null => {
+  const u = raw.trim();
+  if (!u) {
+    return null;
+  }
+  if (u.startsWith("//")) {
+    return `https:${u}`;
+  }
+  if (u.startsWith("https://") || u.startsWith("http://")) {
+    return u;
+  }
+  return null;
+};
+
+const extractImageGalleryFromContents = (contents: string): string[] => {
+  const found: string[] = [];
+  const push = (candidate: string) => {
+    const n = normalizeMediaUrl(candidate);
+    if (n) {
+      found.push(n);
+    }
+  };
+
+  const imgTag = /<img[^>]+src=["']([^"']+)["']/gi;
+  let m: RegExpExecArray | null;
+  while ((m = imgTag.exec(contents)) !== null && found.length < 12) {
+    push(m[1]);
+  }
+
+  const bbImg = /\[img\]([^\]]+?)\[\/img\]/gi;
+  while ((m = bbImg.exec(contents)) !== null && found.length < 12) {
+    push(m[1]);
+  }
+
+  return [...new Set(found)];
+};
+
 export const fetchSteamAppNewsArticles = async (params: {
   appId: number;
   count?: number;
@@ -45,7 +82,7 @@ export const fetchSteamAppNewsArticles = async (params: {
   const url = new URL(STEAM_NEWS_ENDPOINT);
   url.searchParams.set("appid", String(appId));
   url.searchParams.set("count", String(count));
-  url.searchParams.set("maxlength", "320");
+  url.searchParams.set("maxlength", "4000");
   url.searchParams.set("format", "json");
 
   try {
@@ -61,14 +98,18 @@ export const fetchSteamAppNewsArticles = async (params: {
     const data = (await response.json()) as SteamNewsResponse;
     const items = data.appnews?.newsitems ?? [];
 
-    return items.map((item) => ({
-      id: `${appId}-${item.gid}`,
-      title: item.title,
-      excerpt: stripHtml(item.contents).slice(0, 240),
-      sourceLabel: item.feedlabel || item.feedname || "Steam",
-      publishedAt: new Date(item.date * 1000).toISOString(),
-      href: item.url,
-    }));
+    return items.map((item) => {
+      const gallery = extractImageGalleryFromContents(item.contents);
+      return {
+        id: `${appId}-${item.gid}`,
+        title: item.title,
+        excerpt: stripHtml(item.contents).slice(0, 240),
+        sourceLabel: item.feedlabel || item.feedname || "Steam",
+        publishedAt: new Date(item.date * 1000).toISOString(),
+        href: item.url,
+        ...(gallery.length > 0 ? { imageGallery: gallery } : {}),
+      };
+    });
   } catch {
     return [];
   }
