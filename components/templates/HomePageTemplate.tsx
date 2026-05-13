@@ -4,13 +4,11 @@ import { JamesXpMark } from "@/components/atoms/svg/JamesXpMark";
 import { HomeFeaturedPortal } from "@/components/organisms/home/HomeFeaturedPortal";
 import { HomeFooter } from "@/components/organisms/home/HomeFooter";
 import { HomeGamingNewsPortal } from "@/components/organisms/home/HomeGamingNewsPortal";
-import { HomeGamingShowcasePortal } from "@/components/organisms/home/HomeGamingShowcasePortal";
 import { HomeHeader } from "@/components/organisms/home/HomeHeader";
 import { HomeHero } from "@/components/organisms/home/HomeHero";
 import { HomeIntroStatement } from "@/components/organisms/home/HomeIntroStatement";
 import { HomeNewReleasesPortal } from "@/components/organisms/home/HomeNewReleasesPortal";
 import { HomeNewReleasesSectionSkeleton } from "@/components/organisms/home/HomeNewReleasesSectionSkeleton";
-import { HomeNewsletterSection } from "@/components/organisms/home/HomeNewsletterSection";
 import { HomeNewsSectionSkeleton } from "@/components/organisms/home/HomeNewsSectionSkeleton";
 import { HomeStorySection } from "@/components/organisms/home/HomeStorySection";
 import { HomeTrendingPortal } from "@/components/organisms/home/HomeTrendingPortal";
@@ -81,10 +79,6 @@ export const HomePageTemplate = ({
             genreId={releasesGenreId}
           />
         </Suspense>
-        <Suspense fallback={null}>
-          <HomeGamingShowcasePortal locale={locale} messages={messages} />
-        </Suspense>
-        <HomeNewsletterSection copy={home.newsletter} />
       </main>
       <HomeFooter
         locale={locale}

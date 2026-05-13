@@ -47,7 +47,6 @@
         "brandLink": "Go to JamesXP home",
         "contactCta": "Send a tip or contact JamesXP",
         "seeAllTrending": "See all trending games",
-        "seeAllProjects": "See all projects",
         "discoverMenu": "Open discover desks menu"
       }
     },
@@ -88,16 +87,6 @@
         "loading": "Loading trending games"
       }
     },
-    "showcase": {
-      "title": "Spotlight grid",
-      "subtitle": "Hand-picked RAWG standouts — the same cards refresh on ISR so you’re never staring at last month’s meta.",
-      "seeAll": "SEE ALL",
-      "a11y": {
-        "section": "Gaming spotlight grid",
-        "tile": "Showcase artwork",
-        "seeAllProjects": "Open the news hub for more coverage"
-      }
-    },
     "newReleases": {
       "title": "New releases",
       "subtitle": "Filter the live RAWG catalog — last 30 days, trending drops, upcoming launches, popular hits, recently added titles, or browse by genre.",
@@ -136,18 +125,6 @@
         "loading": "Loading gaming news"
       }
     },
-    "newsletter": {
-      "title": "Get the XP ping",
-      "description": "James drops a tight weekly recap — no fluff, no publisher spam, just the headlines worth queueing for.",
-      "emailPlaceholder": "Enter email address",
-      "submit": "Subscribe",
-      "a11y": {
-        "section": "Newsletter signup",
-        "form": "Subscribe to updates",
-        "email": "Email address",
-        "submit": "Submit subscription"
-      }
-    },
     "footer": {
       "linksColumnTitle": "Navigate",
       "aboutBody": "JamesXP is an independent gaming news desk run by James — built to feel like a modern media outlet, not a services agency.",
@@ -161,7 +138,6 @@
         { "label": "Discover desks", "href": "/explore" },
         { "label": "Editorial", "href": "#editorial" },
         { "label": "New releases", "href": "#new-releases" },
-        { "label": "Spotlight", "href": "#showcase" },
         { "label": "Contact", "href": "#contact" }
       ],
       "copyright": "© 2026 JamesXP. All rights reserved.",

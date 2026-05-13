@@ -47,7 +47,6 @@
         "brandLink": "Ir al inicio de JamesXP",
         "contactCta": "Enviar un aviso o contactar a JamesXP",
         "seeAllTrending": "Ver todos los juegos en tendencia",
-        "seeAllProjects": "Ver todos los proyectos",
         "discoverMenu": "Abrir menú de escritorios Descubrir"
       }
     },
@@ -88,16 +87,6 @@
         "loading": "Cargando juegos en tendencia"
       }
     },
-    "showcase": {
-      "title": "Cuadrícula spotlight",
-      "subtitle": "Destacados RAWG — las mismas tarjetas se refrescan con ISR para que no veas el meta del mes pasado.",
-      "seeAll": "VER TODO",
-      "a11y": {
-        "section": "Cuadrícula spotlight gaming",
-        "tile": "Arte del escaparate",
-        "seeAllProjects": "Abrir el hub de noticias para más cobertura"
-      }
-    },
     "newReleases": {
       "title": "Nuevos lanzamientos",
       "subtitle": "Filtra el catálogo RAWG en vivo: últimos 30 días, tendencias, próximos estrenos, populares, recién añadidos o por género.",
@@ -136,18 +125,6 @@
         "loading": "Cargando noticias gaming"
       }
     },
-    "newsletter": {
-      "title": "Recibe el ping XP",
-      "description": "James manda un resumen semanal breve — sin relleno, sin spam de publisher, solo titulares que merecen cola.",
-      "emailPlaceholder": "Introduce tu correo",
-      "submit": "Suscribirme",
-      "a11y": {
-        "section": "Suscripción al boletín",
-        "form": "Suscríbete a las novedades",
-        "email": "Correo electrónico",
-        "submit": "Enviar suscripción"
-      }
-    },
     "footer": {
       "linksColumnTitle": "Navegación",
       "aboutBody": "JamesXP es una mesa de noticias gaming independiente de James — pensada como un medio moderno, no como una agencia de servicios.",
@@ -161,7 +138,6 @@
         { "label": "Descubrir escritorios", "href": "/explore" },
         { "label": "Editorial", "href": "#editorial" },
         { "label": "Nuevos lanzamientos", "href": "#new-releases" },
-        { "label": "Spotlight", "href": "#showcase" },
         { "label": "Contacto", "href": "#contact" }
       ],
       "copyright": "© 2026 JamesXP. Todos los derechos reservados.",

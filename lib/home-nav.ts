@@ -7,7 +7,6 @@ export type HomeNavHash =
   | "top"
   | "trending"
   | "new-releases"
-  | "showcase"
   | "editorial"
   | "contact";
 
