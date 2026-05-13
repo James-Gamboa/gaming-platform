@@ -18,10 +18,15 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: {
-    default: "Gaming Platform",
-    template: "%s | Gaming Platform",
+    default: "JamesXP — Gaming news & trends",
+    template: "%s | JamesXP",
   },
-  description: "Gaming platform web app",
+  description:
+    "JamesXP is James’ independent gaming news desk — headlines, RAWG charts, and esports energy.",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
+  },
 };
 
 const RootLayout = async ({ children }: { children: ReactNode }) => {

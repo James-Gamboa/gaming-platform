@@ -1,0 +1,2 @@
+self.__NEXT_FONT_MANIFEST =
+  '{\n  "app": {\n    "[project]/app/[locale]/news/page": [\n      "static/media/caa3a2e1cccd8315-s.p.16t1db8_9y2o~.woff2"\n    ],\n    "[project]/app/[locale]/page": [\n      "static/media/caa3a2e1cccd8315-s.p.16t1db8_9y2o~.woff2"\n    ]\n  },\n  "appUsingSizeAdjust": true,\n  "pages": {},\n  "pagesUsingSizeAdjust": false\n}';

@@ -1,0 +1,3450 @@
+module.exports = [
+  "[externals]/next/dist/shared/lib/no-fallback-error.external.js [external] (next/dist/shared/lib/no-fallback-error.external.js, cjs)",
+  (__turbopack_context__, module, exports) => {
+    const mod = __turbopack_context__.x(
+      "next/dist/shared/lib/no-fallback-error.external.js",
+      () => require("next/dist/shared/lib/no-fallback-error.external.js"),
+    );
+
+    module.exports = mod;
+  },
+  "[project]/components/atoms/svg/SocialIconDiscord.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["SocialIconDiscord", () => SocialIconDiscord]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    const SocialIconDiscord = (props) =>
+      /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        "svg",
+        {
+          viewBox: "0 0 24 24",
+          fill: "currentColor",
+          "aria-hidden": true,
+          ...props,
+          children: /*#__PURE__*/ (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "jsxDEV"
+          ])(
+            "path",
+            {
+              d: "M20.3 4.5a19.8 19.8 0 0 0-4.9-1.5l-.24.5c2.2.5 3.9 1.4 5.4 2.5a17.5 17.5 0 0 0-8.5-1.4 17.5 17.5 0 0 0-8.5 1.4 21 21 0 0 0 5.4-2.5l-.24-.5a19.6 19.6 0 0 0-4.9 1.5C1.7 8.6.5 13.2.5 17.8c2 1.5 4.5 2.6 7 3.2l1.8-2.4c-1-.3-2-.8-2.9-1.4l.6-.5c5.6 2.6 11.8 2.6 17.4 0l.6.5c-.9.6-1.9 1.1-2.9 1.4l1.8 2.4c2.5-.6 5-1.7 7-3.2 0-4.6-1.2-9.2-3.2-13.3ZM8.3 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z",
+            },
+            void 0,
+            false,
+            {
+              fileName: "[project]/components/atoms/svg/SocialIconDiscord.tsx",
+              lineNumber: 5,
+              columnNumber: 5,
+            },
+            ("TURBOPACK compile-time value", void 0),
+          ),
+        },
+        void 0,
+        false,
+        {
+          fileName: "[project]/components/atoms/svg/SocialIconDiscord.tsx",
+          lineNumber: 4,
+          columnNumber: 3,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+  },
+  "[project]/components/atoms/svg/SocialIconFacebook.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["SocialIconFacebook", () => SocialIconFacebook]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    const SocialIconFacebook = (props) =>
+      /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        "svg",
+        {
+          viewBox: "0 0 24 24",
+          fill: "currentColor",
+          "aria-hidden": true,
+          ...props,
+          children: /*#__PURE__*/ (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "jsxDEV"
+          ])(
+            "path",
+            {
+              d: "M13.5 22v-8h2.7l.4-3.1H13.5V9.1c0-.9.25-1.5 1.6-1.5h1.7V4.7c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7v3.1h2.4V22h4.1Z",
+            },
+            void 0,
+            false,
+            {
+              fileName: "[project]/components/atoms/svg/SocialIconFacebook.tsx",
+              lineNumber: 5,
+              columnNumber: 5,
+            },
+            ("TURBOPACK compile-time value", void 0),
+          ),
+        },
+        void 0,
+        false,
+        {
+          fileName: "[project]/components/atoms/svg/SocialIconFacebook.tsx",
+          lineNumber: 4,
+          columnNumber: 3,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+  },
+  "[project]/components/atoms/svg/SocialIconGithub.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["SocialIconGithub", () => SocialIconGithub]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    const SocialIconGithub = (props) =>
+      /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        "svg",
+        {
+          viewBox: "0 0 24 24",
+          fill: "currentColor",
+          "aria-hidden": true,
+          ...props,
+          children: /*#__PURE__*/ (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "jsxDEV"
+          ])(
+            "path",
+            {
+              d: "M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.9c.57.1.78-.25.78-.55 0-.27-.01-1.16-.01-2.1-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.2-3.1-.12-.29-.52-1.47.11-3.06 0 0 .98-.31 3.2 1.18a11 11 0 0 1 5.8 0c2.22-1.5 3.2-1.18 3.2-1.18.63 1.59.23 2.77.12 3.06.75.81 1.19 1.84 1.19 3.1 0 5.43-2.69 6.4-5.26 6.74.42.36.8 1.08.8 2.18 0 1.57-.01 2.84-.01 3.23 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z",
+            },
+            void 0,
+            false,
+            {
+              fileName: "[project]/components/atoms/svg/SocialIconGithub.tsx",
+              lineNumber: 5,
+              columnNumber: 5,
+            },
+            ("TURBOPACK compile-time value", void 0),
+          ),
+        },
+        void 0,
+        false,
+        {
+          fileName: "[project]/components/atoms/svg/SocialIconGithub.tsx",
+          lineNumber: 4,
+          columnNumber: 3,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+  },
+  "[project]/components/atoms/svg/SocialIconLinkedin.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["SocialIconLinkedin", () => SocialIconLinkedin]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    const SocialIconLinkedin = (props) =>
+      /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        "svg",
+        {
+          viewBox: "0 0 24 24",
+          fill: "currentColor",
+          "aria-hidden": true,
+          ...props,
+          children: /*#__PURE__*/ (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "jsxDEV"
+          ])(
+            "path",
+            {
+              d: "M6.5 6.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM4 22V8h5v14H4Zm7 0V8h4.8v1.9h.1c.7-1.3 2.4-2.7 4.9-2.7 5.2 0 6.2 3.4 6.2 7.8V22h-5v-6.1c0-1.5 0-3.4-2.1-3.4-2.1 0-2.4 1.6-2.4 3.2V22H11Z",
+            },
+            void 0,
+            false,
+            {
+              fileName: "[project]/components/atoms/svg/SocialIconLinkedin.tsx",
+              lineNumber: 5,
+              columnNumber: 5,
+            },
+            ("TURBOPACK compile-time value", void 0),
+          ),
+        },
+        void 0,
+        false,
+        {
+          fileName: "[project]/components/atoms/svg/SocialIconLinkedin.tsx",
+          lineNumber: 4,
+          columnNumber: 3,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+  },
+  "[project]/components/atoms/svg/SocialIconTwitter.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["SocialIconTwitter", () => SocialIconTwitter]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    const SocialIconTwitter = (props) =>
+      /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        "svg",
+        {
+          viewBox: "0 0 24 24",
+          fill: "currentColor",
+          "aria-hidden": true,
+          ...props,
+          children: /*#__PURE__*/ (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "jsxDEV"
+          ])(
+            "path",
+            {
+              d: "M18.244 3H21l-6.5 7.4L22 21h-6.9l-4.4-5.8L5.45 21H2.8l7-8L2 3h7l4 5.3L18.244 3Zm-2.5 16h1.7L8.5 5H6.7l8.044 14Z",
+            },
+            void 0,
+            false,
+            {
+              fileName: "[project]/components/atoms/svg/SocialIconTwitter.tsx",
+              lineNumber: 5,
+              columnNumber: 5,
+            },
+            ("TURBOPACK compile-time value", void 0),
+          ),
+        },
+        void 0,
+        false,
+        {
+          fileName: "[project]/components/atoms/svg/SocialIconTwitter.tsx",
+          lineNumber: 4,
+          columnNumber: 3,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+  },
+  "[project]/components/organisms/home/HomeFooter.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["HomeFooter", () => HomeFooter]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/client/app-dir/link.react-server.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$atoms$2f$svg$2f$SocialIconDiscord$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/atoms/svg/SocialIconDiscord.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$atoms$2f$svg$2f$SocialIconFacebook$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/atoms/svg/SocialIconFacebook.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$atoms$2f$svg$2f$SocialIconGithub$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/atoms/svg/SocialIconGithub.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$atoms$2f$svg$2f$SocialIconLinkedin$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/atoms/svg/SocialIconLinkedin.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$atoms$2f$svg$2f$SocialIconTwitter$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/atoms/svg/SocialIconTwitter.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i("[project]/lib/utils.ts [app-rsc] (ecmascript)");
+    const resolveFooterHref = (locale, href) => {
+      if (href.startsWith("#")) {
+        return `/${locale}${href}`;
+      }
+      return href;
+    };
+    const HomeFooter = ({ locale, copy, className }) => {
+      const social = [
+        {
+          Icon: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$atoms$2f$svg$2f$SocialIconFacebook$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "SocialIconFacebook"
+          ],
+          label: copy.a11y.socialFacebook,
+          href: "https://www.facebook.com/",
+        },
+        {
+          Icon: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$atoms$2f$svg$2f$SocialIconTwitter$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "SocialIconTwitter"
+          ],
+          label: copy.a11y.socialTwitter,
+          href: "https://twitter.com/",
+        },
+        {
+          Icon: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$atoms$2f$svg$2f$SocialIconLinkedin$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "SocialIconLinkedin"
+          ],
+          label: copy.a11y.socialLinkedin,
+          href: "https://www.linkedin.com/",
+        },
+        {
+          Icon: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$atoms$2f$svg$2f$SocialIconGithub$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "SocialIconGithub"
+          ],
+          label: copy.a11y.socialGithub,
+          href: "https://github.com/",
+        },
+        {
+          Icon: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$atoms$2f$svg$2f$SocialIconDiscord$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "SocialIconDiscord"
+          ],
+          label: copy.a11y.socialDiscord,
+          href: "https://discord.com/",
+        },
+      ];
+      return /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        "footer",
+        {
+          className: (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "cn"
+          ])(
+            "bg-[var(--color-surface-footer)] text-[var(--color-text-primary)]",
+            className,
+          ),
+          children: /*#__PURE__*/ (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "jsxDEV"
+          ])(
+            "div",
+            {
+              className: "container space-y-10 py-16 sm:py-20",
+              children: [
+                /*#__PURE__*/ (0,
+                __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                  "jsxDEV"
+                ])(
+                  "div",
+                  {
+                    className:
+                      "grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1fr)]",
+                    children: [
+                      /*#__PURE__*/ (0,
+                      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                        "jsxDEV"
+                      ])(
+                        "div",
+                        {
+                          className: "space-y-4",
+                          children: [
+                            /*#__PURE__*/ (0,
+                            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                              "jsxDEV"
+                            ])(
+                              "p",
+                              {
+                                className:
+                                  "text-base text-[var(--color-text-primary)]",
+                                children: copy.aboutBody,
+                              },
+                              void 0,
+                              false,
+                              {
+                                fileName:
+                                  "[project]/components/organisms/home/HomeFooter.tsx",
+                                lineNumber: 63,
+                                columnNumber: 13,
+                              },
+                              ("TURBOPACK compile-time value", void 0),
+                            ),
+                            /*#__PURE__*/ (0,
+                            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                              "jsxDEV"
+                            ])(
+                              "div",
+                              {
+                                className:
+                                  "flex flex-wrap gap-4 text-base leading-[186.3%]",
+                                children: copy.links.map((item) =>
+                                  /*#__PURE__*/ (0,
+                                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                                    "jsxDEV"
+                                  ])(
+                                    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                                      "default"
+                                    ],
+                                    {
+                                      href: resolveFooterHref(
+                                        locale,
+                                        item.href,
+                                      ),
+                                      className:
+                                        "text-[var(--color-text-primary)] underline-offset-4 transition-colors hover:text-[var(--color-text-accent)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]",
+                                      children: item.label,
+                                    },
+                                    item.label,
+                                    false,
+                                    {
+                                      fileName:
+                                        "[project]/components/organisms/home/HomeFooter.tsx",
+                                      lineNumber: 66,
+                                      columnNumber: 17,
+                                    },
+                                    ("TURBOPACK compile-time value", void 0),
+                                  ),
+                                ),
+                              },
+                              void 0,
+                              false,
+                              {
+                                fileName:
+                                  "[project]/components/organisms/home/HomeFooter.tsx",
+                                lineNumber: 64,
+                                columnNumber: 13,
+                              },
+                              ("TURBOPACK compile-time value", void 0),
+                            ),
+                            /*#__PURE__*/ (0,
+                            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                              "jsxDEV"
+                            ])(
+                              "p",
+                              {
+                                className:
+                                  "pt-4 text-base text-[var(--color-text-primary)]",
+                                children: copy.brandHandle,
+                              },
+                              void 0,
+                              false,
+                              {
+                                fileName:
+                                  "[project]/components/organisms/home/HomeFooter.tsx",
+                                lineNumber: 75,
+                                columnNumber: 13,
+                              },
+                              ("TURBOPACK compile-time value", void 0),
+                            ),
+                          ],
+                        },
+                        void 0,
+                        true,
+                        {
+                          fileName:
+                            "[project]/components/organisms/home/HomeFooter.tsx",
+                          lineNumber: 62,
+                          columnNumber: 11,
+                        },
+                        ("TURBOPACK compile-time value", void 0),
+                      ),
+                      /*#__PURE__*/ (0,
+                      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                        "jsxDEV"
+                      ])(
+                        "div",
+                        {
+                          className: "space-y-4",
+                          children: [
+                            /*#__PURE__*/ (0,
+                            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                              "jsxDEV"
+                            ])(
+                              "h2",
+                              {
+                                className:
+                                  "text-[1.0625rem] font-medium text-[var(--color-text-primary)]",
+                                children: copy.aboutTitle,
+                              },
+                              void 0,
+                              false,
+                              {
+                                fileName:
+                                  "[project]/components/organisms/home/HomeFooter.tsx",
+                                lineNumber: 78,
+                                columnNumber: 13,
+                              },
+                              ("TURBOPACK compile-time value", void 0),
+                            ),
+                            /*#__PURE__*/ (0,
+                            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                              "jsxDEV"
+                            ])(
+                              "p",
+                              {
+                                className:
+                                  "text-base text-[var(--color-text-primary)]",
+                                children: copy.midBody,
+                              },
+                              void 0,
+                              false,
+                              {
+                                fileName:
+                                  "[project]/components/organisms/home/HomeFooter.tsx",
+                                lineNumber: 79,
+                                columnNumber: 13,
+                              },
+                              ("TURBOPACK compile-time value", void 0),
+                            ),
+                          ],
+                        },
+                        void 0,
+                        true,
+                        {
+                          fileName:
+                            "[project]/components/organisms/home/HomeFooter.tsx",
+                          lineNumber: 77,
+                          columnNumber: 11,
+                        },
+                        ("TURBOPACK compile-time value", void 0),
+                      ),
+                      /*#__PURE__*/ (0,
+                      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                        "jsxDEV"
+                      ])(
+                        "div",
+                        {
+                          id: "contact",
+                          className: "space-y-4",
+                          children: [
+                            /*#__PURE__*/ (0,
+                            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                              "jsxDEV"
+                            ])(
+                              "h2",
+                              {
+                                className:
+                                  "text-[1.0625rem] font-medium text-[var(--color-text-primary)]",
+                                children: copy.contactTitle,
+                              },
+                              void 0,
+                              false,
+                              {
+                                fileName:
+                                  "[project]/components/organisms/home/HomeFooter.tsx",
+                                lineNumber: 82,
+                                columnNumber: 13,
+                              },
+                              ("TURBOPACK compile-time value", void 0),
+                            ),
+                            /*#__PURE__*/ (0,
+                            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                              "jsxDEV"
+                            ])(
+                              "p",
+                              {
+                                className:
+                                  "text-base text-[var(--color-text-primary)]",
+                                children: copy.contactBody,
+                              },
+                              void 0,
+                              false,
+                              {
+                                fileName:
+                                  "[project]/components/organisms/home/HomeFooter.tsx",
+                                lineNumber: 83,
+                                columnNumber: 13,
+                              },
+                              ("TURBOPACK compile-time value", void 0),
+                            ),
+                            /*#__PURE__*/ (0,
+                            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                              "jsxDEV"
+                            ])(
+                              "p",
+                              {
+                                className: "text-base",
+                                children: /*#__PURE__*/ (0,
+                                __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                                  "jsxDEV"
+                                ])(
+                                  "a",
+                                  {
+                                    href: `tel:${copy.phone.replace(/\s+/g, "")}`,
+                                    "aria-label": copy.a11y.phone,
+                                    className:
+                                      "text-[var(--color-text-primary)] underline-offset-4 transition-colors hover:text-[var(--color-text-accent)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]",
+                                    children: copy.phone,
+                                  },
+                                  void 0,
+                                  false,
+                                  {
+                                    fileName:
+                                      "[project]/components/organisms/home/HomeFooter.tsx",
+                                    lineNumber: 85,
+                                    columnNumber: 15,
+                                  },
+                                  ("TURBOPACK compile-time value", void 0),
+                                ),
+                              },
+                              void 0,
+                              false,
+                              {
+                                fileName:
+                                  "[project]/components/organisms/home/HomeFooter.tsx",
+                                lineNumber: 84,
+                                columnNumber: 13,
+                              },
+                              ("TURBOPACK compile-time value", void 0),
+                            ),
+                          ],
+                        },
+                        void 0,
+                        true,
+                        {
+                          fileName:
+                            "[project]/components/organisms/home/HomeFooter.tsx",
+                          lineNumber: 81,
+                          columnNumber: 11,
+                        },
+                        ("TURBOPACK compile-time value", void 0),
+                      ),
+                    ],
+                  },
+                  void 0,
+                  true,
+                  {
+                    fileName:
+                      "[project]/components/organisms/home/HomeFooter.tsx",
+                    lineNumber: 61,
+                    columnNumber: 9,
+                  },
+                  ("TURBOPACK compile-time value", void 0),
+                ),
+                /*#__PURE__*/ (0,
+                __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                  "jsxDEV"
+                ])(
+                  "nav",
+                  {
+                    "aria-label": copy.a11y.socialNav,
+                    className:
+                      "flex flex-wrap items-center justify-center gap-3 sm:justify-end",
+                    children: social.map(({ Icon, label, href }) =>
+                      /*#__PURE__*/ (0,
+                      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                        "jsxDEV"
+                      ])(
+                        "a",
+                        {
+                          href: href,
+                          "aria-label": label,
+                          target: "_blank",
+                          rel: "noreferrer",
+                          className:
+                            "flex size-9 items-center justify-center rounded-full bg-[var(--color-text-primary)] text-[var(--color-text-inverse)] shadow-[var(--shadow-card)] transition-transform hover:-translate-y-0.5 hover:bg-[var(--color-brand-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text-primary)]",
+                          children: /*#__PURE__*/ (0,
+                          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                            "jsxDEV"
+                          ])(
+                            Icon,
+                            {
+                              className: "size-3.5",
+                            },
+                            void 0,
+                            false,
+                            {
+                              fileName:
+                                "[project]/components/organisms/home/HomeFooter.tsx",
+                              lineNumber: 108,
+                              columnNumber: 15,
+                            },
+                            ("TURBOPACK compile-time value", void 0),
+                          ),
+                        },
+                        label,
+                        false,
+                        {
+                          fileName:
+                            "[project]/components/organisms/home/HomeFooter.tsx",
+                          lineNumber: 100,
+                          columnNumber: 13,
+                        },
+                        ("TURBOPACK compile-time value", void 0),
+                      ),
+                    ),
+                  },
+                  void 0,
+                  false,
+                  {
+                    fileName:
+                      "[project]/components/organisms/home/HomeFooter.tsx",
+                    lineNumber: 95,
+                    columnNumber: 9,
+                  },
+                  ("TURBOPACK compile-time value", void 0),
+                ),
+                /*#__PURE__*/ (0,
+                __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                  "jsxDEV"
+                ])(
+                  "div",
+                  {
+                    className:
+                      "border-t border-[var(--color-border)] pt-8 text-center",
+                    children: /*#__PURE__*/ (0,
+                    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "jsxDEV"
+                    ])(
+                      "p",
+                      {
+                        className:
+                          "text-[0.8125rem] leading-[190.6%] text-[var(--color-text-primary)]",
+                        children: copy.copyright,
+                      },
+                      void 0,
+                      false,
+                      {
+                        fileName:
+                          "[project]/components/organisms/home/HomeFooter.tsx",
+                        lineNumber: 113,
+                        columnNumber: 11,
+                      },
+                      ("TURBOPACK compile-time value", void 0),
+                    ),
+                  },
+                  void 0,
+                  false,
+                  {
+                    fileName:
+                      "[project]/components/organisms/home/HomeFooter.tsx",
+                    lineNumber: 112,
+                    columnNumber: 9,
+                  },
+                  ("TURBOPACK compile-time value", void 0),
+                ),
+              ],
+            },
+            void 0,
+            true,
+            {
+              fileName: "[project]/components/organisms/home/HomeFooter.tsx",
+              lineNumber: 60,
+              columnNumber: 7,
+            },
+            ("TURBOPACK compile-time value", void 0),
+          ),
+        },
+        void 0,
+        false,
+        {
+          fileName: "[project]/components/organisms/home/HomeFooter.tsx",
+          lineNumber: 59,
+          columnNumber: 5,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+    };
+  },
+  "[project]/components/molecules/home/SiteHeaderNav.tsx [app-rsc] (client reference proxy) <module evaluation>",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["SiteHeaderNav", () => SiteHeaderNav]);
+    // This file is generated by next-core EcmascriptClientReferenceModule.
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$server$2d$dom$2d$turbopack$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-server-dom-turbopack-server.js [app-rsc] (ecmascript)",
+      );
+    const SiteHeaderNav = (0,
+    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$server$2d$dom$2d$turbopack$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+      "registerClientReference"
+    ])(
+      function () {
+        throw new Error(
+          "Attempted to call SiteHeaderNav() from the server but SiteHeaderNav is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.",
+        );
+      },
+      "[project]/components/molecules/home/SiteHeaderNav.tsx <module evaluation>",
+      "SiteHeaderNav",
+    );
+  },
+  "[project]/components/molecules/home/SiteHeaderNav.tsx [app-rsc] (client reference proxy)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["SiteHeaderNav", () => SiteHeaderNav]);
+    // This file is generated by next-core EcmascriptClientReferenceModule.
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$server$2d$dom$2d$turbopack$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-server-dom-turbopack-server.js [app-rsc] (ecmascript)",
+      );
+    const SiteHeaderNav = (0,
+    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$server$2d$dom$2d$turbopack$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+      "registerClientReference"
+    ])(
+      function () {
+        throw new Error(
+          "Attempted to call SiteHeaderNav() from the server but SiteHeaderNav is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.",
+        );
+      },
+      "[project]/components/molecules/home/SiteHeaderNav.tsx",
+      "SiteHeaderNav",
+    );
+  },
+  "[project]/components/molecules/home/SiteHeaderNav.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$molecules$2f$home$2f$SiteHeaderNav$2e$tsx__$5b$app$2d$rsc$5d$__$28$client__reference__proxy$29$__$3c$module__evaluation$3e$__ =
+      __turbopack_context__.i(
+        "[project]/components/molecules/home/SiteHeaderNav.tsx [app-rsc] (client reference proxy) <module evaluation>",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$molecules$2f$home$2f$SiteHeaderNav$2e$tsx__$5b$app$2d$rsc$5d$__$28$client__reference__proxy$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/molecules/home/SiteHeaderNav.tsx [app-rsc] (client reference proxy)",
+      );
+    __turbopack_context__.n(
+      __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$molecules$2f$home$2f$SiteHeaderNav$2e$tsx__$5b$app$2d$rsc$5d$__$28$client__reference__proxy$29$__,
+    );
+  },
+  "[project]/lib/home-nav.ts [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["buildHomeNavHref", () => buildHomeNavHref]);
+    const buildHomeNavHref = (locale, hash) => {
+      if (hash === "top") {
+        return `/${locale}`;
+      }
+      return `/${locale}#${hash}`;
+    };
+  },
+  "[project]/components/organisms/home/HomeHeader.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["HomeHeader", () => HomeHeader]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$molecules$2f$home$2f$SiteHeaderNav$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/molecules/home/SiteHeaderNav.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$home$2d$nav$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/lib/home-nav.ts [app-rsc] (ecmascript)",
+      );
+    const HomeHeader = ({ locale, messages }) => {
+      const { home, common } = messages;
+      const links = [
+        {
+          href: (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$home$2d$nav$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "buildHomeNavHref"
+          ])(locale, "top"),
+          label: home.nav.home,
+        },
+        {
+          href: (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$home$2d$nav$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "buildHomeNavHref"
+          ])(locale, "about"),
+          label: home.nav.about,
+        },
+        {
+          href: (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$home$2d$nav$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "buildHomeNavHref"
+          ])(locale, "portfolio"),
+          label: home.nav.portfolio,
+        },
+        {
+          href: (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$home$2d$nav$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "buildHomeNavHref"
+          ])(locale, "news"),
+          label: home.nav.news,
+        },
+      ];
+      return /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        "header",
+        {
+          className:
+            "sticky top-0 z-50 border-b border-[var(--color-border)]/40 bg-[var(--color-overlay-dark-medium)] backdrop-blur-[var(--blur-backdrop-strong)]",
+          children: /*#__PURE__*/ (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "jsxDEV"
+          ])(
+            "div",
+            {
+              className: "container",
+              children: /*#__PURE__*/ (0,
+              __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                "jsxDEV"
+              ])(
+                "div",
+                {
+                  className:
+                    "flex min-h-16 items-center py-3 sm:min-h-[72px] sm:py-4",
+                  children: /*#__PURE__*/ (0,
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "jsxDEV"
+                  ])(
+                    __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$molecules$2f$home$2f$SiteHeaderNav$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "SiteHeaderNav"
+                    ],
+                    {
+                      locale: locale,
+                      brandLabel: common.appName,
+                      links: links,
+                      contactHref: (0,
+                      __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$home$2d$nav$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                        "buildHomeNavHref"
+                      ])(locale, "contact"),
+                      contactLabel: home.nav.contactCta,
+                      a11y: {
+                        brandLink: home.nav.a11y.brandLink,
+                        contactCta: home.nav.a11y.contactCta,
+                        openMenu: home.nav.a11y.openMenu,
+                        closeMenu: home.nav.a11y.closeMenu,
+                        primaryNav: home.nav.a11y.primary,
+                      },
+                      language: {
+                        navAriaLabel: common.a11y.languageSwitcherNav,
+                        currentLanguagePrefix: common.a11y.languageCurrent,
+                        switchLanguagePrefix: common.a11y.languageSwitchTo,
+                      },
+                    },
+                    void 0,
+                    false,
+                    {
+                      fileName:
+                        "[project]/components/organisms/home/HomeHeader.tsx",
+                      lineNumber: 27,
+                      columnNumber: 11,
+                    },
+                    ("TURBOPACK compile-time value", void 0),
+                  ),
+                },
+                void 0,
+                false,
+                {
+                  fileName:
+                    "[project]/components/organisms/home/HomeHeader.tsx",
+                  lineNumber: 26,
+                  columnNumber: 9,
+                },
+                ("TURBOPACK compile-time value", void 0),
+              ),
+            },
+            void 0,
+            false,
+            {
+              fileName: "[project]/components/organisms/home/HomeHeader.tsx",
+              lineNumber: 25,
+              columnNumber: 7,
+            },
+            ("TURBOPACK compile-time value", void 0),
+          ),
+        },
+        void 0,
+        false,
+        {
+          fileName: "[project]/components/organisms/home/HomeHeader.tsx",
+          lineNumber: 24,
+          columnNumber: 5,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+    };
+  },
+  "[project]/constants/home-media.ts [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    /**
+     * Static media paths for the Home page (exported from Figma via PNG).
+     * PNG is used here because the design pipeline exports raster assets as PNG.
+     */ __turbopack_context__.s(["HOME_MEDIA", () => HOME_MEDIA]);
+    const HOME_MEDIA = {
+      hero: {
+        joystick: "/images/home/hero-joystick.png",
+        servicesBackdrop: "/images/home/services-hero-bg.png",
+      },
+      trending: [
+        "/images/home/trending-1.png",
+        "/images/home/trending-2.png",
+        "/images/home/trending-3.png",
+        "/images/home/trending-4.png",
+      ],
+      projects: [
+        "/images/home/project-1.png",
+        "/images/home/project-2.png",
+        "/images/home/project-3.png",
+        "/images/home/project-4.png",
+        "/images/home/project-5.png",
+        "/images/home/project-6.png",
+      ],
+      engines: {
+        unreal: "/images/home/logo-unreal.png",
+        unity: "/images/home/logo-unity.png",
+        cryengine: "/images/home/logo-cryengine.png",
+      },
+    };
+  },
+  "[project]/components/organisms/home/HomeHero.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["HomeHero", () => HomeHero]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/image.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/client/app-dir/link.react-server.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$home$2d$nav$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/lib/home-nav.ts [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i("[project]/lib/utils.ts [app-rsc] (ecmascript)");
+    var __TURBOPACK__imported__module__$5b$project$5d2f$constants$2f$home$2d$media$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/constants/home-media.ts [app-rsc] (ecmascript)",
+      );
+    const HomeHero = ({ locale, copy, className }) => {
+      return /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        "section",
+        {
+          "aria-labelledby": "home-hero-title",
+          className: (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "cn"
+          ])(
+            "relative overflow-hidden pb-16 pt-10 sm:pb-20 sm:pt-14 lg:pb-24 lg:pt-16",
+            className,
+          ),
+          children: /*#__PURE__*/ (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "jsxDEV"
+          ])(
+            "div",
+            {
+              className: "container",
+              children: /*#__PURE__*/ (0,
+              __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                "jsxDEV"
+              ])(
+                "div",
+                {
+                  className:
+                    "grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-8 xl:gap-16",
+                  children: [
+                    /*#__PURE__*/ (0,
+                    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "jsxDEV"
+                    ])(
+                      "div",
+                      {
+                        className: "max-w-xl space-y-6 lg:max-w-none",
+                        children: [
+                          /*#__PURE__*/ (0,
+                          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                            "jsxDEV"
+                          ])(
+                            "p",
+                            {
+                              className:
+                                "text-xl font-bold leading-[155.2%] text-[var(--color-text-accent)]",
+                              children: copy.kicker,
+                            },
+                            void 0,
+                            false,
+                            {
+                              fileName:
+                                "[project]/components/organisms/home/HomeHero.tsx",
+                              lineNumber: 34,
+                              columnNumber: 13,
+                            },
+                            ("TURBOPACK compile-time value", void 0),
+                          ),
+                          /*#__PURE__*/ (0,
+                          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                            "jsxDEV"
+                          ])(
+                            "h1",
+                            {
+                              id: "home-hero-title",
+                              className:
+                                "text-balance font-[family-name:var(--font-family-sans)] text-[2.125rem] font-bold leading-[1.552] text-[var(--color-text-primary)] sm:text-[2.75rem] lg:text-[var(--font-size-hero)]",
+                              children: copy.title,
+                            },
+                            void 0,
+                            false,
+                            {
+                              fileName:
+                                "[project]/components/organisms/home/HomeHero.tsx",
+                              lineNumber: 35,
+                              columnNumber: 13,
+                            },
+                            ("TURBOPACK compile-time value", void 0),
+                          ),
+                          /*#__PURE__*/ (0,
+                          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                            "jsxDEV"
+                          ])(
+                            "p",
+                            {
+                              className:
+                                "max-w-[33rem] text-base font-medium leading-[2] text-[var(--color-text-primary)]",
+                              children: copy.description,
+                            },
+                            void 0,
+                            false,
+                            {
+                              fileName:
+                                "[project]/components/organisms/home/HomeHero.tsx",
+                              lineNumber: 41,
+                              columnNumber: 13,
+                            },
+                            ("TURBOPACK compile-time value", void 0),
+                          ),
+                          /*#__PURE__*/ (0,
+                          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                            "jsxDEV"
+                          ])(
+                            "div",
+                            {
+                              className: "pt-2",
+                              children: /*#__PURE__*/ (0,
+                              __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                                "jsxDEV"
+                              ])(
+                                __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                                  "default"
+                                ],
+                                {
+                                  href: (0,
+                                  __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$home$2d$nav$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                                    "buildHomeNavHref"
+                                  ])(locale, "services"),
+                                  "aria-label": copy.a11y.ctaDetails,
+                                  className:
+                                    "inline-flex min-h-[53px] min-w-[195px] items-center justify-center rounded-[40px] bg-[var(--gradient-cta)] px-8 text-base font-medium text-[var(--color-text-primary)] shadow-[var(--shadow-card)] transition-transform duration-200 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text-primary)]",
+                                  children: copy.ctaDetails,
+                                },
+                                void 0,
+                                false,
+                                {
+                                  fileName:
+                                    "[project]/components/organisms/home/HomeHero.tsx",
+                                  lineNumber: 45,
+                                  columnNumber: 15,
+                                },
+                                ("TURBOPACK compile-time value", void 0),
+                              ),
+                            },
+                            void 0,
+                            false,
+                            {
+                              fileName:
+                                "[project]/components/organisms/home/HomeHero.tsx",
+                              lineNumber: 44,
+                              columnNumber: 13,
+                            },
+                            ("TURBOPACK compile-time value", void 0),
+                          ),
+                        ],
+                      },
+                      void 0,
+                      true,
+                      {
+                        fileName:
+                          "[project]/components/organisms/home/HomeHero.tsx",
+                        lineNumber: 33,
+                        columnNumber: 11,
+                      },
+                      ("TURBOPACK compile-time value", void 0),
+                    ),
+                    /*#__PURE__*/ (0,
+                    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "jsxDEV"
+                    ])(
+                      "div",
+                      {
+                        className:
+                          "relative mx-auto w-full max-w-lg lg:max-w-none",
+                        children: /*#__PURE__*/ (0,
+                        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                          "jsxDEV"
+                        ])(
+                          "div",
+                          {
+                            className: "relative aspect-[806/761] w-full",
+                            children: /*#__PURE__*/ (0,
+                            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                              "jsxDEV"
+                            ])(
+                              __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                                "default"
+                              ],
+                              {
+                                src: __TURBOPACK__imported__module__$5b$project$5d2f$constants$2f$home$2d$media$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                                  "HOME_MEDIA"
+                                ].hero.joystick,
+                                alt: copy.a11y.heroImage,
+                                fill: true,
+                                priority: true,
+                                sizes: "(max-width: 1024px) 90vw, 45vw",
+                                className:
+                                  "object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.45)]",
+                              },
+                              void 0,
+                              false,
+                              {
+                                fileName:
+                                  "[project]/components/organisms/home/HomeHero.tsx",
+                                lineNumber: 56,
+                                columnNumber: 15,
+                              },
+                              ("TURBOPACK compile-time value", void 0),
+                            ),
+                          },
+                          void 0,
+                          false,
+                          {
+                            fileName:
+                              "[project]/components/organisms/home/HomeHero.tsx",
+                            lineNumber: 55,
+                            columnNumber: 13,
+                          },
+                          ("TURBOPACK compile-time value", void 0),
+                        ),
+                      },
+                      void 0,
+                      false,
+                      {
+                        fileName:
+                          "[project]/components/organisms/home/HomeHero.tsx",
+                        lineNumber: 54,
+                        columnNumber: 11,
+                      },
+                      ("TURBOPACK compile-time value", void 0),
+                    ),
+                  ],
+                },
+                void 0,
+                true,
+                {
+                  fileName: "[project]/components/organisms/home/HomeHero.tsx",
+                  lineNumber: 32,
+                  columnNumber: 9,
+                },
+                ("TURBOPACK compile-time value", void 0),
+              ),
+            },
+            void 0,
+            false,
+            {
+              fileName: "[project]/components/organisms/home/HomeHero.tsx",
+              lineNumber: 31,
+              columnNumber: 7,
+            },
+            ("TURBOPACK compile-time value", void 0),
+          ),
+        },
+        void 0,
+        false,
+        {
+          fileName: "[project]/components/organisms/home/HomeHero.tsx",
+          lineNumber: 27,
+          columnNumber: 5,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+    };
+  },
+  "[project]/components/organisms/home/HomeIntroStatement.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["HomeIntroStatement", () => HomeIntroStatement]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i("[project]/lib/utils.ts [app-rsc] (ecmascript)");
+    const HomeIntroStatement = ({ statement, className }) => {
+      return /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        "section",
+        {
+          className: (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "cn"
+          ])("container py-12 sm:py-16 lg:py-20", className),
+          children: /*#__PURE__*/ (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "jsxDEV"
+          ])(
+            "p",
+            {
+              className:
+                "mx-auto max-w-[52rem] text-center font-[family-name:var(--font-family-sans)] text-[1.75rem] font-semibold leading-[187.5%] text-[var(--color-text-primary)] sm:text-[2.1875rem]",
+              children: statement,
+            },
+            void 0,
+            false,
+            {
+              fileName:
+                "[project]/components/organisms/home/HomeIntroStatement.tsx",
+              lineNumber: 11,
+              columnNumber: 7,
+            },
+            ("TURBOPACK compile-time value", void 0),
+          ),
+        },
+        void 0,
+        false,
+        {
+          fileName:
+            "[project]/components/organisms/home/HomeIntroStatement.tsx",
+          lineNumber: 10,
+          columnNumber: 5,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+    };
+  },
+  "[project]/components/molecules/home/HomeNewsletterForm.tsx [app-rsc] (client reference proxy) <module evaluation>",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["HomeNewsletterForm", () => HomeNewsletterForm]);
+    // This file is generated by next-core EcmascriptClientReferenceModule.
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$server$2d$dom$2d$turbopack$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-server-dom-turbopack-server.js [app-rsc] (ecmascript)",
+      );
+    const HomeNewsletterForm = (0,
+    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$server$2d$dom$2d$turbopack$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+      "registerClientReference"
+    ])(
+      function () {
+        throw new Error(
+          "Attempted to call HomeNewsletterForm() from the server but HomeNewsletterForm is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.",
+        );
+      },
+      "[project]/components/molecules/home/HomeNewsletterForm.tsx <module evaluation>",
+      "HomeNewsletterForm",
+    );
+  },
+  "[project]/components/molecules/home/HomeNewsletterForm.tsx [app-rsc] (client reference proxy)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["HomeNewsletterForm", () => HomeNewsletterForm]);
+    // This file is generated by next-core EcmascriptClientReferenceModule.
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$server$2d$dom$2d$turbopack$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-server-dom-turbopack-server.js [app-rsc] (ecmascript)",
+      );
+    const HomeNewsletterForm = (0,
+    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$server$2d$dom$2d$turbopack$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+      "registerClientReference"
+    ])(
+      function () {
+        throw new Error(
+          "Attempted to call HomeNewsletterForm() from the server but HomeNewsletterForm is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.",
+        );
+      },
+      "[project]/components/molecules/home/HomeNewsletterForm.tsx",
+      "HomeNewsletterForm",
+    );
+  },
+  "[project]/components/molecules/home/HomeNewsletterForm.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$molecules$2f$home$2f$HomeNewsletterForm$2e$tsx__$5b$app$2d$rsc$5d$__$28$client__reference__proxy$29$__$3c$module__evaluation$3e$__ =
+      __turbopack_context__.i(
+        "[project]/components/molecules/home/HomeNewsletterForm.tsx [app-rsc] (client reference proxy) <module evaluation>",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$molecules$2f$home$2f$HomeNewsletterForm$2e$tsx__$5b$app$2d$rsc$5d$__$28$client__reference__proxy$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/molecules/home/HomeNewsletterForm.tsx [app-rsc] (client reference proxy)",
+      );
+    __turbopack_context__.n(
+      __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$molecules$2f$home$2f$HomeNewsletterForm$2e$tsx__$5b$app$2d$rsc$5d$__$28$client__reference__proxy$29$__,
+    );
+  },
+  "[project]/components/organisms/home/HomeNewsletterSection.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s([
+      "HomeNewsletterSection",
+      () => HomeNewsletterSection,
+    ]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$molecules$2f$home$2f$HomeNewsletterForm$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/molecules/home/HomeNewsletterForm.tsx [app-rsc] (ecmascript)",
+      );
+    const HomeNewsletterSection = ({ copy, className }) => {
+      return /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        "section",
+        {
+          id: "news",
+          "aria-label": copy.a11y.section,
+          children: /*#__PURE__*/ (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "jsxDEV"
+          ])(
+            "div",
+            {
+              className:
+                "mx-auto max-w-[1170px] rounded-[15px] bg-[var(--color-surface-elevated)] px-6 py-10 shadow-[var(--shadow-card)] sm:px-10 sm:py-12 lg:px-14 lg:py-14",
+              children: /*#__PURE__*/ (0,
+              __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                "jsxDEV"
+              ])(
+                "div",
+                {
+                  className:
+                    "flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between",
+                  children: [
+                    /*#__PURE__*/ (0,
+                    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "jsxDEV"
+                    ])(
+                      "div",
+                      {
+                        className: "max-w-[40rem] space-y-4",
+                        children: [
+                          /*#__PURE__*/ (0,
+                          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                            "jsxDEV"
+                          ])(
+                            "h2",
+                            {
+                              className:
+                                "font-[family-name:var(--font-family-sans)] text-[1.75rem] font-medium leading-tight text-[var(--color-text-primary)] sm:text-[1.875rem]",
+                              children: copy.title,
+                            },
+                            void 0,
+                            false,
+                            {
+                              fileName:
+                                "[project]/components/organisms/home/HomeNewsletterSection.tsx",
+                              lineNumber: 29,
+                              columnNumber: 13,
+                            },
+                            ("TURBOPACK compile-time value", void 0),
+                          ),
+                          /*#__PURE__*/ (0,
+                          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                            "jsxDEV"
+                          ])(
+                            "p",
+                            {
+                              className:
+                                "text-[1.0625rem] leading-relaxed text-[var(--color-text-primary)]",
+                              children: copy.description,
+                            },
+                            void 0,
+                            false,
+                            {
+                              fileName:
+                                "[project]/components/organisms/home/HomeNewsletterSection.tsx",
+                              lineNumber: 32,
+                              columnNumber: 13,
+                            },
+                            ("TURBOPACK compile-time value", void 0),
+                          ),
+                        ],
+                      },
+                      void 0,
+                      true,
+                      {
+                        fileName:
+                          "[project]/components/organisms/home/HomeNewsletterSection.tsx",
+                        lineNumber: 28,
+                        columnNumber: 11,
+                      },
+                      ("TURBOPACK compile-time value", void 0),
+                    ),
+                    /*#__PURE__*/ (0,
+                    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "jsxDEV"
+                    ])(
+                      __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$molecules$2f$home$2f$HomeNewsletterForm$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                        "HomeNewsletterForm"
+                      ],
+                      {
+                        copy: {
+                          emailPlaceholder: copy.emailPlaceholder,
+                          submit: copy.submit,
+                          a11yForm: copy.a11y.form,
+                          a11yEmail: copy.a11y.email,
+                          a11ySubmit: copy.a11y.submit,
+                        },
+                        className: "lg:justify-end",
+                      },
+                      void 0,
+                      false,
+                      {
+                        fileName:
+                          "[project]/components/organisms/home/HomeNewsletterSection.tsx",
+                        lineNumber: 34,
+                        columnNumber: 11,
+                      },
+                      ("TURBOPACK compile-time value", void 0),
+                    ),
+                  ],
+                },
+                void 0,
+                true,
+                {
+                  fileName:
+                    "[project]/components/organisms/home/HomeNewsletterSection.tsx",
+                  lineNumber: 27,
+                  columnNumber: 9,
+                },
+                ("TURBOPACK compile-time value", void 0),
+              ),
+            },
+            void 0,
+            false,
+            {
+              fileName:
+                "[project]/components/organisms/home/HomeNewsletterSection.tsx",
+              lineNumber: 26,
+              columnNumber: 7,
+            },
+            ("TURBOPACK compile-time value", void 0),
+          ),
+        },
+        void 0,
+        false,
+        {
+          fileName:
+            "[project]/components/organisms/home/HomeNewsletterSection.tsx",
+          lineNumber: 22,
+          columnNumber: 5,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+    };
+  },
+  "[project]/components/molecules/home/HomeSeeAllLink.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["HomeSeeAllLink", () => HomeSeeAllLink]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/client/app-dir/link.react-server.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i("[project]/lib/utils.ts [app-rsc] (ecmascript)");
+    const HomeSeeAllLink = ({ href, label, ariaLabel, className }) => {
+      return /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+          "default"
+        ],
+        {
+          href: href,
+          "aria-label": ariaLabel,
+          className: (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "cn"
+          ])(
+            "inline-flex min-h-11 items-center justify-center rounded-[10px] px-6 py-2 font-[family-name:var(--font-family-alt)] text-xl font-medium text-[var(--color-text-primary)] transition-colors duration-200 hover:bg-[var(--color-text-primary)]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]",
+            "bg-[var(--color-surface-glass)] backdrop-blur-[var(--blur-backdrop-soft)]",
+            className,
+          ),
+          children: label,
+        },
+        void 0,
+        false,
+        {
+          fileName: "[project]/components/molecules/home/HomeSeeAllLink.tsx",
+          lineNumber: 14,
+          columnNumber: 5,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+    };
+  },
+  "[project]/components/organisms/home/HomeProjectsSection.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["HomeProjectsSection", () => HomeProjectsSection]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/image.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$molecules$2f$home$2f$HomeSeeAllLink$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/molecules/home/HomeSeeAllLink.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$constants$2f$home$2d$media$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/constants/home-media.ts [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$home$2d$nav$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/lib/home-nav.ts [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i("[project]/lib/utils.ts [app-rsc] (ecmascript)");
+    const HomeProjectsSection = ({ locale, copy, className }) => {
+      return /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        "section",
+        {
+          id: "portfolio",
+          "aria-label": copy.a11y.section,
+          className: (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "cn"
+          ])("container space-y-10 py-16 sm:py-20 lg:py-24", className),
+          children: [
+            /*#__PURE__*/ (0,
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+              "jsxDEV"
+            ])(
+              "div",
+              {
+                className: "mx-auto max-w-3xl space-y-4 text-center",
+                children: [
+                  /*#__PURE__*/ (0,
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "jsxDEV"
+                  ])(
+                    "h2",
+                    {
+                      className:
+                        "font-[family-name:var(--font-family-sans)] text-[1.75rem] font-bold leading-[187.5%] text-[var(--color-text-primary)] sm:text-[1.875rem]",
+                      children: copy.title,
+                    },
+                    void 0,
+                    false,
+                    {
+                      fileName:
+                        "[project]/components/organisms/home/HomeProjectsSection.tsx",
+                      lineNumber: 32,
+                      columnNumber: 9,
+                    },
+                    ("TURBOPACK compile-time value", void 0),
+                  ),
+                  /*#__PURE__*/ (0,
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "jsxDEV"
+                  ])(
+                    "p",
+                    {
+                      className:
+                        "text-base leading-relaxed text-[var(--color-text-primary)]",
+                      children: copy.subtitle,
+                    },
+                    void 0,
+                    false,
+                    {
+                      fileName:
+                        "[project]/components/organisms/home/HomeProjectsSection.tsx",
+                      lineNumber: 35,
+                      columnNumber: 9,
+                    },
+                    ("TURBOPACK compile-time value", void 0),
+                  ),
+                  /*#__PURE__*/ (0,
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "jsxDEV"
+                  ])(
+                    "div",
+                    {
+                      className: "flex justify-center pt-2",
+                      children: /*#__PURE__*/ (0,
+                      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                        "jsxDEV"
+                      ])(
+                        __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$molecules$2f$home$2f$HomeSeeAllLink$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                          "HomeSeeAllLink"
+                        ],
+                        {
+                          href: (0,
+                          __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$home$2d$nav$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                            "buildHomeNavHref"
+                          ])(locale, "portfolio"),
+                          label: copy.seeAll,
+                          ariaLabel: copy.a11y.seeAllProjects,
+                        },
+                        void 0,
+                        false,
+                        {
+                          fileName:
+                            "[project]/components/organisms/home/HomeProjectsSection.tsx",
+                          lineNumber: 37,
+                          columnNumber: 11,
+                        },
+                        ("TURBOPACK compile-time value", void 0),
+                      ),
+                    },
+                    void 0,
+                    false,
+                    {
+                      fileName:
+                        "[project]/components/organisms/home/HomeProjectsSection.tsx",
+                      lineNumber: 36,
+                      columnNumber: 9,
+                    },
+                    ("TURBOPACK compile-time value", void 0),
+                  ),
+                ],
+              },
+              void 0,
+              true,
+              {
+                fileName:
+                  "[project]/components/organisms/home/HomeProjectsSection.tsx",
+                lineNumber: 31,
+                columnNumber: 7,
+              },
+              ("TURBOPACK compile-time value", void 0),
+            ),
+            /*#__PURE__*/ (0,
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+              "jsxDEV"
+            ])(
+              "div",
+              {
+                className:
+                  "grid auto-rows-fr gap-4 sm:grid-cols-6 lg:grid-cols-12 lg:gap-5",
+                children:
+                  __TURBOPACK__imported__module__$5b$project$5d2f$constants$2f$home$2d$media$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "HOME_MEDIA"
+                  ].projects.map((src, index) => {
+                    const spans =
+                      index === 0
+                        ? "sm:col-span-3 lg:col-span-3"
+                        : index === 1
+                          ? "sm:col-span-3 lg:col-span-3"
+                          : index === 2
+                            ? "sm:col-span-3 lg:col-span-4"
+                            : index === 3
+                              ? "sm:col-span-3 lg:col-span-5"
+                              : index === 4
+                                ? "sm:col-span-3 lg:col-span-5"
+                                : "sm:col-span-6 lg:col-span-4";
+                    return /*#__PURE__*/ (0,
+                    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "jsxDEV"
+                    ])(
+                      "div",
+                      {
+                        className: (0,
+                        __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                          "cn"
+                        ])(
+                          "relative min-h-[200px] overflow-hidden rounded-[20px] shadow-[var(--shadow-card)] transition-transform duration-300 hover:-translate-y-1 sm:min-h-[220px]",
+                          spans,
+                        ),
+                        children: /*#__PURE__*/ (0,
+                        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                          "jsxDEV"
+                        ])(
+                          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                            "default"
+                          ],
+                          {
+                            src: src,
+                            alt: `${copy.a11y.tile} ${index + 1}`,
+                            fill: true,
+                            sizes: "(max-width: 768px) 100vw, 33vw",
+                            className: "object-cover",
+                          },
+                          void 0,
+                          false,
+                          {
+                            fileName:
+                              "[project]/components/organisms/home/HomeProjectsSection.tsx",
+                            lineNumber: 66,
+                            columnNumber: 15,
+                          },
+                          ("TURBOPACK compile-time value", void 0),
+                        ),
+                      },
+                      src,
+                      false,
+                      {
+                        fileName:
+                          "[project]/components/organisms/home/HomeProjectsSection.tsx",
+                        lineNumber: 59,
+                        columnNumber: 13,
+                      },
+                      ("TURBOPACK compile-time value", void 0),
+                    );
+                  }),
+              },
+              void 0,
+              false,
+              {
+                fileName:
+                  "[project]/components/organisms/home/HomeProjectsSection.tsx",
+                lineNumber: 44,
+                columnNumber: 7,
+              },
+              ("TURBOPACK compile-time value", void 0),
+            ),
+          ],
+        },
+        void 0,
+        true,
+        {
+          fileName:
+            "[project]/components/organisms/home/HomeProjectsSection.tsx",
+          lineNumber: 26,
+          columnNumber: 5,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+    };
+  },
+  "[project]/components/molecules/home/HomeServiceRow.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["HomeServiceRow", () => HomeServiceRow]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/client/app-dir/link.react-server.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$1$2e$14$2e$0_react$40$19$2e$2$2e$6$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/lucide-react@1.14.0_react@19.2.6/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs [app-rsc] (ecmascript) <export default as ArrowRight>",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i("[project]/lib/utils.ts [app-rsc] (ecmascript)");
+    const HomeServiceRow = ({ title, href, ariaLabel, icon, className }) => {
+      return /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+          "default"
+        ],
+        {
+          href: href,
+          "aria-label": ariaLabel,
+          className: (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "cn"
+          ])(
+            "group flex items-center justify-between gap-4 border-b border-[var(--color-border-subtle)] py-4 text-left transition-colors last:border-b-0 hover:border-[var(--color-brand-primary)]/40",
+            className,
+          ),
+          children: [
+            /*#__PURE__*/ (0,
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+              "jsxDEV"
+            ])(
+              "span",
+              {
+                className: "flex min-w-0 items-center gap-4",
+                children: [
+                  /*#__PURE__*/ (0,
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "jsxDEV"
+                  ])(
+                    "span",
+                    {
+                      className:
+                        "flex size-12 shrink-0 items-center justify-center rounded-xl bg-[var(--color-surface-glass)] text-[var(--color-text-primary)] backdrop-blur-sm transition-colors group-hover:bg-[var(--color-brand-primary)]/20",
+                      children: icon,
+                    },
+                    void 0,
+                    false,
+                    {
+                      fileName:
+                        "[project]/components/molecules/home/HomeServiceRow.tsx",
+                      lineNumber: 32,
+                      columnNumber: 9,
+                    },
+                    ("TURBOPACK compile-time value", void 0),
+                  ),
+                  /*#__PURE__*/ (0,
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "jsxDEV"
+                  ])(
+                    "span",
+                    {
+                      className:
+                        "truncate text-[1.0625rem] font-semibold leading-[187.5%] text-[var(--color-text-primary)]",
+                      children: title,
+                    },
+                    void 0,
+                    false,
+                    {
+                      fileName:
+                        "[project]/components/molecules/home/HomeServiceRow.tsx",
+                      lineNumber: 35,
+                      columnNumber: 9,
+                    },
+                    ("TURBOPACK compile-time value", void 0),
+                  ),
+                ],
+              },
+              void 0,
+              true,
+              {
+                fileName:
+                  "[project]/components/molecules/home/HomeServiceRow.tsx",
+                lineNumber: 31,
+                columnNumber: 7,
+              },
+              ("TURBOPACK compile-time value", void 0),
+            ),
+            /*#__PURE__*/ (0,
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+              "jsxDEV"
+            ])(
+              __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$1$2e$14$2e$0_react$40$19$2e$2$2e$6$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__[
+                "ArrowRight"
+              ],
+              {
+                "aria-hidden": true,
+                className:
+                  "size-5 shrink-0 text-[var(--color-text-primary)] transition-transform duration-200 group-hover:translate-x-0.5",
+              },
+              void 0,
+              false,
+              {
+                fileName:
+                  "[project]/components/molecules/home/HomeServiceRow.tsx",
+                lineNumber: 39,
+                columnNumber: 7,
+              },
+              ("TURBOPACK compile-time value", void 0),
+            ),
+          ],
+        },
+        void 0,
+        true,
+        {
+          fileName: "[project]/components/molecules/home/HomeServiceRow.tsx",
+          lineNumber: 23,
+          columnNumber: 5,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+    };
+  },
+  "[project]/components/organisms/home/HomeServicesSection.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["HomeServicesSection", () => HomeServicesSection]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/image.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$1$2e$14$2e$0_react$40$19$2e$2$2e$6$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$box$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__Box$3e$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/lucide-react@1.14.0_react@19.2.6/node_modules/lucide-react/dist/esm/icons/box.mjs [app-rsc] (ecmascript) <export default as Box>",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$1$2e$14$2e$0_react$40$19$2e$2$2e$6$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$gamepad$2d$2$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__Gamepad2$3e$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/lucide-react@1.14.0_react@19.2.6/node_modules/lucide-react/dist/esm/icons/gamepad-2.mjs [app-rsc] (ecmascript) <export default as Gamepad2>",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$1$2e$14$2e$0_react$40$19$2e$2$2e$6$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$glasses$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__Glasses$3e$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/lucide-react@1.14.0_react@19.2.6/node_modules/lucide-react/dist/esm/icons/glasses.mjs [app-rsc] (ecmascript) <export default as Glasses>",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$1$2e$14$2e$0_react$40$19$2e$2$2e$6$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$monitor$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__Monitor$3e$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/lucide-react@1.14.0_react@19.2.6/node_modules/lucide-react/dist/esm/icons/monitor.mjs [app-rsc] (ecmascript) <export default as Monitor>",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$1$2e$14$2e$0_react$40$19$2e$2$2e$6$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$smartphone$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__Smartphone$3e$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/lucide-react@1.14.0_react@19.2.6/node_modules/lucide-react/dist/esm/icons/smartphone.mjs [app-rsc] (ecmascript) <export default as Smartphone>",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$1$2e$14$2e$0_react$40$19$2e$2$2e$6$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__Sparkles$3e$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/lucide-react@1.14.0_react@19.2.6/node_modules/lucide-react/dist/esm/icons/sparkles.mjs [app-rsc] (ecmascript) <export default as Sparkles>",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$molecules$2f$home$2f$HomeServiceRow$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/molecules/home/HomeServiceRow.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$constants$2f$home$2d$media$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/constants/home-media.ts [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$home$2d$nav$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/lib/home-nav.ts [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i("[project]/lib/utils.ts [app-rsc] (ecmascript)");
+    const serviceIcons = [
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$1$2e$14$2e$0_react$40$19$2e$2$2e$6$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$smartphone$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__Smartphone$3e$__[
+        "Smartphone"
+      ],
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$1$2e$14$2e$0_react$40$19$2e$2$2e$6$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$monitor$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__Monitor$3e$__[
+        "Monitor"
+      ],
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$1$2e$14$2e$0_react$40$19$2e$2$2e$6$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$gamepad$2d$2$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__Gamepad2$3e$__[
+        "Gamepad2"
+      ],
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$1$2e$14$2e$0_react$40$19$2e$2$2e$6$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$glasses$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__Glasses$3e$__[
+        "Glasses"
+      ],
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$1$2e$14$2e$0_react$40$19$2e$2$2e$6$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__Sparkles$3e$__[
+        "Sparkles"
+      ],
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$1$2e$14$2e$0_react$40$19$2e$2$2e$6$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$box$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__Box$3e$__[
+        "Box"
+      ],
+    ];
+    const HomeServicesSection = ({ locale, copy, className }) => {
+      return /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        "section",
+        {
+          id: "services",
+          "aria-labelledby": "services-panel-title",
+          className: (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "cn"
+          ])("relative py-16 sm:py-20 lg:py-28", className),
+          children: [
+            /*#__PURE__*/ (0,
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+              "jsxDEV"
+            ])(
+              "div",
+              {
+                className: "absolute inset-0 -z-10",
+                children: [
+                  /*#__PURE__*/ (0,
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "jsxDEV"
+                  ])(
+                    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "default"
+                    ],
+                    {
+                      src: __TURBOPACK__imported__module__$5b$project$5d2f$constants$2f$home$2d$media$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                        "HOME_MEDIA"
+                      ].hero.servicesBackdrop,
+                      alt: copy.a11y.backdrop,
+                      fill: true,
+                      className: "object-cover",
+                      sizes: "100vw",
+                    },
+                    void 0,
+                    false,
+                    {
+                      fileName:
+                        "[project]/components/organisms/home/HomeServicesSection.tsx",
+                      lineNumber: 33,
+                      columnNumber: 9,
+                    },
+                    ("TURBOPACK compile-time value", void 0),
+                  ),
+                  /*#__PURE__*/ (0,
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "jsxDEV"
+                  ])(
+                    "div",
+                    {
+                      className:
+                        "absolute inset-0 bg-gradient-to-b from-[var(--color-overlay-dark-strong)] via-[var(--color-overlay-dark-medium)] to-[var(--color-overlay-dark-strong)]",
+                      "aria-hidden": true,
+                    },
+                    void 0,
+                    false,
+                    {
+                      fileName:
+                        "[project]/components/organisms/home/HomeServicesSection.tsx",
+                      lineNumber: 40,
+                      columnNumber: 9,
+                    },
+                    ("TURBOPACK compile-time value", void 0),
+                  ),
+                  /*#__PURE__*/ (0,
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "jsxDEV"
+                  ])(
+                    "div",
+                    {
+                      className:
+                        "absolute inset-0 backdrop-blur-[var(--blur-backdrop-soft)]",
+                      "aria-hidden": true,
+                    },
+                    void 0,
+                    false,
+                    {
+                      fileName:
+                        "[project]/components/organisms/home/HomeServicesSection.tsx",
+                      lineNumber: 44,
+                      columnNumber: 9,
+                    },
+                    ("TURBOPACK compile-time value", void 0),
+                  ),
+                ],
+              },
+              void 0,
+              true,
+              {
+                fileName:
+                  "[project]/components/organisms/home/HomeServicesSection.tsx",
+                lineNumber: 32,
+                columnNumber: 7,
+              },
+              ("TURBOPACK compile-time value", void 0),
+            ),
+            /*#__PURE__*/ (0,
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+              "jsxDEV"
+            ])(
+              "div",
+              {
+                className: "container",
+                children: /*#__PURE__*/ (0,
+                __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                  "jsxDEV"
+                ])(
+                  "div",
+                  {
+                    className:
+                      "mx-auto max-w-[65rem] rounded-[20px] border border-[var(--color-border)]/30 bg-[var(--color-overlay-dark-medium)] p-6 shadow-[var(--shadow-card)] backdrop-blur-md sm:p-10 lg:p-14",
+                    children: [
+                      /*#__PURE__*/ (0,
+                      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                        "jsxDEV"
+                      ])(
+                        "div",
+                        {
+                          className:
+                            "mx-auto max-w-[52rem] space-y-4 text-center",
+                          children: [
+                            /*#__PURE__*/ (0,
+                            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                              "jsxDEV"
+                            ])(
+                              "p",
+                              {
+                                className:
+                                  "text-base font-bold leading-[187.5%] text-[var(--color-text-primary)]",
+                                children: copy.panelEyebrow,
+                              },
+                              void 0,
+                              false,
+                              {
+                                fileName:
+                                  "[project]/components/organisms/home/HomeServicesSection.tsx",
+                                lineNumber: 52,
+                                columnNumber: 13,
+                              },
+                              ("TURBOPACK compile-time value", void 0),
+                            ),
+                            /*#__PURE__*/ (0,
+                            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                              "jsxDEV"
+                            ])(
+                              "h2",
+                              {
+                                id: "services-panel-title",
+                                className:
+                                  "text-balance font-[family-name:var(--font-family-sans)] text-[1.75rem] font-bold leading-[187.5%] text-[var(--color-text-primary)] sm:text-[1.875rem]",
+                                children: copy.panelTitle,
+                              },
+                              void 0,
+                              false,
+                              {
+                                fileName:
+                                  "[project]/components/organisms/home/HomeServicesSection.tsx",
+                                lineNumber: 55,
+                                columnNumber: 13,
+                              },
+                              ("TURBOPACK compile-time value", void 0),
+                            ),
+                          ],
+                        },
+                        void 0,
+                        true,
+                        {
+                          fileName:
+                            "[project]/components/organisms/home/HomeServicesSection.tsx",
+                          lineNumber: 51,
+                          columnNumber: 11,
+                        },
+                        ("TURBOPACK compile-time value", void 0),
+                      ),
+                      /*#__PURE__*/ (0,
+                      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                        "jsxDEV"
+                      ])(
+                        "div",
+                        {
+                          className:
+                            "mt-12 grid gap-x-10 gap-y-0 md:grid-cols-2",
+                          children: copy.items.map((item, index) => {
+                            const Icon =
+                              serviceIcons[index] ??
+                              __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$1$2e$14$2e$0_react$40$19$2e$2$2e$6$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$box$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__Box$3e$__[
+                                "Box"
+                              ];
+                            return /*#__PURE__*/ (0,
+                            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                              "jsxDEV"
+                            ])(
+                              __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$molecules$2f$home$2f$HomeServiceRow$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                                "HomeServiceRow"
+                              ],
+                              {
+                                title: item.title,
+                                href: (0,
+                                __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$home$2d$nav$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                                  "buildHomeNavHref"
+                                ])(locale, "contact"),
+                                ariaLabel: item.a11y,
+                                icon: /*#__PURE__*/ (0,
+                                __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                                  "jsxDEV"
+                                ])(
+                                  Icon,
+                                  {
+                                    className: "size-6",
+                                    "aria-hidden": true,
+                                  },
+                                  void 0,
+                                  false,
+                                  {
+                                    fileName:
+                                      "[project]/components/organisms/home/HomeServicesSection.tsx",
+                                    lineNumber: 71,
+                                    columnNumber: 25,
+                                  },
+                                  ("TURBOPACK compile-time value", void 0),
+                                ),
+                              },
+                              item.title,
+                              false,
+                              {
+                                fileName:
+                                  "[project]/components/organisms/home/HomeServicesSection.tsx",
+                                lineNumber: 66,
+                                columnNumber: 17,
+                              },
+                              ("TURBOPACK compile-time value", void 0),
+                            );
+                          }),
+                        },
+                        void 0,
+                        false,
+                        {
+                          fileName:
+                            "[project]/components/organisms/home/HomeServicesSection.tsx",
+                          lineNumber: 62,
+                          columnNumber: 11,
+                        },
+                        ("TURBOPACK compile-time value", void 0),
+                      ),
+                    ],
+                  },
+                  void 0,
+                  true,
+                  {
+                    fileName:
+                      "[project]/components/organisms/home/HomeServicesSection.tsx",
+                    lineNumber: 50,
+                    columnNumber: 9,
+                  },
+                  ("TURBOPACK compile-time value", void 0),
+                ),
+              },
+              void 0,
+              false,
+              {
+                fileName:
+                  "[project]/components/organisms/home/HomeServicesSection.tsx",
+                lineNumber: 49,
+                columnNumber: 7,
+              },
+              ("TURBOPACK compile-time value", void 0),
+            ),
+          ],
+        },
+        void 0,
+        true,
+        {
+          fileName:
+            "[project]/components/organisms/home/HomeServicesSection.tsx",
+          lineNumber: 27,
+          columnNumber: 5,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+    };
+  },
+  "[project]/components/atoms/home/HomeDecorDots.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["HomeDecorDots", () => HomeDecorDots]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i("[project]/lib/utils.ts [app-rsc] (ecmascript)");
+    const HomeDecorDots = ({ className, "aria-label": ariaLabel }) => {
+      return /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        "div",
+        {
+          "aria-hidden": ariaLabel ? undefined : true,
+          "aria-label": ariaLabel,
+          className: (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "cn"
+          ])(
+            "grid w-[196px] max-w-full grid-cols-7 gap-x-3 gap-y-3",
+            className,
+          ),
+          children: Array.from({
+            length: 28,
+          }).map((_, index) =>
+            /*#__PURE__*/ (0,
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+              "jsxDEV"
+            ])(
+              "span",
+              {
+                className:
+                  "size-[7px] rounded-full bg-[var(--color-brand-soft)]",
+              },
+              index,
+              false,
+              {
+                fileName: "[project]/components/atoms/home/HomeDecorDots.tsx",
+                lineNumber: 16,
+                columnNumber: 9,
+              },
+              ("TURBOPACK compile-time value", void 0),
+            ),
+          ),
+        },
+        void 0,
+        false,
+        {
+          fileName: "[project]/components/atoms/home/HomeDecorDots.tsx",
+          lineNumber: 10,
+          columnNumber: 5,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+    };
+  },
+  "[project]/components/organisms/home/HomeStorySection.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["HomeStorySection", () => HomeStorySection]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$atoms$2f$home$2f$HomeDecorDots$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/atoms/home/HomeDecorDots.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i("[project]/lib/utils.ts [app-rsc] (ecmascript)");
+    const HomeStorySection = ({ title, body, decorAriaLabel, className }) => {
+      return /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        "section",
+        {
+          id: "about",
+          className: (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "cn"
+          ])("container pb-12 sm:pb-16 lg:pb-20", className),
+          children: /*#__PURE__*/ (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "jsxDEV"
+          ])(
+            "div",
+            {
+              className:
+                "flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-16",
+              children: [
+                /*#__PURE__*/ (0,
+                __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                  "jsxDEV"
+                ])(
+                  "div",
+                  {
+                    className: "max-w-[34rem] space-y-6",
+                    children: [
+                      /*#__PURE__*/ (0,
+                      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                        "jsxDEV"
+                      ])(
+                        "h2",
+                        {
+                          className:
+                            "font-[family-name:var(--font-family-sans)] text-[1.875rem] font-semibold leading-[187.5%] text-[var(--color-text-primary)]",
+                          children: title,
+                        },
+                        void 0,
+                        false,
+                        {
+                          fileName:
+                            "[project]/components/organisms/home/HomeStorySection.tsx",
+                          lineNumber: 16,
+                          columnNumber: 11,
+                        },
+                        ("TURBOPACK compile-time value", void 0),
+                      ),
+                      /*#__PURE__*/ (0,
+                      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                        "jsxDEV"
+                      ])(
+                        "p",
+                        {
+                          className:
+                            "text-base leading-[187.5%] text-[var(--color-text-primary)]",
+                          children: body,
+                        },
+                        void 0,
+                        false,
+                        {
+                          fileName:
+                            "[project]/components/organisms/home/HomeStorySection.tsx",
+                          lineNumber: 19,
+                          columnNumber: 11,
+                        },
+                        ("TURBOPACK compile-time value", void 0),
+                      ),
+                    ],
+                  },
+                  void 0,
+                  true,
+                  {
+                    fileName:
+                      "[project]/components/organisms/home/HomeStorySection.tsx",
+                    lineNumber: 15,
+                    columnNumber: 9,
+                  },
+                  ("TURBOPACK compile-time value", void 0),
+                ),
+                /*#__PURE__*/ (0,
+                __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                  "jsxDEV"
+                ])(
+                  "div",
+                  {
+                    className: "flex justify-start lg:justify-end",
+                    children: /*#__PURE__*/ (0,
+                    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "jsxDEV"
+                    ])(
+                      __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$atoms$2f$home$2f$HomeDecorDots$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                        "HomeDecorDots"
+                      ],
+                      {
+                        "aria-label": decorAriaLabel,
+                      },
+                      void 0,
+                      false,
+                      {
+                        fileName:
+                          "[project]/components/organisms/home/HomeStorySection.tsx",
+                        lineNumber: 22,
+                        columnNumber: 11,
+                      },
+                      ("TURBOPACK compile-time value", void 0),
+                    ),
+                  },
+                  void 0,
+                  false,
+                  {
+                    fileName:
+                      "[project]/components/organisms/home/HomeStorySection.tsx",
+                    lineNumber: 21,
+                    columnNumber: 9,
+                  },
+                  ("TURBOPACK compile-time value", void 0),
+                ),
+              ],
+            },
+            void 0,
+            true,
+            {
+              fileName:
+                "[project]/components/organisms/home/HomeStorySection.tsx",
+              lineNumber: 14,
+              columnNumber: 7,
+            },
+            ("TURBOPACK compile-time value", void 0),
+          ),
+        },
+        void 0,
+        false,
+        {
+          fileName: "[project]/components/organisms/home/HomeStorySection.tsx",
+          lineNumber: 13,
+          columnNumber: 5,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+    };
+  },
+  "[project]/components/organisms/home/HomeTechLogos.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["HomeTechLogos", () => HomeTechLogos]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/image.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$constants$2f$home$2d$media$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/constants/home-media.ts [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i("[project]/lib/utils.ts [app-rsc] (ecmascript)");
+    const HomeTechLogos = ({ a11y, className }) => {
+      const items = [
+        {
+          src: __TURBOPACK__imported__module__$5b$project$5d2f$constants$2f$home$2d$media$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "HOME_MEDIA"
+          ].engines.unreal,
+          label: a11y.unreal,
+          className: "h-10 w-auto sm:h-12",
+        },
+        {
+          src: __TURBOPACK__imported__module__$5b$project$5d2f$constants$2f$home$2d$media$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "HOME_MEDIA"
+          ].engines.unity,
+          label: a11y.unity,
+          className: "h-7 w-auto sm:h-9",
+        },
+        {
+          src: __TURBOPACK__imported__module__$5b$project$5d2f$constants$2f$home$2d$media$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "HOME_MEDIA"
+          ].engines.cryengine,
+          label: a11y.cryengine,
+          className: "h-12 w-auto sm:h-14",
+        },
+      ];
+      return /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        "section",
+        {
+          "aria-label": a11y.strip,
+          className: (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "cn"
+          ])("container py-10 sm:py-14", className),
+          children: /*#__PURE__*/ (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "jsxDEV"
+          ])(
+            "div",
+            {
+              className:
+                "flex flex-wrap items-center justify-center gap-10 opacity-90 sm:gap-16 md:gap-24",
+              children: items.map((item) =>
+                /*#__PURE__*/ (0,
+                __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                  "jsxDEV"
+                ])(
+                  "div",
+                  {
+                    className: "relative flex items-center justify-center",
+                    children: /*#__PURE__*/ (0,
+                    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "jsxDEV"
+                    ])(
+                      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                        "default"
+                      ],
+                      {
+                        src: item.src,
+                        alt: item.label,
+                        width: 160,
+                        height: 64,
+                        className: (0,
+                        __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                          "cn"
+                        ])("w-auto object-contain", item.className),
+                      },
+                      void 0,
+                      false,
+                      {
+                        fileName:
+                          "[project]/components/organisms/home/HomeTechLogos.tsx",
+                        lineNumber: 31,
+                        columnNumber: 13,
+                      },
+                      ("TURBOPACK compile-time value", void 0),
+                    ),
+                  },
+                  item.src,
+                  false,
+                  {
+                    fileName:
+                      "[project]/components/organisms/home/HomeTechLogos.tsx",
+                    lineNumber: 30,
+                    columnNumber: 11,
+                  },
+                  ("TURBOPACK compile-time value", void 0),
+                ),
+              ),
+            },
+            void 0,
+            false,
+            {
+              fileName: "[project]/components/organisms/home/HomeTechLogos.tsx",
+              lineNumber: 28,
+              columnNumber: 7,
+            },
+            ("TURBOPACK compile-time value", void 0),
+          ),
+        },
+        void 0,
+        false,
+        {
+          fileName: "[project]/components/organisms/home/HomeTechLogos.tsx",
+          lineNumber: 24,
+          columnNumber: 5,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+    };
+  },
+  "[project]/components/molecules/home/HomeTrendingCard.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["HomeTrendingCard", () => HomeTrendingCard]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/image.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$1$2e$14$2e$0_react$40$19$2e$2$2e$6$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$flame$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__Flame$3e$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/lucide-react@1.14.0_react@19.2.6/node_modules/lucide-react/dist/esm/icons/flame.mjs [app-rsc] (ecmascript) <export default as Flame>",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i("[project]/lib/utils.ts [app-rsc] (ecmascript)");
+    const HomeTrendingCard = ({
+      imageSrc,
+      followersLabel,
+      imageAlt,
+      followersAriaLabel,
+      className,
+    }) => {
+      return /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        "article",
+        {
+          className: (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "cn"
+          ])(
+            "group relative overflow-hidden rounded-[20px] shadow-[var(--shadow-card)] transition-transform duration-300 will-change-transform hover:-translate-y-1",
+            className,
+          ),
+          children: [
+            /*#__PURE__*/ (0,
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+              "jsxDEV"
+            ])(
+              "div",
+              {
+                className: "relative aspect-[251/277] w-full",
+                children: /*#__PURE__*/ (0,
+                __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                  "jsxDEV"
+                ])(
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "default"
+                  ],
+                  {
+                    src: imageSrc,
+                    alt: imageAlt,
+                    fill: true,
+                    sizes:
+                      "(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 280px",
+                    className:
+                      "object-cover transition-transform duration-500 group-hover:scale-[1.03]",
+                  },
+                  void 0,
+                  false,
+                  {
+                    fileName:
+                      "[project]/components/molecules/home/HomeTrendingCard.tsx",
+                    lineNumber: 29,
+                    columnNumber: 9,
+                  },
+                  ("TURBOPACK compile-time value", void 0),
+                ),
+              },
+              void 0,
+              false,
+              {
+                fileName:
+                  "[project]/components/molecules/home/HomeTrendingCard.tsx",
+                lineNumber: 28,
+                columnNumber: 7,
+              },
+              ("TURBOPACK compile-time value", void 0),
+            ),
+            /*#__PURE__*/ (0,
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+              "jsxDEV"
+            ])(
+              "div",
+              {
+                className:
+                  "pointer-events-none absolute inset-x-0 bottom-0 flex items-center gap-2 px-4 pb-4 pt-10",
+                children: /*#__PURE__*/ (0,
+                __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                  "jsxDEV"
+                ])(
+                  "div",
+                  {
+                    "aria-label": followersAriaLabel,
+                    className:
+                      "flex items-center gap-2 rounded-md bg-[var(--color-overlay-dark-medium)] px-3 py-1 text-[var(--color-text-primary)] backdrop-blur-sm",
+                    children: [
+                      /*#__PURE__*/ (0,
+                      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                        "jsxDEV"
+                      ])(
+                        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$lucide$2d$react$40$1$2e$14$2e$0_react$40$19$2e$2$2e$6$2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$flame$2e$mjs__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$export__default__as__Flame$3e$__[
+                          "Flame"
+                        ],
+                        {
+                          className: "size-6 text-[var(--color-brand-primary)]",
+                          "aria-hidden": true,
+                        },
+                        void 0,
+                        false,
+                        {
+                          fileName:
+                            "[project]/components/molecules/home/HomeTrendingCard.tsx",
+                          lineNumber: 42,
+                          columnNumber: 11,
+                        },
+                        ("TURBOPACK compile-time value", void 0),
+                      ),
+                      /*#__PURE__*/ (0,
+                      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                        "jsxDEV"
+                      ])(
+                        "span",
+                        {
+                          className:
+                            "font-[family-name:var(--font-family-alt)] text-[1.375rem] font-medium leading-[187.5%]",
+                          children: followersLabel,
+                        },
+                        void 0,
+                        false,
+                        {
+                          fileName:
+                            "[project]/components/molecules/home/HomeTrendingCard.tsx",
+                          lineNumber: 43,
+                          columnNumber: 11,
+                        },
+                        ("TURBOPACK compile-time value", void 0),
+                      ),
+                    ],
+                  },
+                  void 0,
+                  true,
+                  {
+                    fileName:
+                      "[project]/components/molecules/home/HomeTrendingCard.tsx",
+                    lineNumber: 38,
+                    columnNumber: 9,
+                  },
+                  ("TURBOPACK compile-time value", void 0),
+                ),
+              },
+              void 0,
+              false,
+              {
+                fileName:
+                  "[project]/components/molecules/home/HomeTrendingCard.tsx",
+                lineNumber: 37,
+                columnNumber: 7,
+              },
+              ("TURBOPACK compile-time value", void 0),
+            ),
+          ],
+        },
+        void 0,
+        true,
+        {
+          fileName: "[project]/components/molecules/home/HomeTrendingCard.tsx",
+          lineNumber: 22,
+          columnNumber: 5,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+    };
+  },
+  "[project]/components/organisms/home/HomeTrendingSection.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["HomeTrendingSection", () => HomeTrendingSection]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$molecules$2f$home$2f$HomeSeeAllLink$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/molecules/home/HomeSeeAllLink.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$molecules$2f$home$2f$HomeTrendingCard$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/molecules/home/HomeTrendingCard.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$constants$2f$home$2d$media$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/constants/home-media.ts [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$home$2d$nav$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/lib/home-nav.ts [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i("[project]/lib/utils.ts [app-rsc] (ecmascript)");
+    const HomeTrendingSection = ({ locale, copy, className }) => {
+      return /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        "section",
+        {
+          id: "trending",
+          "aria-label": copy.a11y.section,
+          className: (0,
+          __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$utils$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+            "cn"
+          ])("container space-y-8 py-16 sm:py-20 lg:py-24", className),
+          children: [
+            /*#__PURE__*/ (0,
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+              "jsxDEV"
+            ])(
+              "div",
+              {
+                className:
+                  "flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between",
+                children: [
+                  /*#__PURE__*/ (0,
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "jsxDEV"
+                  ])(
+                    "h2",
+                    {
+                      className:
+                        "max-w-xl font-[family-name:var(--font-family-alt)] text-[1.75rem] font-bold leading-tight text-[var(--color-text-primary)] sm:text-[1.9375rem]",
+                      children: copy.title,
+                    },
+                    void 0,
+                    false,
+                    {
+                      fileName:
+                        "[project]/components/organisms/home/HomeTrendingSection.tsx",
+                      lineNumber: 32,
+                      columnNumber: 9,
+                    },
+                    ("TURBOPACK compile-time value", void 0),
+                  ),
+                  /*#__PURE__*/ (0,
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "jsxDEV"
+                  ])(
+                    __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$molecules$2f$home$2f$HomeSeeAllLink$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "HomeSeeAllLink"
+                    ],
+                    {
+                      href: (0,
+                      __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$home$2d$nav$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                        "buildHomeNavHref"
+                      ])(locale, "portfolio"),
+                      label: copy.seeAll,
+                      ariaLabel: copy.a11y.seeAllTrending,
+                      className: "self-start sm:self-auto",
+                    },
+                    void 0,
+                    false,
+                    {
+                      fileName:
+                        "[project]/components/organisms/home/HomeTrendingSection.tsx",
+                      lineNumber: 35,
+                      columnNumber: 9,
+                    },
+                    ("TURBOPACK compile-time value", void 0),
+                  ),
+                ],
+              },
+              void 0,
+              true,
+              {
+                fileName:
+                  "[project]/components/organisms/home/HomeTrendingSection.tsx",
+                lineNumber: 31,
+                columnNumber: 7,
+              },
+              ("TURBOPACK compile-time value", void 0),
+            ),
+            /*#__PURE__*/ (0,
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+              "jsxDEV"
+            ])(
+              "div",
+              {
+                className: "grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6",
+                children:
+                  __TURBOPACK__imported__module__$5b$project$5d2f$constants$2f$home$2d$media$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "HOME_MEDIA"
+                  ].trending.map((src, index) =>
+                    /*#__PURE__*/ (0,
+                    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "jsxDEV"
+                    ])(
+                      __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$molecules$2f$home$2f$HomeTrendingCard$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                        "HomeTrendingCard"
+                      ],
+                      {
+                        imageSrc: src,
+                        followersLabel: copy.followersLabel,
+                        imageAlt: `${copy.a11y.cardImage} ${index + 1}`,
+                        followersAriaLabel: copy.a11y.followers,
+                      },
+                      src,
+                      false,
+                      {
+                        fileName:
+                          "[project]/components/organisms/home/HomeTrendingSection.tsx",
+                        lineNumber: 44,
+                        columnNumber: 11,
+                      },
+                      ("TURBOPACK compile-time value", void 0),
+                    ),
+                  ),
+              },
+              void 0,
+              false,
+              {
+                fileName:
+                  "[project]/components/organisms/home/HomeTrendingSection.tsx",
+                lineNumber: 42,
+                columnNumber: 7,
+              },
+              ("TURBOPACK compile-time value", void 0),
+            ),
+          ],
+        },
+        void 0,
+        true,
+        {
+          fileName:
+            "[project]/components/organisms/home/HomeTrendingSection.tsx",
+          lineNumber: 26,
+          columnNumber: 5,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+    };
+  },
+  "[project]/components/templates/HomePageTemplate.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["HomePageTemplate", () => HomePageTemplate]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeFooter$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/organisms/home/HomeFooter.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeHeader$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/organisms/home/HomeHeader.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeHero$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/organisms/home/HomeHero.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeIntroStatement$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/organisms/home/HomeIntroStatement.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeNewsletterSection$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/organisms/home/HomeNewsletterSection.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeProjectsSection$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/organisms/home/HomeProjectsSection.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeServicesSection$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/organisms/home/HomeServicesSection.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeStorySection$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/organisms/home/HomeStorySection.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeTechLogos$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/organisms/home/HomeTechLogos.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeTrendingSection$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/organisms/home/HomeTrendingSection.tsx [app-rsc] (ecmascript)",
+      );
+    const HomePageTemplate = ({ locale, messages }) => {
+      const { home } = messages;
+      return /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        "div",
+        {
+          className:
+            "min-h-screen bg-[var(--color-background-surface)] text-[var(--color-text-primary)]",
+          children: [
+            /*#__PURE__*/ (0,
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+              "jsxDEV"
+            ])(
+              __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeHeader$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                "HomeHeader"
+              ],
+              {
+                locale: locale,
+                messages: messages,
+              },
+              void 0,
+              false,
+              {
+                fileName: "[project]/components/templates/HomePageTemplate.tsx",
+                lineNumber: 24,
+                columnNumber: 7,
+              },
+              ("TURBOPACK compile-time value", void 0),
+            ),
+            /*#__PURE__*/ (0,
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+              "jsxDEV"
+            ])(
+              "main",
+              {
+                children: [
+                  /*#__PURE__*/ (0,
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "jsxDEV"
+                  ])(
+                    __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeHero$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "HomeHero"
+                    ],
+                    {
+                      locale: locale,
+                      copy: home.hero,
+                    },
+                    void 0,
+                    false,
+                    {
+                      fileName:
+                        "[project]/components/templates/HomePageTemplate.tsx",
+                      lineNumber: 26,
+                      columnNumber: 9,
+                    },
+                    ("TURBOPACK compile-time value", void 0),
+                  ),
+                  /*#__PURE__*/ (0,
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "jsxDEV"
+                  ])(
+                    __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeTechLogos$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "HomeTechLogos"
+                    ],
+                    {
+                      a11y: home.engines.a11y,
+                    },
+                    void 0,
+                    false,
+                    {
+                      fileName:
+                        "[project]/components/templates/HomePageTemplate.tsx",
+                      lineNumber: 27,
+                      columnNumber: 9,
+                    },
+                    ("TURBOPACK compile-time value", void 0),
+                  ),
+                  /*#__PURE__*/ (0,
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "jsxDEV"
+                  ])(
+                    __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeIntroStatement$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "HomeIntroStatement"
+                    ],
+                    {
+                      statement: home.intro.statement,
+                    },
+                    void 0,
+                    false,
+                    {
+                      fileName:
+                        "[project]/components/templates/HomePageTemplate.tsx",
+                      lineNumber: 28,
+                      columnNumber: 9,
+                    },
+                    ("TURBOPACK compile-time value", void 0),
+                  ),
+                  /*#__PURE__*/ (0,
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "jsxDEV"
+                  ])(
+                    __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeStorySection$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "HomeStorySection"
+                    ],
+                    {
+                      title: home.story.title,
+                      body: home.story.body,
+                      decorAriaLabel: home.services.a11y.decorativeGrid,
+                    },
+                    void 0,
+                    false,
+                    {
+                      fileName:
+                        "[project]/components/templates/HomePageTemplate.tsx",
+                      lineNumber: 29,
+                      columnNumber: 9,
+                    },
+                    ("TURBOPACK compile-time value", void 0),
+                  ),
+                  /*#__PURE__*/ (0,
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "jsxDEV"
+                  ])(
+                    __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeServicesSection$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "HomeServicesSection"
+                    ],
+                    {
+                      locale: locale,
+                      copy: {
+                        panelEyebrow: home.services.panelEyebrow,
+                        panelTitle: home.services.panelTitle,
+                        items: home.services.items,
+                        a11y: {
+                          backdrop: home.services.a11y.backdrop,
+                        },
+                      },
+                    },
+                    void 0,
+                    false,
+                    {
+                      fileName:
+                        "[project]/components/templates/HomePageTemplate.tsx",
+                      lineNumber: 34,
+                      columnNumber: 9,
+                    },
+                    ("TURBOPACK compile-time value", void 0),
+                  ),
+                  /*#__PURE__*/ (0,
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "jsxDEV"
+                  ])(
+                    __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeTrendingSection$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "HomeTrendingSection"
+                    ],
+                    {
+                      locale: locale,
+                      copy: home.trending,
+                    },
+                    void 0,
+                    false,
+                    {
+                      fileName:
+                        "[project]/components/templates/HomePageTemplate.tsx",
+                      lineNumber: 45,
+                      columnNumber: 9,
+                    },
+                    ("TURBOPACK compile-time value", void 0),
+                  ),
+                  /*#__PURE__*/ (0,
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "jsxDEV"
+                  ])(
+                    __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeProjectsSection$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "HomeProjectsSection"
+                    ],
+                    {
+                      locale: locale,
+                      copy: home.projects,
+                    },
+                    void 0,
+                    false,
+                    {
+                      fileName:
+                        "[project]/components/templates/HomePageTemplate.tsx",
+                      lineNumber: 46,
+                      columnNumber: 9,
+                    },
+                    ("TURBOPACK compile-time value", void 0),
+                  ),
+                  /*#__PURE__*/ (0,
+                  __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                    "jsxDEV"
+                  ])(
+                    __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeNewsletterSection$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                      "HomeNewsletterSection"
+                    ],
+                    {
+                      copy: home.newsletter,
+                    },
+                    void 0,
+                    false,
+                    {
+                      fileName:
+                        "[project]/components/templates/HomePageTemplate.tsx",
+                      lineNumber: 47,
+                      columnNumber: 9,
+                    },
+                    ("TURBOPACK compile-time value", void 0),
+                  ),
+                ],
+              },
+              void 0,
+              true,
+              {
+                fileName: "[project]/components/templates/HomePageTemplate.tsx",
+                lineNumber: 25,
+                columnNumber: 7,
+              },
+              ("TURBOPACK compile-time value", void 0),
+            ),
+            /*#__PURE__*/ (0,
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+              "jsxDEV"
+            ])(
+              __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$organisms$2f$home$2f$HomeFooter$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+                "HomeFooter"
+              ],
+              {
+                locale: locale,
+                copy: {
+                  aboutTitle: home.footer.aboutTitle,
+                  aboutBody: home.footer.aboutBody,
+                  midBody: home.footer.midBody,
+                  contactTitle: home.footer.contactTitle,
+                  contactBody: home.footer.contactBody,
+                  phone: home.footer.phone,
+                  brandHandle: home.footer.brandHandle,
+                  links: home.footer.links,
+                  copyright: home.footer.copyright,
+                  a11y: home.footer.a11y,
+                },
+              },
+              void 0,
+              false,
+              {
+                fileName: "[project]/components/templates/HomePageTemplate.tsx",
+                lineNumber: 49,
+                columnNumber: 7,
+              },
+              ("TURBOPACK compile-time value", void 0),
+            ),
+          ],
+        },
+        void 0,
+        true,
+        {
+          fileName: "[project]/components/templates/HomePageTemplate.tsx",
+          lineNumber: 23,
+          columnNumber: 5,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+    };
+  },
+  "[project]/app/[locale]/page.tsx [app-rsc] (ecmascript)",
+  (__turbopack_context__) => {
+    "use strict";
+
+    __turbopack_context__.s(["default", () => __TURBOPACK__default__export__]);
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$api$2f$navigation$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$locals$3e$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/api/navigation.react-server.js [app-rsc] (ecmascript) <locals>",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$client$2f$components$2f$navigation$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/node_modules/.pnpm/next@16.2.6_@babel+core@7.2_b2b5bf9f887181a2984b81848e41da58/node_modules/next/dist/client/components/navigation.react-server.js [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$templates$2f$HomePageTemplate$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/components/templates/HomePageTemplate.tsx [app-rsc] (ecmascript)",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$lang$2f$getMessages$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$locals$3e$__ =
+      __turbopack_context__.i(
+        "[project]/lang/getMessages.ts [app-rsc] (ecmascript) <locals>",
+      );
+    var __TURBOPACK__imported__module__$5b$project$5d2f$lang$2f$locales$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ =
+      __turbopack_context__.i(
+        "[project]/lang/locales.ts [app-rsc] (ecmascript)",
+      );
+    const LocalePage = async ({ params }) => {
+      const { locale: localeCandidate } = await params;
+      if (
+        !__TURBOPACK__imported__module__$5b$project$5d2f$lang$2f$locales$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+          "locales"
+        ].includes(localeCandidate)
+      ) {
+        (0,
+        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$client$2f$components$2f$navigation$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+          "notFound"
+        ])();
+      }
+      const locale = localeCandidate;
+      const messages = await (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$lang$2f$getMessages$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$locals$3e$__[
+        "getMessages"
+      ])(locale);
+      return /*#__PURE__*/ (0,
+      __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$2$2e$6_$40$babel$2b$core$40$7$2e$2_b2b5bf9f887181a2984b81848e41da58$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+        "jsxDEV"
+      ])(
+        __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$templates$2f$HomePageTemplate$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__[
+          "HomePageTemplate"
+        ],
+        {
+          locale: locale,
+          messages: messages,
+        },
+        void 0,
+        false,
+        {
+          fileName: "[project]/app/[locale]/page.tsx",
+          lineNumber: 22,
+          columnNumber: 10,
+        },
+        ("TURBOPACK compile-time value", void 0),
+      );
+    };
+    const __TURBOPACK__default__export__ = LocalePage;
+  },
+  "[project]/app/[locale]/page.tsx [app-rsc] (ecmascript, Next.js Server Component)",
+  (__turbopack_context__) => {
+    __turbopack_context__.n(
+      __turbopack_context__.i(
+        "[project]/app/[locale]/page.tsx [app-rsc] (ecmascript)",
+      ),
+    );
+  },
+];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__08hdnja._.js.map

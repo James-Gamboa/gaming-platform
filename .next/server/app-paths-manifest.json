@@ -1,6 +1,16 @@
 {
+  "/[locale]/community/page": "app/[locale]/community/page.js",
+  "/[locale]/esports/page": "app/[locale]/esports/page.js",
+  "/[locale]/guides/page": "app/[locale]/guides/page.js",
+  "/[locale]/news/page": "app/[locale]/news/page.js",
   "/[locale]/page": "app/[locale]/page.js",
+  "/[locale]/releases/page": "app/[locale]/releases/page.js",
+  "/[locale]/reviews/page": "app/[locale]/reviews/page.js",
+  "/[locale]/top-games/page": "app/[locale]/top-games/page.js",
+  "/[locale]/trending/page": "app/[locale]/trending/page.js",
+  "/[locale]/upcoming/page": "app/[locale]/upcoming/page.js",
   "/_global-error/page": "app/_global-error/page.js",
   "/_not-found/page": "app/_not-found/page.js",
+  "/icon.svg/route": "app/icon.svg/route.js",
   "/page": "app/page.js"
 }

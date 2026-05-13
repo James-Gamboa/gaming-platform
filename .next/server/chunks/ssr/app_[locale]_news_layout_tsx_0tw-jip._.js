@@ -1,0 +1,3 @@
+module.exports=[70646,a=>{"use strict";var b=a.i(54523),c=a.i(95028),d=a.i(32180);let e=async({params:a})=>{let{locale:b}=await a;if(!d.locales.includes(b))return{title:"News"};let e=await (0,c.getMessages)(b);return{title:e.news.meta.title,description:e.news.meta.description}},f=async({children:a})=>(0,b.jsx)(b.Fragment,{children:a});a.s(["default",0,f,"generateMetadata",0,e])},92330,a=>{a.n(a.i(70646))}];
+
+//# sourceMappingURL=app_%5Blocale%5D_news_layout_tsx_0tw-jip._.js.map

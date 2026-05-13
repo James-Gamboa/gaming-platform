@@ -1,0 +1,44 @@
+/** Minimal RAWG game shape used by this app (see https://rawg.io/apidocs). */
+export type RawgGenre = {
+  id: number;
+  name: string;
+  slug: string;
+};
+
+export type RawgScreenshot = {
+  image: string;
+};
+
+export type RawgGameResult = {
+  id: number;
+  slug: string;
+  name: string;
+  released: string | null;
+  background_image: string | null;
+  short_screenshots?: RawgScreenshot[];
+  rating: number;
+  ratings_count: number;
+  genres?: RawgGenre[];
+};
+
+export type RawgGamesListResponse = {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: RawgGameResult[];
+};
+
+export type RawgGenreResult = {
+  id: number;
+  name: string;
+  slug: string;
+  games_count: number;
+  image_background: string | null;
+};
+
+export type RawgGenresListResponse = {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: RawgGenreResult[];
+};

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -8,9 +8,17 @@ import { usePathname } from "next/navigation";
 import { locales, type Locale } from "@/lang/locales";
 import { cn } from "@/lib/cn";
 
+export type LanguageSwitcherLabels = {
+  navAriaLabel: string;
+  currentLanguagePrefix: string;
+  switchLanguagePrefix: string;
+};
+
 export type LanguageSwitcherProps = {
   currentLocale: Locale;
   className?: string;
+  tone?: "surface" | "inverse";
+  labels?: LanguageSwitcherLabels;
 };
 
 const linkBaseClassName =
@@ -34,11 +42,20 @@ const buildLocaleHref = (
   return `/${targetLocale}${pathname}`;
 };
 
+const defaultLabels: LanguageSwitcherLabels = {
+  navAriaLabel: "Language switcher",
+  currentLanguagePrefix: "Current language",
+  switchLanguagePrefix: "Switch language to",
+};
+
 export const LanguageSwitcher = ({
   currentLocale,
   className,
+  tone = "surface",
+  labels: labelsProp,
 }: LanguageSwitcherProps) => {
   const pathname = usePathname();
+  const labels = labelsProp ?? defaultLabels;
 
   const hrefByLocale = useMemo(() => {
     const map: Partial<Record<Locale, string>> = {};
@@ -48,10 +65,33 @@ export const LanguageSwitcher = ({
     return map as Record<Locale, string>;
   }, [pathname]);
 
+  const inverseLinkClass = (isActive: boolean) =>
+    cn(
+      linkBaseClassName,
+      isActive
+        ? "bg-[var(--color-brand-primary)] text-[var(--color-text-primary)] focus:ring-[var(--color-brand-primary)]"
+        : "bg-transparent text-[var(--color-text-primary)] hover:bg-[var(--color-surface-glass)] focus:ring-[var(--color-text-primary)]",
+    );
+
+  const surfaceLinkClass = (isActive: boolean) =>
+    cn(
+      linkBaseClassName,
+      isActive
+        ? "bg-blue-600 text-white focus:ring-blue-500"
+        : "bg-transparent text-zinc-900 hover:bg-zinc-100 focus:ring-zinc-300",
+    );
+
   return (
-    <nav aria-label="Language switcher" className={cn("flex gap-2", className)}>
+    <nav
+      aria-label={labels.navAriaLabel}
+      className={cn("flex gap-2", className)}
+    >
       {locales.map((locale) => {
         const isActive = locale === currentLocale;
+        const linkClass =
+          tone === "inverse"
+            ? inverseLinkClass(isActive)
+            : surfaceLinkClass(isActive);
         return (
           <Link
             key={locale}
@@ -59,15 +99,10 @@ export const LanguageSwitcher = ({
             aria-current={isActive ? "true" : undefined}
             aria-label={
               isActive
-                ? `Current language: ${locale}`
-                : `Switch language to: ${locale}`
+                ? `${labels.currentLanguagePrefix}: ${locale}`
+                : `${labels.switchLanguagePrefix}: ${locale}`
             }
-            className={cn(
-              linkBaseClassName,
-              isActive
-                ? "bg-blue-600 text-white focus:ring-blue-500"
-                : "bg-transparent text-zinc-900 hover:bg-zinc-100 focus:ring-zinc-300",
-            )}
+            className={linkClass}
           >
             {locale.toUpperCase()}
           </Link>

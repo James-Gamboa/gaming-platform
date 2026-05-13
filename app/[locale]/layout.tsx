@@ -19,7 +19,7 @@ export const generateMetadata = async ({
 
   if (!locales.includes(localeParam as Locale)) {
     return {
-      title: "Gaming Platform",
+      title: "JamesXP",
     };
   }
 
@@ -27,8 +27,8 @@ export const generateMetadata = async ({
   const messages = await getMessages(locale);
 
   return {
-    title: messages.home.title,
-    description: messages.home.subtitle,
+    title: messages.home.meta.title,
+    description: messages.home.meta.description,
   };
 };
 

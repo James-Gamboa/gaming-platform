@@ -1,0 +1,63 @@
+import { getDefaultDiscoverGames } from "@/constants/default-discover-games";
+import { HOME_MEDIA } from "@/constants/home-media";
+import type { getMessages } from "@/lang/getMessages";
+import {
+  buildRawgQueryForNewReleasesFilter,
+  type NewReleasesFilterValue,
+} from "@/lib/rawg/new-releases-filters";
+import { mapRawgResultsToDiscoverCards } from "@/lib/rawg/map-discover-cards";
+import { fetchRawgGames, fetchRawgGenres } from "@/lib/rawg/rawg-fetch";
+import type { Locale } from "@/lang/locales";
+
+import { HomeNewReleasesSection } from "@/components/organisms/home/HomeNewReleasesSection";
+
+export type HomeNewReleasesPortalProps = {
+  locale: Locale;
+  messages: Awaited<ReturnType<typeof getMessages>>;
+  filter: NewReleasesFilterValue;
+  genreId?: number;
+};
+
+export const HomeNewReleasesPortal = async ({
+  locale,
+  messages,
+  filter,
+  genreId,
+}: HomeNewReleasesPortalProps) => {
+  const lang = locale === "es" ? "es" : "en";
+  const query = buildRawgQueryForNewReleasesFilter({ filter, genreId });
+  const payload = await fetchRawgGames(query);
+  const results = payload?.results?.slice(0, 6) ?? [];
+  const fallbackCover = HOME_MEDIA.projects[0];
+  const games =
+    results.length > 0
+      ? mapRawgResultsToDiscoverCards(
+          results,
+          lang,
+          fallbackCover,
+          messages.home.newReleases.a11y.cardImage,
+        )
+      : getDefaultDiscoverGames(
+          locale,
+          messages.home.newReleases.a11y.cardImage,
+        );
+
+  const genresPayload = await fetchRawgGenres(40);
+  const genres =
+    genresPayload?.results
+      ?.slice()
+      .sort((a, b) => (b.games_count ?? 0) - (a.games_count ?? 0))
+      .slice(0, 24)
+      .map((g) => ({ id: g.id, name: g.name })) ?? [];
+
+  return (
+    <HomeNewReleasesSection
+      locale={locale}
+      games={games}
+      genres={genres}
+      currentFilter={filter}
+      currentGenreId={genreId}
+      copy={messages.home.newReleases}
+    />
+  );
+};

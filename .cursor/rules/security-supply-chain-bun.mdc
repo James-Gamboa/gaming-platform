@@ -1,0 +1,55 @@
+---
+description: Security, supply-chain hygiene, and Bun/pnpm package management (no npm) for this repo.
+globs:
+alwaysApply: true
+---
+
+## Package manager and CLI (Bun or pnpm — never npm)
+
+- **Never** use npm to install packages, run scripts, or invoke tooling (`npm`, `npm install`, `npm ci`, `npm run`, `npx`, etc.).
+- **Never** rely on npm-driven automatic lifecycle execution as part of agent workflows.
+- **Allowed package managers:** **Bun** and/or **pnpm** only. Prefer **`bun install`** / **`bun run`** when Bun is available; otherwise **`pnpm install`** / **`pnpm run`** (use **`pnpm dlx`** or **`pnpm exec`** instead of `npx`). This repo’s lockfile is **`pnpm-lock.yaml`** until you intentionally switch to Bun-only (`bun install` and commit `bun.lock`).
+- Treat **Windows** as the primary local environment unless the user specifies otherwise (paths, shells, and tooling assumptions).
+
+### Lifecycle scripts (agent automation)
+
+- **Do not** automatically run package lifecycle hooks such as **`preinstall`**, **`postinstall`**, **`prepare`**, or root **`install`** as part of fixes, installs, or “helpful” automation.
+- If a task truly requires running a script that maps to one of these phases, **stop**, explain the risk, and get explicit user approval with a minimal, scoped command—default remains **no automatic lifecycle execution**.
+
+### `node_modules` and execution boundaries
+
+- **Never** execute or “run” code from inside **`node_modules`** (including ad-hoc `node` on files under that tree). Prefer reading source from the lockfile, package manifests, and trusted upstream docs; use read-only inspection when auditing.
+
+### npm-only dependencies
+
+- If a dependency, install path, or upstream doc **requires npm explicitly** (or ships npm-only install instructions), treat it as a **potential supply-chain or workflow risk**, **report it to the user before proceeding**, and do not silently fall back to npm.
+
+---
+
+## Passive security review and reporting (read-first)
+
+- **Prioritize passive, read-only analysis** (read files, diffs, manifests, lockfiles, CI config) over destructive or network-heavy steps when investigating risk.
+- When reporting findings, **never print complete secrets** (API keys, tokens, passwords, private keys, session cookies). Redact to a short prefix/suffix or fingerprint (e.g. first/last 4 chars) and describe where the secret lives.
+
+### Detect and **report** (do not “fix” by running suspicious code)
+
+- **Suspicious lifecycle scripts** in `package.json` or workspace packages (unexpected `curl`/`wget`, downloads, `eval`, encoded blobs, one-liners).
+- **Dependencies installed from Git URLs** (or other non-registry sources) in manifests or lockfiles—flag provenance and review necessity.
+- **Typosquatting** signals: names very close to popular packages, new/unmaintained publishers, odd install size or postinstall behavior.
+- **Obfuscated payloads**, heavy minification in unexpected places, or **inline base64** blobs in scripts or install steps.
+- Dangerous patterns in repo or dependency metadata: **`child_process`**, **`powershell`**, **`cmd.exe`**, **`curl`**, **`wget`**, **`eval`**, dynamic `Function(...)`, unexpected **`atob`/`Buffer.from`** chains—report context and file path, avoid executing.
+
+### Known ecosystem / campaign indicators (report if seen)
+
+- References or artifacts associated with **Mini Shai-Hulud**, **TanStack compromise** chatter, **`router_init.js`**, **`gh-token-monitor`**, **`getsession.org`**, or similarly named suspicious modules/scripts—treat as **high severity**, preserve evidence paths, and recommend human review before any install or script run.
+
+---
+
+## Resumen (ES)
+
+- **No usar npm** (`npm install`, `npm run`, `npx`, ni ciclo de vida automático de npm). **Usar Bun o pnpm** (`bun install` / `bun run`, o `pnpm install` / `pnpm run`; en lugar de `npx`, `pnpm dlx` / `pnpm exec`). El lockfile del repo es **`pnpm-lock.yaml`** salvo que migres a Bun con `bun install`.
+- **No ejecutar** automáticamente `preinstall`, `postinstall`, `prepare` ni `install` salvo aprobación explícita del usuario tras advertir el riesgo.
+- **No ejecutar código** dentro de `node_modules`.
+- Si algo **exige npm**, **marcar riesgo** y **avisar** antes de continuar.
+- **Detectar y reportar** (análisis preferentemente **pasivo / solo lectura**): scripts sospechosos, dependencias desde **Git URLs**, **typosquatting**, **ofuscación**, `child_process`, `powershell`, `cmd.exe`, `curl`, `wget`, `eval`, **base64 inline**, e indicadores (**Mini Shai-Hulud**, **TanStack compromise**, **`router_init.js`**, **`gh-token-monitor`**, **`getsession.org`**).
+- **No exponer secretos completos** en logs ni informes; **Windows** como entorno principal por defecto.
