@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { JamesXpMark } from "@/components/atoms/svg/JamesXpMark";
 import { HomeStage } from "@/components/atoms/home/HomeStage";
 import { HomeFooter } from "@/components/organisms/home/HomeFooter";
 import { HomeHeader } from "@/components/organisms/home/HomeHeader";
-import { buttonVariants } from "@/components/ui/button";
+import { HubGamesFeed } from "@/components/organisms/hub/HubGamesFeed";
+import { HubGamesFeedSkeleton } from "@/components/organisms/hub/HubGamesFeedSkeleton";
+import { buttonVariants } from "@/components/ui/button-variants";
 import type { HubDeskSlug } from "@/types/hub-desk";
 import type { getMessages } from "@/lang/getMessages";
 import type { Locale } from "@/lang/locales";
@@ -52,6 +55,17 @@ export const HubDeskTemplate = ({
               </Link>
             </div>
           </HomeStage>
+        </section>
+        <section
+          aria-labelledby={`hub-feed-${slug}`}
+          className="border-b border-[var(--color-border)]/20 bg-[var(--color-background-surface)] py-12 sm:py-16"
+        >
+          <span id={`hub-feed-${slug}`} className="sr-only">
+            {messages.hubCommon.a11y.feedSection}
+          </span>
+          <Suspense fallback={<HubGamesFeedSkeleton />}>
+            <HubGamesFeed slug={slug} locale={locale} messages={messages} />
+          </Suspense>
         </section>
       </main>
       <HomeFooter

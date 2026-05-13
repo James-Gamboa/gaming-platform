@@ -4,9 +4,8 @@ import type { ReactNode } from "react";
 
 import {
   defaultLocale,
-  locales,
   LOCALE_REQUEST_HEADER,
-  type Locale,
+  parseLocaleParam,
 } from "@/lang/locales";
 
 import "../styles/globals.css";
@@ -32,14 +31,15 @@ export const metadata: Metadata = {
 const RootLayout = async ({ children }: { children: ReactNode }) => {
   const headersList = await headers();
   const localeHeader = headersList.get(LOCALE_REQUEST_HEADER);
-  const htmlLang =
-    localeHeader && locales.includes(localeHeader as Locale)
-      ? localeHeader
-      : defaultLocale;
+  const htmlLang = parseLocaleParam(localeHeader ?? "") ?? defaultLocale;
 
   return (
-    <html lang={htmlLang} className={cn("font-sans", geist.variable)}>
-      <body>
+    <html
+      lang={htmlLang}
+      className={cn("font-sans", geist.variable)}
+      suppressHydrationWarning
+    >
+      <body suppressHydrationWarning>
         <Providers>{children}</Providers>
       </body>
     </html>

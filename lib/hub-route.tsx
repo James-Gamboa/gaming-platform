@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { HubDeskTemplate } from "@/components/templates/HubDeskTemplate";
 import { getMessages } from "@/lang/getMessages";
-import { locales, type Locale } from "@/lang/locales";
+import { parseLocaleParam } from "@/lang/locales";
 import type { HubDeskSlug } from "@/types/hub-desk";
 
 type HubParams = {
@@ -13,20 +13,20 @@ type HubParams = {
 export const createHubDeskExports = (slug: HubDeskSlug) => {
   const Page = async ({ params }: HubParams) => {
     const { locale: raw } = await params;
-    if (!locales.includes(raw as Locale)) {
+    const locale = parseLocaleParam(raw);
+    if (!locale) {
       notFound();
     }
-    const locale = raw as Locale;
     const messages = await getMessages(locale);
     return <HubDeskTemplate locale={locale} messages={messages} slug={slug} />;
   };
 
   const generateMetadata = async ({ params }: HubParams): Promise<Metadata> => {
     const { locale: raw } = await params;
-    if (!locales.includes(raw as Locale)) {
+    const locale = parseLocaleParam(raw);
+    if (!locale) {
       return { title: "JamesXP" };
     }
-    const locale = raw as Locale;
     const messages = await getMessages(locale);
     const hub = messages.hub[slug];
     return {

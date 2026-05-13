@@ -21,8 +21,12 @@ export type RawgGamesQuery = {
   page?: number;
   ordering?: string;
   genres?: string;
+  tags?: string;
   dates?: string;
   search?: string;
+  metacritic?: string;
+  excludeAdditions?: boolean;
+  excludeParents?: boolean;
 };
 
 /**
@@ -48,11 +52,23 @@ export const fetchRawgGames = async (
   if (query.genres) {
     url.searchParams.set("genres", query.genres);
   }
+  if (query.tags) {
+    url.searchParams.set("tags", query.tags);
+  }
   if (query.dates) {
     url.searchParams.set("dates", query.dates);
   }
+  if (query.metacritic) {
+    url.searchParams.set("metacritic", query.metacritic);
+  }
   if (query.search && query.search.trim().length > 0) {
     url.searchParams.set("search", query.search.trim());
+  }
+  if (query.excludeAdditions) {
+    url.searchParams.set("exclude_additions", "true");
+  }
+  if (query.excludeParents) {
+    url.searchParams.set("exclude_parents", "true");
   }
 
   try {

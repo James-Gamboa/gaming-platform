@@ -192,62 +192,97 @@
       "pagination": "Pagination"
     }
   },
+  "hubCommon": {
+    "missingKeyTitle": "Connect RAWG to load this grid",
+    "missingKeyBody": "Set RAWG_API_KEY in your environment (see .env.example). JamesXP fetches catalog slices server-side with ISR.",
+    "errorTitle": "RAWG did not respond",
+    "errorBody": "The games service is temporarily unavailable. Try again in a few minutes.",
+    "emptyTitle": "No games matched this desk",
+    "emptyBody": "Filters may be too tight or the catalog changed. Refresh later or open RAWG directly from the homepage charts.",
+    "openRawg": "Open on RAWG",
+    "userRating": "User score",
+    "metacritic": "Metacritic",
+    "released": "Release date",
+    "ratingsCount": "{count} ratings",
+    "dataAttribution": "Live catalog preview from RAWG (ISR-cached).",
+    "a11y": {
+      "feedSection": "RAWG games feed for this hub",
+      "gameList": "Games from RAWG for this hub",
+      "externalGame": "Opens the game on RAWG in a new tab"
+    }
+  },
   "hub": {
     "reviews": {
       "metaTitle": "Reviews — JamesXP",
       "metaDescription": "Scorecards, critiques, and long-read reviews curated by James — hub launching soon.",
       "title": "Reviews",
       "body": "This desk will host James’ long-form reviews, scorecards, and seasonal rerankings. Until the CMS lands, jump into the newsroom for fresh takes or browse RAWG charts on the homepage.",
-      "ctaHome": "Back to home"
+      "ctaHome": "Back to home",
+      "feedTitle": "Metacritic standouts",
+      "feedSubtitle": "Titles with Metacritic 70–100, ordered by critic score — a starting point for review coverage."
     },
     "trending": {
       "metaTitle": "Trending — JamesXP",
       "metaDescription": "What the community is booting up right now — powered by RAWG ordering and James’ commentary layers (coming soon).",
       "title": "Trending",
       "body": "Trending is the live pulse: new installs, viral clips, and surprise drops. This hub will soon add James’ annotations on top of RAWG’s trending ordering.",
-      "ctaHome": "Back to home"
+      "ctaHome": "Back to home",
+      "feedTitle": "What’s heating up",
+      "feedSubtitle": "Recently added attention on RAWG — closest proxy to “everyone is talking about this” until editorial layers ship."
     },
     "upcoming": {
       "metaTitle": "Upcoming games — JamesXP",
       "metaDescription": "Release radar for the next big launches — dates sourced from RAWG’s public catalog.",
       "title": "Upcoming games",
       "body": "Track the next 90 days of launches with calendar-ready filters. Data hydrates from RAWG’s upcoming ordering while James wires editorial context.",
-      "ctaHome": "Back to home"
+      "ctaHome": "Back to home",
+      "feedTitle": "Release radar",
+      "feedSubtitle": "Future-dated releases from RAWG, earliest ship dates first — ideal for calendar and preview copy."
     },
     "esports": {
       "metaTitle": "Esports — JamesXP",
       "metaDescription": "Schedules, roster moves, and LAN energy — the esports vertical for JamesXP is spinning up.",
       "title": "Esports",
       "body": "Esports coverage will aggregate schedules, patch metas, and storyline arcs. For now, follow the news desk for major event headlines pulled from Steam feeds.",
-      "ctaHome": "Back to home"
+      "ctaHome": "Back to home",
+      "feedTitle": "Competitive multiplayer slice",
+      "feedSubtitle": "RAWG tag “multiplayer” plus strong user ratings — not a full esports schedule, but a useful discovery bridge."
     },
     "guides": {
       "metaTitle": "Guides — JamesXP",
       "metaDescription": "Build guides, progression routes, and seasonal tips — curated by James.",
       "title": "Guides",
       "body": "Guides will live here as evergreen walkthroughs with video companions. Until launch, use the homepage filters to deep-dive genres via RAWG.",
-      "ctaHome": "Back to home"
+      "ctaHome": "Back to home",
+      "feedTitle": "RPG shelf for walkthroughs",
+      "feedSubtitle": "Role-playing catalog from RAWG, sorted by community rating — a natural pool for long-form guides."
     },
     "topGames": {
       "metaTitle": "Top games — JamesXP",
       "metaDescription": "Top charts, hidden gems, and James’ personal picks — powered by RAWG ratings and community counts.",
       "title": "Top games",
       "body": "This leaderboard blends RAWG’s rating + engagement metrics with James’ weekly shoutouts. Charts refresh automatically via ISR.",
-      "ctaHome": "Back to home"
+      "ctaHome": "Back to home",
+      "feedTitle": "Community-rated leaders",
+      "feedSubtitle": "RAWG user rating ordering — the same signal that powers homepage charts, expanded for this desk."
     },
     "releases": {
       "metaTitle": "Releases — JamesXP",
       "metaDescription": "Ship lists, day-one patches, and surprise drops — the release radar for JamesXP.",
       "title": "Releases",
       "body": "Releases centralizes everything hitting digital storefronts. Cross-link with the homepage “New releases” module for RAWG-powered filters.",
-      "ctaHome": "Back to home"
+      "ctaHome": "Back to home",
+      "feedTitle": "Recently shipped",
+      "feedSubtitle": "Games with release dates in the last ~120 days, newest first — day-one patch and review hooks land here."
     },
     "community": {
       "metaTitle": "Community — JamesXP",
       "metaDescription": "Discord drops, community spotlights, and reader features for JamesXP.",
       "title": "Community",
       "body": "Community is where reader voice meets James’ editorial filter — AMAs, highlight reels, and mod spotlights will live here soon.",
-      "ctaHome": "Back to home"
+      "ctaHome": "Back to home",
+      "feedTitle": "Indie momentum",
+      "feedSubtitle": "Indie genre picks sorted by recent RAWG activity — fertile ground for community spotlights and reader votes."
     }
   }
 }

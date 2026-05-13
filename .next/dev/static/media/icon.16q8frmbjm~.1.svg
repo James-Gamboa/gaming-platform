@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="JamesXP">
-  <rect width="32" height="32" rx="8" fill="#07090f"/>
-  <path d="M7 8h5v16H7V8z" fill="#5cf2a8"/>
-  <path d="M15 8h10v3.2h-6.2V14H24v3h-5.2v7H15V8z" fill="#e8fff4"/>
-  <rect x="9" y="22" width="14" height="2.5" rx="1" fill="#5cf2a8" opacity="0.85"/>
-</svg>

@@ -1,3 +1,0 @@
-module.exports=[53042,(a,b,c)=>{"use strict";Object.defineProperty(c,"__esModule",{value:!0}),Object.defineProperty(c,"InvariantError",{enumerable:!0,get:function(){return d}});class d extends Error{constructor(a,b){super(`Invariant: ${a.endsWith(".")?a:a+"."} This is a bug in Next.js.`,b),this.name="InvariantError"}}},32180,a=>{"use strict";a.s(["LOCALE_REQUEST_HEADER",0,"x-next-locale","defaultLocale",0,"en","locales",0,["en","es"]])}];
-
-//# sourceMappingURL=_0_u5qj3._.js.map

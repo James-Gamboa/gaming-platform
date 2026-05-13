@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 import { getLocaleFromAcceptLanguage } from "@/lang/matchLocale";
-import { locales, LOCALE_REQUEST_HEADER, type Locale } from "@/lang/locales";
+import { LOCALE_REQUEST_HEADER, parseLocaleParam } from "@/lang/locales";
 
 const PUBLIC_FILE = /\.(.*)$/;
 
@@ -16,9 +16,13 @@ export const proxy = (request: NextRequest) => {
   const segments = pathname.split("/").filter(Boolean);
   const firstSegment = segments[0];
 
-  if (firstSegment && locales.includes(firstSegment as Locale)) {
+  const localeFromPath = firstSegment
+    ? parseLocaleParam(firstSegment)
+    : undefined;
+
+  if (localeFromPath) {
     const requestHeaders = new Headers(request.headers);
-    requestHeaders.set(LOCALE_REQUEST_HEADER, firstSegment);
+    requestHeaders.set(LOCALE_REQUEST_HEADER, localeFromPath);
 
     return NextResponse.next({
       request: { headers: requestHeaders },

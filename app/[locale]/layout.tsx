@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { getMessages } from "@/lang/getMessages";
-import type { Locale } from "@/lang/locales";
-import { locales } from "@/lang/locales";
+import { locales, parseLocaleParam } from "@/lang/locales";
 
 type LocaleLayoutProps = {
   children: ReactNode;
   params: Promise<{ locale: string }>;
 };
+
+export const generateStaticParams = () =>
+  locales.map((locale) => ({ locale }));
 
 export const generateMetadata = async ({
   params,
@@ -16,14 +18,14 @@ export const generateMetadata = async ({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> => {
   const { locale: localeParam } = await params;
+  const locale = parseLocaleParam(localeParam);
 
-  if (!locales.includes(localeParam as Locale)) {
+  if (!locale) {
     return {
       title: "JamesXP",
     };
   }
 
-  const locale = localeParam as Locale;
   const messages = await getMessages(locale);
 
   return {

@@ -18,6 +18,7 @@ export type RawgGameResult = {
   short_screenshots?: RawgScreenshot[];
   rating: number;
   ratings_count: number;
+  metacritic?: number | null;
   genres?: RawgGenre[];
 };
 

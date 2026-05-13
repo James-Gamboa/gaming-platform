@@ -2,8 +2,7 @@ import { notFound } from "next/navigation";
 
 import { NewsPageTemplate } from "@/components/templates/NewsPageTemplate";
 import { getMessages } from "@/lang/getMessages";
-import type { Locale } from "@/lang/locales";
-import { locales } from "@/lang/locales";
+import { parseLocaleParam } from "@/lang/locales";
 import {
   filterNewsArticles,
   parseNewsCategory,
@@ -54,10 +53,10 @@ type NewsPageProps = {
 
 const NewsPage = async ({ params, searchParams }: NewsPageProps) => {
   const { locale: localeCandidate } = await params;
-  if (!locales.includes(localeCandidate as Locale)) {
+  const locale = parseLocaleParam(localeCandidate);
+  if (!locale) {
     notFound();
   }
-  const locale = localeCandidate as Locale;
   const messages = await getMessages(locale);
   const sp = (await searchParams) ?? {};
 
