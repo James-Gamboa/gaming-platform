@@ -7,8 +7,7 @@ export type HomeNavHash =
   | "top"
   | "trending"
   | "new-releases"
-  | "editorial"
-  | "contact";
+  | "editorial";
 
 export const buildHomeNavHref = (locale: Locale, hash: HomeNavHash): string => {
   if (hash === "top") {

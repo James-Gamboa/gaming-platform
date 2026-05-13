@@ -386,12 +386,9 @@ export const NewsPageTemplate = ({
         brandMark={brandMark}
         copy={{
           linksColumnTitle: home.footer.linksColumnTitle,
-          aboutBody: home.footer.aboutBody,
-          midBody: home.footer.midBody,
-          contactTitle: home.footer.contactTitle,
-          contactBody: home.footer.contactBody,
-          phone: home.footer.phone,
-          brandHandle: home.footer.brandHandle,
+          siteSummary: home.footer.siteSummary,
+          sourcesColumnTitle: home.footer.sourcesColumnTitle,
+          sourcesBody: home.footer.sourcesBody,
           links: home.footer.links,
           copyright: home.footer.copyright,
           a11y: home.footer.a11y,

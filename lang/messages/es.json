@@ -37,7 +37,6 @@
         "community": "Comunidad"
       },
       "more": "Más",
-      "contactCta": "Contacto",
       "seeAll": "VER TODO",
       "a11y": {
         "primary": "Principal",
@@ -45,7 +44,6 @@
         "openMenu": "Abrir menú de navegación",
         "closeMenu": "Cerrar menú de navegación",
         "brandLink": "Ir al inicio de JamesXP",
-        "contactCta": "Enviar un aviso o contactar a JamesXP",
         "seeAllTrending": "Ver todos los juegos en tendencia",
         "discoverMenu": "Abrir menú de escritorios Descubrir"
       }
@@ -127,27 +125,23 @@
     },
     "footer": {
       "linksColumnTitle": "Navegación",
-      "aboutBody": "JamesXP es una mesa de noticias gaming independiente de James — pensada como un medio moderno, no como una agencia de servicios.",
-      "midBody": "Los titulares se apoyan en cables públicos de Steam, los gráficos en RAWG y la voz sigue siendo humana.",
-      "contactTitle": "Contacto",
-      "contactBody": "¿Scoop, corrección o colaboración? Escribe — James lee cada mensaje.",
-      "phone": "+34 900 000 220",
-      "brandHandle": "@jamesxp",
+      "siteSummary": "JamesXP es una mesa de noticias gaming independiente: titulares Steam, escritorios de descubrimiento con RAWG y un layout pensado para escanear — sin relleno de agencia.",
+      "sourcesColumnTitle": "Fuentes de datos",
+      "sourcesBody": "Las noticias provienen de las APIs públicas de noticias de Steam. Metadatos de juegos, gráficos y carriles de descubrimiento usan RAWG. Este sitio no ofrece “línea de tips” ni teléfono de soporte; es un front tipo medio sobre esos feeds públicos.",
       "links": [
         { "label": "Sala de noticias", "href": "/news" },
         { "label": "Descubrir escritorios", "href": "/explore" },
         { "label": "Editorial", "href": "#editorial" },
-        { "label": "Nuevos lanzamientos", "href": "#new-releases" },
-        { "label": "Contacto", "href": "#contact" }
+        { "label": "Nuevos lanzamientos", "href": "#new-releases" }
       ],
       "copyright": "© 2026 JamesXP. Todos los derechos reservados.",
       "a11y": {
         "socialNav": "Enlaces a redes sociales",
+        "sourcesRegion": "Fuentes de datos y redes sociales",
         "socialFacebook": "Facebook",
         "socialInstagram": "Instagram",
         "socialTwitter": "X (Twitter)",
-        "socialLinkedin": "LinkedIn",
-        "phone": "Número de teléfono"
+        "socialLinkedin": "LinkedIn"
       }
     }
   },

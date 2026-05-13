@@ -37,7 +37,6 @@
         "community": "Community"
       },
       "more": "More",
-      "contactCta": "Tip us",
       "seeAll": "SEE ALL",
       "a11y": {
         "primary": "Primary",
@@ -45,7 +44,6 @@
         "openMenu": "Open navigation menu",
         "closeMenu": "Close navigation menu",
         "brandLink": "Go to JamesXP home",
-        "contactCta": "Send a tip or contact JamesXP",
         "seeAllTrending": "See all trending games",
         "discoverMenu": "Open discover desks menu"
       }
@@ -127,27 +125,23 @@
     },
     "footer": {
       "linksColumnTitle": "Navigate",
-      "aboutBody": "JamesXP is an independent gaming news desk run by James — built to feel like a modern media outlet, not a services agency.",
-      "midBody": "Headlines lean on Steam’s public wires, charts lean on RAWG, and the voice stays human.",
-      "contactTitle": "Tip us",
-      "contactBody": "Got a scoop, correction, or collab idea? Hit the tip line — James reads every message.",
-      "phone": "+1 (555) 014‑2200",
-      "brandHandle": "@jamesxp",
+      "siteSummary": "JamesXP is an independent gaming news desk: Steam headlines, RAWG-powered discovery desks, and a layout tuned for scanning — no agency filler.",
+      "sourcesColumnTitle": "Data sources",
+      "sourcesBody": "News items come from Steam’s public news APIs. Game metadata, charts, and discovery rails are powered by RAWG. This site does not sell a “tip line” or phone support; it is a media-style front end on those public feeds.",
       "links": [
         { "label": "News desk", "href": "/news" },
         { "label": "Discover desks", "href": "/explore" },
         { "label": "Editorial", "href": "#editorial" },
-        { "label": "New releases", "href": "#new-releases" },
-        { "label": "Contact", "href": "#contact" }
+        { "label": "New releases", "href": "#new-releases" }
       ],
       "copyright": "© 2026 JamesXP. All rights reserved.",
       "a11y": {
         "socialNav": "Social media links",
+        "sourcesRegion": "Data sources and social links",
         "socialFacebook": "Facebook",
         "socialInstagram": "Instagram",
         "socialTwitter": "X (Twitter)",
-        "socialLinkedin": "LinkedIn",
-        "phone": "Phone number"
+        "socialLinkedin": "LinkedIn"
       }
     }
   },

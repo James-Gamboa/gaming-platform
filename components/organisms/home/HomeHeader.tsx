@@ -4,7 +4,7 @@ import { ExploreNavMenu } from "@/components/molecules/explore/ExploreNavMenu";
 import type { getMessages } from "@/lang/getMessages";
 import { SiteHeaderNav } from "@/components/molecules/home/SiteHeaderNav";
 import { HomeStage } from "@/components/atoms/home/HomeStage";
-import { buildHomeNavHref, buildNewsPath } from "@/lib/home-nav";
+import { buildNewsPath } from "@/lib/home-nav";
 import type { Locale } from "@/lang/locales";
 
 export type HomeMessagesBundle = Awaited<ReturnType<typeof getMessages>>;
@@ -58,11 +58,8 @@ export const HomeHeader = ({
             desktopHeadCount={2}
             moreMenuLabel={home.nav.more}
             moreMenuAriaLabel={home.nav.a11y.moreMenu}
-            contactHref={buildHomeNavHref(locale, "contact")}
-            contactLabel={home.nav.contactCta}
             a11y={{
               brandLink: home.nav.a11y.brandLink,
-              contactCta: home.nav.a11y.contactCta,
               openMenu: home.nav.a11y.openMenu,
               closeMenu: home.nav.a11y.closeMenu,
               primaryNav: home.nav.a11y.primary,

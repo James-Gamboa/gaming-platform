@@ -40,11 +40,12 @@ export type SiteHeaderNavProps = {
   desktopHeadCount?: number;
   moreMenuLabel?: string;
   moreMenuAriaLabel?: string;
-  contactHref: string;
-  contactLabel: string;
+  /** When omitted, no contact CTA is shown in the header. */
+  contactHref?: string;
+  contactLabel?: string;
   a11y: {
     brandLink: string;
-    contactCta: string;
+    contactCta?: string;
     openMenu: string;
     closeMenu: string;
     primaryNav: string;
@@ -205,16 +206,18 @@ export const SiteHeaderNav = ({
               switchLanguagePrefix: language.switchLanguagePrefix,
             }}
           />
-          <Link
-            href={contactHref}
-            aria-label={a11y.contactCta}
-            className={cn(
-              buttonVariants({ variant: "default", size: "lg" }),
-              "h-10 shrink-0 rounded-md border-0 bg-[var(--color-brand-primary)] px-4 text-[13px] font-normal text-[var(--color-text-primary)] shadow-none hover:bg-[var(--color-brand-accent)] focus-visible:ring-[var(--color-text-primary)] xl:px-6",
-            )}
-          >
-            {contactLabel}
-          </Link>
+          {contactHref && contactLabel ? (
+            <Link
+              href={contactHref}
+              aria-label={a11y.contactCta ?? contactLabel}
+              className={cn(
+                buttonVariants({ variant: "default", size: "lg" }),
+                "h-10 shrink-0 rounded-md border-0 bg-[var(--color-brand-primary)] px-4 text-[13px] font-normal text-[var(--color-text-primary)] shadow-none hover:bg-[var(--color-brand-accent)] focus-visible:ring-[var(--color-text-primary)] xl:px-6",
+              )}
+            >
+              {contactLabel}
+            </Link>
+          ) : null}
         </div>
       </div>
 
@@ -285,16 +288,19 @@ export const SiteHeaderNav = ({
                   {extraNavBlock}
                 </div>
               ) : null}
-              <Link
-                href={contactHref}
-                onClick={handleNavigate}
-                className={cn(
-                  buttonVariants({ variant: "default", size: "default" }),
-                  "mt-2 justify-center rounded-md border-0 bg-[var(--color-brand-primary)] text-[13px] text-[var(--color-text-primary)] hover:bg-[var(--color-brand-accent)]",
-                )}
-              >
-                {contactLabel}
-              </Link>
+              {contactHref && contactLabel ? (
+                <Link
+                  href={contactHref}
+                  onClick={handleNavigate}
+                  aria-label={a11y.contactCta ?? contactLabel}
+                  className={cn(
+                    buttonVariants({ variant: "default", size: "default" }),
+                    "mt-2 justify-center rounded-md border-0 bg-[var(--color-brand-primary)] text-[13px] text-[var(--color-text-primary)] hover:bg-[var(--color-brand-accent)]",
+                  )}
+                >
+                  {contactLabel}
+                </Link>
+              ) : null}
             </nav>
             <p className="sr-only">{a11y.closeMenu}</p>
           </SheetContent>
