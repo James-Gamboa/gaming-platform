@@ -24,13 +24,12 @@ const parseSteamAppIdFromArticleId = (id: string): number | undefined => {
 export const getArticleImageGalleryUrls = (
   article: GamingNewsArticle,
 ): string[] => {
-  const gallery = article.imageGallery?.filter((u) => u && u.trim().length > 0) ?? [];
+  const gallery =
+    article.imageGallery?.filter((u) => u && u.trim().length > 0) ?? [];
   if (gallery.length > 0) {
     return [...new Set(gallery)];
   }
-  const appId =
-    article.steamAppId ??
-    parseSteamAppIdFromArticleId(article.id);
+  const appId = article.steamAppId ?? parseSteamAppIdFromArticleId(article.id);
   if (appId != null) {
     return [steamAppHeaderImageUrl(appId)];
   }

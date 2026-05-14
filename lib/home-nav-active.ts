@@ -1,8 +1,6 @@
 import type { Locale } from "@/lang/locales";
 
-import {
-  parseExploreDesk,
-} from "@/lib/explore-desk";
+import { parseExploreDesk } from "@/lib/explore-desk";
 
 export type HomeNavActiveArgs = {
   href: string;
@@ -45,8 +43,11 @@ export const isHomeNavLinkActive = ({
 }: HomeNavActiveArgs): boolean => {
   const normalizedPath = normalizePathname(pathname, locale);
   const base = `/${locale}`;
-  const { pathOnly: hrefPath, hash: hrefHash, searchParams: hrefSearch } =
-    parseHrefPathAndQuery(href);
+  const {
+    pathOnly: hrefPath,
+    hash: hrefHash,
+    searchParams: hrefSearch,
+  } = parseHrefPathAndQuery(href);
 
   if (hrefHash) {
     return normalizedPath === base && hash === hrefHash;

@@ -7,6 +7,7 @@ import {
   LOCALE_REQUEST_HEADER,
   parseLocaleParam,
 } from "@/lang/locales";
+import { JAMES_XP_LOGO_PATH } from "@/constants/brand-logo";
 import { getSiteUrl } from "@/lib/site-url";
 
 import "../styles/globals.css";
@@ -26,8 +27,14 @@ export const metadata: Metadata = {
     "JamesXP is James’ independent gaming news desk — headlines, RAWG charts, and esports energy.",
   applicationName: "JamesXP",
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    icon: [
+      { url: JAMES_XP_LOGO_PATH, type: "image/png", sizes: "512x512" },
+      { url: JAMES_XP_LOGO_PATH, type: "image/png", sizes: "192x192" },
+    ],
+    apple: [
+      { url: JAMES_XP_LOGO_PATH, type: "image/png", sizes: "180x180" },
+      { url: JAMES_XP_LOGO_PATH, type: "image/png", sizes: "512x512" },
+    ],
   },
 };
 

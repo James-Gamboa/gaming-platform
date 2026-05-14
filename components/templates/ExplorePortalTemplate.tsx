@@ -28,7 +28,7 @@ export const ExplorePortalTemplate = ({
 }: ExplorePortalTemplateProps) => {
   const { home, common, explore } = messages;
   const hubSlug: HubDeskSlug = exploreDeskToHubSlug(desk);
-  const brandMark = <JamesXpMark className="size-9 sm:size-10" />;
+  const brandMark = <JamesXpMark />;
   const deskMeta = explore.desks[desk];
 
   return (

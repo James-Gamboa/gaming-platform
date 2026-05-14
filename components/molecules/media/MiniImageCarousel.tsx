@@ -59,7 +59,13 @@ export const MiniImageCarousel = ({
 
   if (visible.length === 1) {
     return (
-      <div className={cn("relative w-full overflow-hidden", aspectClassName, className)}>
+      <div
+        className={cn(
+          "relative w-full overflow-hidden",
+          aspectClassName,
+          className,
+        )}
+      >
         <Image
           src={visible[0]}
           alt={alt}
@@ -83,7 +89,9 @@ export const MiniImageCarousel = ({
       <CarouselContent className="-ml-0">
         {visible.map((src, index) => (
           <CarouselItem key={`${src}-${index}`} className="pl-0">
-            <div className={cn("relative w-full overflow-hidden", aspectClassName)}>
+            <div
+              className={cn("relative w-full overflow-hidden", aspectClassName)}
+            >
               <Image
                 src={src}
                 alt={`${alt} — ${index + 1} / ${visible.length}`}

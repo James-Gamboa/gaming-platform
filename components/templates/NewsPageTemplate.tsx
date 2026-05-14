@@ -68,7 +68,7 @@ export const NewsPageTemplate = ({
   totalPages,
 }: NewsPageTemplateProps) => {
   const { news, common, home } = messages;
-  const brandMark = <JamesXpMark className="size-9 sm:size-10" />;
+  const brandMark = <JamesXpMark />;
   const base = buildNewsPath(locale);
 
   const featuredImages = featured

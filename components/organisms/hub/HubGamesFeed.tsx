@@ -6,10 +6,7 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import type { getMessages } from "@/lang/getMessages";
 import type { Locale } from "@/lang/locales";
 import { getHubRawgGamesQuery } from "@/lib/rawg/hub-rawg-queries";
-import {
-  fetchRawgGames,
-  hasRawgCredentials,
-} from "@/lib/rawg/rawg-fetch";
+import { fetchRawgGames, hasRawgCredentials } from "@/lib/rawg/rawg-fetch";
 import { cn } from "@/lib/utils";
 import type { HubDeskSlug } from "@/types/hub-desk";
 import type { RawgGameResult } from "@/types/rawg";
@@ -141,7 +138,9 @@ export const HubGamesFeed = async ({
           <p className="text-sm leading-relaxed text-[var(--color-text-primary)]/85 sm:text-base">
             {hub.feedSubtitle}
           </p>
-          <p className="text-xs text-[var(--color-text-muted)]">{common.dataAttribution}</p>
+          <p className="text-xs text-[var(--color-text-muted)]">
+            {common.dataAttribution}
+          </p>
         </header>
 
         <ul
@@ -152,8 +151,7 @@ export const HubGamesFeed = async ({
             const href = `https://rawg.io/games/${game.slug}`;
             const gallery = pickGallery(game);
             const released = formatReleased(game.released, locale);
-            const userRating =
-              game.rating > 0 ? game.rating.toFixed(1) : "—";
+            const userRating = game.rating > 0 ? game.rating.toFixed(1) : "—";
             const mc =
               typeof game.metacritic === "number" && game.metacritic > 0
                 ? String(game.metacritic)

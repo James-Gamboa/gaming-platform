@@ -31,7 +31,7 @@ export const HomePageTemplate = ({
   releasesGenreId,
 }: HomePageTemplateProps) => {
   const { home, common } = messages;
-  const brandMark = <JamesXpMark className="size-9 sm:size-10" />;
+  const brandMark = <JamesXpMark />;
 
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-[var(--color-background-surface)] text-[var(--color-text-primary)]">

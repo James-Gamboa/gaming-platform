@@ -8,5 +8,7 @@ export const getSiteUrl = (): URL => {
     process.env.VERCEL_URL?.trim() ||
     "http://localhost:3000";
   const withProtocol = raw.startsWith("http") ? raw : `https://${raw}`;
-  return new URL(withProtocol.endsWith("/") ? withProtocol.slice(0, -1) : withProtocol);
+  return new URL(
+    withProtocol.endsWith("/") ? withProtocol.slice(0, -1) : withProtocol,
+  );
 };

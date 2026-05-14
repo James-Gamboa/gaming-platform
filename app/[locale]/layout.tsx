@@ -7,8 +7,7 @@ type LocaleLayoutProps = {
   params: Promise<{ locale: string }>;
 };
 
-export const generateStaticParams = () =>
-  locales.map((locale) => ({ locale }));
+export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 
 const LocaleLayout = async ({
   children,

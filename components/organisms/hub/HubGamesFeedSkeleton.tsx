@@ -14,7 +14,10 @@ export const HubGamesFeedSkeleton = () => {
           className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         >
           {Array.from({ length: 8 }).map((_, i) => (
-            <li key={i} className="overflow-hidden rounded-2xl border border-[var(--color-border)]/30 bg-[var(--color-surface-elevated)]/40">
+            <li
+              key={i}
+              className="overflow-hidden rounded-2xl border border-[var(--color-border)]/30 bg-[var(--color-surface-elevated)]/40"
+            >
               <Skeleton className="aspect-[16/10] w-full rounded-none" />
               <div className="space-y-2 p-4">
                 <Skeleton className="h-5 w-4/5" />
