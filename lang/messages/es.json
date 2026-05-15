@@ -87,14 +87,14 @@
     },
     "newReleases": {
       "title": "Nuevos lanzamientos",
-      "subtitle": "Filtra el catálogo RAWG en vivo: por defecto últimos 30 días ordenados por fecha de lanzamiento; también tendencia (ventana de lanzamientos recientes), próximos estrenos, populares en los últimos dos años, recién añadidos o por género.",
+      "subtitle": "Filtra el catálogo RAWG en vivo: por defecto ~últimos 14 días por fecha de lanzamiento (UTC) para que títulos más viejos no sigan como “nuevos”; también tendencia, próximos estrenos, populares (dos años), recién añadidos o género.",
       "ctaLabel": "Abrir en RAWG",
       "filters": {
         "filterLabel": "Vista",
         "genreLabel": "Género",
         "allGenres": "Todos los géneros",
         "options": {
-          "last30": "Últimos 30 días",
+          "last14": "~Últimos 14 días",
           "trending": "Tendencia",
           "upcoming": "Próximos",
           "popular": "Populares",
@@ -249,6 +249,11 @@
     "metacritic": "Metacritic",
     "released": "Fecha de lanzamiento",
     "ratingsCount": "{count} valoraciones",
+    "carouselPrev": "Página anterior de juegos",
+    "carouselNext": "Página siguiente de juegos",
+    "carouselDotsGroup": "Páginas del carrusel",
+    "carouselGoToSlide": "Ir a la página {n}",
+    "carouselNumeric": "{current} / {total}",
     "dataAttribution": "Vista previa en vivo del catálogo RAWG (cache ISR).",
     "a11y": {
       "feedSection": "Listado RAWG de juegos para este hub",

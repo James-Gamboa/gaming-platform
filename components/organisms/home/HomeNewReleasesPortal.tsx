@@ -1,7 +1,9 @@
 import { getDefaultDiscoverGames } from "@/constants/default-discover-games";
 import { HOME_MEDIA } from "@/constants/home-media";
 import type { getMessages } from "@/lang/getMessages";
+import { isReleasedInRollingDayWindow } from "@/lib/rawg/catalog-query-helpers";
 import {
+  NEW_RELEASES_RECENT_SHIP_DAY_WINDOW,
   buildRawgQueryForNewReleasesFilter,
   type NewReleasesFilterValue,
 } from "@/lib/rawg/new-releases-filters";
@@ -27,7 +29,17 @@ export const HomeNewReleasesPortal = async ({
   const lang = locale === "es" ? "es" : "en";
   const query = buildRawgQueryForNewReleasesFilter({ filter, genreId });
   const payload = await fetchRawgGames(query);
-  const results = payload?.results?.slice(0, 6) ?? [];
+  const raw = payload?.results ?? [];
+  const filtered =
+    filter === "last14"
+      ? raw.filter((game) =>
+          isReleasedInRollingDayWindow(
+            game.released,
+            NEW_RELEASES_RECENT_SHIP_DAY_WINDOW,
+          ),
+        )
+      : raw;
+  const results = filtered.slice(0, 6);
   const fallbackCover = HOME_MEDIA.projects[0];
   const games =
     results.length > 0

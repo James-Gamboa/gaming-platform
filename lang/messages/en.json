@@ -87,14 +87,14 @@
     },
     "newReleases": {
       "title": "New releases",
-      "subtitle": "Filter the live RAWG catalog — default shows last 30 days sorted by ship date; alternates include trending adds (recent-release window), upcoming, popular hits scoped to the last two years, fresh catalog adds, or genres.",
+      "subtitle": "Filter the live RAWG catalog — default shows roughly the last 14 days by ship date (UTC) so older SKUs drop off; alternates include trending adds (recent-release window), upcoming, popular hits scoped to the last two years, fresh catalog adds, or genres.",
       "ctaLabel": "Open on RAWG",
       "filters": {
         "filterLabel": "View",
         "genreLabel": "Genre",
         "allGenres": "All genres",
         "options": {
-          "last30": "Last 30 days",
+          "last14": "Last ~14 days",
           "trending": "Trending",
           "upcoming": "Upcoming",
           "popular": "Popular",
@@ -249,6 +249,11 @@
     "metacritic": "Metacritic",
     "released": "Release date",
     "ratingsCount": "{count} ratings",
+    "carouselPrev": "Previous page of games",
+    "carouselNext": "Next page of games",
+    "carouselDotsGroup": "Carousel pages",
+    "carouselGoToSlide": "Go to page {n}",
+    "carouselNumeric": "{current} / {total}",
     "dataAttribution": "Live catalog preview from RAWG (ISR-cached).",
     "a11y": {
       "feedSection": "RAWG games feed for this hub",

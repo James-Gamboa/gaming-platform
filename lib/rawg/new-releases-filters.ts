@@ -2,12 +2,13 @@ import type { RawgGamesQuery } from "@/lib/rawg/rawg-fetch";
 import {
   catalogListingExclusions,
   formatRawgIsoUtc,
+  releasedBetweenRollingDays,
   releasedBetweenRollingYears,
   trendingEligibleReleaseDates,
 } from "@/lib/rawg/catalog-query-helpers";
 
 export const NEW_RELEASES_FILTER_VALUES = [
-  "last30",
+  "last14",
   "trending",
   "upcoming",
   "popular",
@@ -18,8 +19,17 @@ export const NEW_RELEASES_FILTER_VALUES = [
 export type NewReleasesFilterValue =
   (typeof NEW_RELEASES_FILTER_VALUES)[number];
 
-/** Default: newest retail dates first, last 30 days (true “new releases” rail). */
-export const DEFAULT_NEW_RELEASES_FILTER: NewReleasesFilterValue = "last30";
+/** Legacy URL/query value — maps to {@link NEW_RELEASES_RECENT_SHIP_DAY_WINDOW}. */
+const LEGACY_LAST30_FILTER = "last30";
+
+/**
+ * Rolling UTC window (calendar days) for the default “new releases” rail — excludes
+ * titles that shipped longer ago than this span from today’s UTC date.
+ */
+export const NEW_RELEASES_RECENT_SHIP_DAY_WINDOW = 14;
+
+/** Default: newest retail dates first within {@link NEW_RELEASES_RECENT_SHIP_DAY_WINDOW}. */
+export const DEFAULT_NEW_RELEASES_FILTER: NewReleasesFilterValue = "last14";
 
 export const parseNewReleasesFilter = (
   value: string | string[] | undefined,
@@ -27,6 +37,9 @@ export const parseNewReleasesFilter = (
   const raw = Array.isArray(value) ? value[0] : value;
   if (!raw) {
     return DEFAULT_NEW_RELEASES_FILTER;
+  }
+  if (raw === LEGACY_LAST30_FILTER) {
+    return "last14";
   }
   if (NEW_RELEASES_FILTER_VALUES.includes(raw as NewReleasesFilterValue)) {
     return raw as NewReleasesFilterValue;
@@ -58,20 +71,16 @@ export const buildRawgQueryForNewReleasesFilter = (params: {
 }): RawgGamesQuery => {
   const ex = catalogListingExclusions();
   const today = new Date();
-  const end = formatRawgIsoUtc(today);
-  const startLast30 = new Date(today);
-  startLast30.setUTCDate(startLast30.getUTCDate() - 30);
-  const startLast30Iso = formatRawgIsoUtc(startLast30);
   const tomorrow = new Date(today);
   tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
   const tomorrowIso = formatRawgIsoUtc(tomorrow);
   const farFuture = "2035-12-31";
 
-  if (params.filter === "last30") {
+  if (params.filter === "last14") {
     return {
-      pageSize: 12,
+      pageSize: 24,
       ordering: "-released",
-      dates: `${startLast30Iso},${end}`,
+      dates: releasedBetweenRollingDays(NEW_RELEASES_RECENT_SHIP_DAY_WINDOW),
       ...ex,
     };
   }

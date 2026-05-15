@@ -27,6 +27,29 @@ export const catalogListingExclusions = (): Pick<
 });
 
 /**
+ * Whether a RAWG `released` date (YYYY-MM-DD prefix) falls in the same UTC calendar
+ * window as {@link releasedBetweenRollingDays} — aligns server validation with the
+ * `dates` query sent to RAWG.
+ */
+export const isReleasedInRollingDayWindow = (
+  released: string | null | undefined,
+  days: number,
+): boolean => {
+  if (!released || released.length < 10) {
+    return false;
+  }
+  const windowStr = releasedBetweenRollingDays(days);
+  const comma = windowStr.indexOf(",");
+  if (comma <= 0) {
+    return false;
+  }
+  const startStr = windowStr.slice(0, comma);
+  const endStr = windowStr.slice(comma + 1);
+  const rel = released.slice(0, 10);
+  return rel >= startStr && rel <= endStr;
+};
+
+/**
  * Trending uses RAWG `-added` (wishlist/backlog momentum). Restrict to titles released
  * within this window so decade-old catalogue spikes don’t dominate “trending”.
  */
