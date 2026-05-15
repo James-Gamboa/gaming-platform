@@ -50,6 +50,7 @@ export const HomeTrendingSection = ({
           {games.map((game) => (
             <HomeTrendingCard
               key={game.id}
+              href={game.href}
               imageSrc={game.coverSrc}
               title={game.title}
               metricLabel={game.metricLabel}

@@ -1,3 +1,5 @@
+import { buildGamePath } from "@/lib/game-paths";
+import type { Locale } from "@/lang/locales";
 import type { RawgGameResult } from "@/types/rawg";
 import type { TrendingGameCard } from "@/types/trending-game";
 
@@ -33,12 +35,15 @@ export const mapRawgResultsToTrendingCards = (
 ): TrendingGameCard[] => {
   return results.map((game) => {
     const cover = pickCover(game) ?? fallbackCover;
+    const slug = game.slug || String(game.id);
     return {
       id: String(game.id),
+      slug,
       title: game.name,
       coverSrc: cover,
       coverAlt: `${cardImagePrefix}: ${game.name}`,
       metricLabel: formatMetric(game, locale),
+      href: buildGamePath(locale, slug),
     };
   });
 };

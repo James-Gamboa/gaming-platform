@@ -1,9 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Flame } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
 export type HomeTrendingCardProps = {
+  href: string;
   imageSrc: string;
   title: string;
   metricLabel: string;
@@ -13,6 +15,7 @@ export type HomeTrendingCardProps = {
 };
 
 export const HomeTrendingCard = ({
+  href,
   imageSrc,
   title,
   metricLabel,
@@ -21,9 +24,11 @@ export const HomeTrendingCard = ({
   className,
 }: HomeTrendingCardProps) => {
   return (
-    <article
+    <Link
+      href={href}
+      aria-label={title}
       className={cn(
-        "group flex w-full flex-col gap-3 transition-transform duration-300 will-change-transform hover:-translate-y-1",
+        "group flex w-full flex-col gap-3 transition-transform duration-300 will-change-transform hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]",
         className,
       )}
     >
@@ -53,6 +58,6 @@ export const HomeTrendingCard = ({
           </span>
         </div>
       </div>
-    </article>
+    </Link>
   );
 };

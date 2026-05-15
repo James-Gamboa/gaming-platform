@@ -244,6 +244,7 @@
     "emptyTitle": "No games matched this desk",
     "emptyBody": "Filters may be too tight or the catalog changed. Refresh later or open RAWG directly from the homepage charts.",
     "openRawg": "Open on RAWG",
+    "viewGame": "View game",
     "userRating": "User score",
     "metacritic": "Metacritic",
     "released": "Release date",
@@ -327,6 +328,91 @@
       "ctaHome": "Back to home",
       "feedTitle": "Indie momentum",
       "feedSubtitle": "Indie genre picks sorted by recent RAWG activity — fertile ground for community spotlights and reader votes."
+    }
+  },
+  "game": {
+    "breadcrumbs": {
+      "home": "Home",
+      "explore": "Discover",
+      "game": "Game"
+    },
+    "hero": {
+      "watchTrailer": "Watch trailer",
+      "officialSite": "Official site",
+      "favorite": "Add to favorites",
+      "favorited": "In favorites",
+      "share": "Share",
+      "shareCopied": "Link copied",
+      "metacritic": "Metacritic",
+      "userScore": "Community",
+      "releaseYear": "Released",
+      "featuredTrailer": "Featured trailer",
+      "playTrailer": "Play trailer",
+      "trailerUnavailable": "No trailer is available for this title yet. Check screenshots and news below."
+    },
+    "facts": {
+      "title": "Quick facts",
+      "release": "Release date",
+      "developers": "Developer",
+      "publishers": "Publisher",
+      "esrb": "ESRB",
+      "playtime": "Average playtime",
+      "tags": "Tags",
+      "modes": "Modes",
+      "website": "Website",
+      "achievements": "Achievements"
+    },
+    "metrics": {
+      "title": "Scores & stats",
+      "metacritic": "Metacritic",
+      "community": "Community score",
+      "popularity": "Catalog popularity",
+      "ratingsBreakdown": "Rating distribution",
+      "positive": "Positive",
+      "mixed": "Mixed",
+      "low": "Low"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "screenshots": "Screenshots",
+      "trailers": "Trailers",
+      "dlc": "DLC",
+      "achievements": "Achievements",
+      "reviews": "Reviews",
+      "similar": "Similar",
+      "news": "News"
+    },
+    "sections": {
+      "noScreenshots": "No screenshots available yet.",
+      "noTrailers": "No trailers available.",
+      "noDlc": "No DLC or expansions listed.",
+      "noAchievements": "No achievements data.",
+      "noSimilar": "No similar titles found.",
+      "noNews": "No related headlines matched this title.",
+      "playersAlsoLiked": "Players also liked",
+      "recentlyViewed": "Recently viewed",
+      "openGallery": "Open gallery",
+      "readArticle": "Read",
+      "viewGame": "View game",
+      "criticScore": "Critics",
+      "communityReviews": "Community pulse",
+      "basedOnRatings": "Based on community ratings",
+      "trailerNote": "Trailers and gameplay clips when publishers provide them.",
+      "overviewHeadingEn": "English",
+      "overviewHeadingEs": "Español",
+      "overviewHeadingNeutral": "About this game",
+      "overviewLanguagesHint": "Description is available in multiple languages below.",
+      "overviewMachineTranslatedHint": "This overview was machine-translated into Spanish from the catalog source language."
+    },
+    "a11y": {
+      "hero": "Game hero",
+      "gallery": "Screenshot gallery",
+      "closeLightbox": "Close gallery",
+      "trailerCarousel": "Trailers",
+      "similarCarousel": "Similar games"
+    },
+    "meta": {
+      "descriptionFallback": "Deep dive on {name} — screenshots, trailers, scores, and related news on JamesXP."
     }
   }
 }

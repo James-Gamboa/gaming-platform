@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { NewsPageTemplate } from "@/components/templates/NewsPageTemplate";
 import { getMessages } from "@/lang/getMessages";
 import { parseLocaleParam } from "@/lang/locales";
+import { buildGamePath } from "@/lib/game-paths";
 import { buildRouteMetadata } from "@/lib/metadata/build-route-metadata";
+import type { Locale } from "@/lang/locales";
 import {
   filterNewsArticles,
   parseNewsCategory,
@@ -33,6 +35,7 @@ const mapRailGames = (
     slug: string;
     background_image: string | null;
   }[],
+  locale: Locale,
 ): NewsRailGame[] => {
   return results.map((game) => {
     const slug = game.slug || String(game.id);
@@ -43,7 +46,7 @@ const mapRailGames = (
         game.background_image && game.background_image.length > 0
           ? game.background_image
           : "",
-      href: `https://rawg.io/games/${slug}`,
+      href: buildGamePath(locale, slug),
     };
   });
 };
@@ -104,6 +107,7 @@ const NewsPage = async ({ params, searchParams }: NewsPageProps) => {
   });
   const railGames = mapRailGames(
     railPayload?.results?.slice(0, 10) ?? [],
+    locale,
   ).filter((g) => g.coverSrc.length > 0);
 
   return (

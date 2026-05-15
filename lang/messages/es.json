@@ -244,6 +244,7 @@
     "emptyTitle": "Ningún juego coincide con este hub",
     "emptyBody": "Los filtros pueden ser muy estrictos o el catálogo cambió. Actualiza más tarde o abre RAWG desde los charts del inicio.",
     "openRawg": "Abrir en RAWG",
+    "viewGame": "Ver juego",
     "userRating": "Puntuación usuarios",
     "metacritic": "Metacritic",
     "released": "Fecha de lanzamiento",
@@ -327,6 +328,91 @@
       "ctaHome": "Volver al inicio",
       "feedTitle": "Impulso indie",
       "feedSubtitle": "Selección género indie ordenada por actividad reciente en RAWG — terreno para spotlights y votos de lectores."
+    }
+  },
+  "game": {
+    "breadcrumbs": {
+      "home": "Inicio",
+      "explore": "Descubrir",
+      "game": "Juego"
+    },
+    "hero": {
+      "watchTrailer": "Ver tráiler",
+      "officialSite": "Sitio oficial",
+      "favorite": "Añadir a favoritos",
+      "favorited": "En favoritos",
+      "share": "Compartir",
+      "shareCopied": "Enlace copiado",
+      "metacritic": "Metacritic",
+      "userScore": "Comunidad",
+      "releaseYear": "Lanzamiento",
+      "featuredTrailer": "Tráiler destacado",
+      "playTrailer": "Reproducir tráiler",
+      "trailerUnavailable": "Aún no hay tráiler para este título. Revisa capturas y noticias abajo."
+    },
+    "facts": {
+      "title": "Datos rápidos",
+      "release": "Fecha de lanzamiento",
+      "developers": "Desarrolladora",
+      "publishers": "Editor",
+      "esrb": "ESRB",
+      "playtime": "Tiempo medio",
+      "tags": "Etiquetas",
+      "modes": "Modos",
+      "website": "Sitio web",
+      "achievements": "Logros"
+    },
+    "metrics": {
+      "title": "Puntuaciones y stats",
+      "metacritic": "Metacritic",
+      "community": "Nota comunidad",
+      "popularity": "Popularidad",
+      "ratingsBreakdown": "Distribución de valoraciones",
+      "positive": "Positivas",
+      "mixed": "Mixtas",
+      "low": "Bajas"
+    },
+    "tabs": {
+      "overview": "Resumen",
+      "screenshots": "Capturas",
+      "trailers": "Tráilers",
+      "dlc": "DLC",
+      "achievements": "Logros",
+      "reviews": "Reseñas",
+      "similar": "Similares",
+      "news": "Noticias"
+    },
+    "sections": {
+      "noScreenshots": "Aún no hay capturas disponibles.",
+      "noTrailers": "No hay tráilers disponibles.",
+      "noDlc": "Sin DLC o expansiones listados.",
+      "noAchievements": "Sin datos de logros.",
+      "noSimilar": "No se encontraron títulos similares.",
+      "noNews": "No hay titulares relacionados con este juego.",
+      "playersAlsoLiked": "También les gustó",
+      "recentlyViewed": "Vistos recientemente",
+      "openGallery": "Abrir galería",
+      "readArticle": "Leer",
+      "viewGame": "Ver juego",
+      "criticScore": "Crítica",
+      "communityReviews": "Pulso de la comunidad",
+      "basedOnRatings": "Basado en valoraciones de la comunidad",
+      "trailerNote": "Tráilers y clips de gameplay cuando los publica la desarrolladora.",
+      "overviewHeadingEn": "English",
+      "overviewHeadingEs": "Español",
+      "overviewHeadingNeutral": "Sobre el juego",
+      "overviewLanguagesHint": "La descripción está disponible en varios idiomas a continuación.",
+      "overviewMachineTranslatedHint": "Este resumen se tradujo automáticamente al español a partir del texto que envía la fuente del catálogo."
+    },
+    "a11y": {
+      "hero": "Hero del juego",
+      "gallery": "Galería de capturas",
+      "closeLightbox": "Cerrar galería",
+      "trailerCarousel": "Tráilers",
+      "similarCarousel": "Juegos similares"
+    },
+    "meta": {
+      "descriptionFallback": "Ficha de {name} — capturas, tráilers, puntuaciones y noticias en JamesXP."
     }
   }
 }

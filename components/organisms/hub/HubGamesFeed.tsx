@@ -5,6 +5,7 @@ import { MiniImageCarousel } from "@/components/molecules/media/MiniImageCarouse
 import { buttonVariants } from "@/components/ui/button-variants";
 import type { getMessages } from "@/lang/getMessages";
 import type { Locale } from "@/lang/locales";
+import { buildGamePath } from "@/lib/game-paths";
 import { getHubRawgGamesQuery } from "@/lib/rawg/hub-rawg-queries";
 import { fetchRawgGames, hasRawgCredentials } from "@/lib/rawg/rawg-fetch";
 import { cn } from "@/lib/utils";
@@ -148,7 +149,8 @@ export const HubGamesFeed = async ({
           className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         >
           {results.map((game) => {
-            const href = `https://rawg.io/games/${game.slug}`;
+            const href = buildGamePath(locale, game.slug);
+            const isExternal = href.startsWith("http");
             const gallery = pickGallery(game);
             const released = formatReleased(game.released, locale);
             const userRating = game.rating > 0 ? game.rating.toFixed(1) : "—";
@@ -180,8 +182,9 @@ export const HubGamesFeed = async ({
                     <h3 className="line-clamp-2 text-base font-semibold leading-snug text-[var(--color-text-primary)]">
                       <Link
                         href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        {...(isExternal
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
                         className="underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]"
                       >
                         {game.name}
@@ -215,14 +218,15 @@ export const HubGamesFeed = async ({
                     <div className="mt-auto pt-1">
                       <Link
                         href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        {...(isExternal
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
                         className={cn(
                           buttonVariants({ variant: "outline", size: "sm" }),
                           "w-full rounded-full border-[var(--color-border)]/60 text-[var(--color-text-primary)] hover:bg-[var(--color-brand-primary)]/10",
                         )}
                       >
-                        {common.openRawg}
+                        {common.viewGame}
                       </Link>
                     </div>
                   </div>

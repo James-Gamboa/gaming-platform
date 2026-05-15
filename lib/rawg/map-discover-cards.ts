@@ -1,3 +1,5 @@
+import { buildGamePath } from "@/lib/game-paths";
+import type { Locale } from "@/lang/locales";
 import type { RawgGameResult } from "@/types/rawg";
 import type { DiscoverGameCard } from "@/types/discover-game";
 
@@ -39,7 +41,7 @@ export const mapRawgResultsToDiscoverCards = (
       subtitle: formatSubtitle(game, locale),
       coverSrc: cover,
       coverAlt: `${cardPrefix}: ${game.name}`,
-      href: `https://rawg.io/games/${slug}`,
+      href: buildGamePath(locale, slug),
     };
   });
 };

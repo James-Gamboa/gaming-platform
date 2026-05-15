@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { HomeStage } from "@/components/atoms/home/HomeStage";
 import { BRAND_MEDIA } from "@/constants/brand-media";
+import { buildGamePath } from "@/lib/game-paths";
 import { buildExplorePath, buildNewsPath } from "@/lib/home-nav";
 import { fetchRawgGames } from "@/lib/rawg/rawg-fetch";
 import { cn } from "@/lib/utils";
@@ -126,9 +127,7 @@ export const HomeHero = async ({ locale, copy, className }: HomeHeroProps) => {
                   tiles.map((game) => (
                     <Link
                       key={game.id}
-                      href={`https://rawg.io/games/${game.slug}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={buildGamePath(locale, game.slug)}
                       className="group relative aspect-[3/4] overflow-hidden rounded-xl ring-1 ring-white/10 transition-transform duration-300 hover:z-10 hover:-translate-y-1 hover:ring-[var(--color-brand-primary)]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]"
                     >
                       <Image
