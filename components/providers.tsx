@@ -2,6 +2,8 @@
 
 import type { ReactNode } from "react";
 
+import { MotionProvider } from "@/components/motion/motion-context";
+import { SmoothScrollProvider } from "@/components/motion/smooth-scroll-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 type ProvidersProps = {
@@ -9,5 +11,11 @@ type ProvidersProps = {
 };
 
 export const Providers = ({ children }: ProvidersProps) => {
-  return <TooltipProvider>{children}</TooltipProvider>;
+  return (
+    <MotionProvider>
+      <SmoothScrollProvider>
+        <TooltipProvider>{children}</TooltipProvider>
+      </SmoothScrollProvider>
+    </MotionProvider>
+  );
 };

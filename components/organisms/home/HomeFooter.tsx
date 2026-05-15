@@ -6,6 +6,10 @@ import { SocialIconInstagram } from "@/components/atoms/svg/SocialIconInstagram"
 import { SocialIconLinkedin } from "@/components/atoms/svg/SocialIconLinkedin";
 import { SocialIconTwitter } from "@/components/atoms/svg/SocialIconTwitter";
 import { HomeStage } from "@/components/atoms/home/HomeStage";
+import {
+  FooterMotionPreference,
+  type FooterMotionPreferenceLabels,
+} from "@/components/motion/footer-motion-preference";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lang/locales";
 
@@ -25,6 +29,7 @@ export type HomeFooterProps = {
     sourcesBody: string;
     links: HomeFooterLink[];
     copyright: string;
+    motion: FooterMotionPreferenceLabels;
     a11y: {
       socialNav: string;
       sourcesRegion: string;
@@ -152,8 +157,9 @@ export const HomeFooter = ({
               </nav>
             </div>
           </div>
-          <div className="border-t border-[var(--color-border)] pt-8 text-center">
-            <p className="text-[0.8125rem] leading-[190.6%] text-[var(--color-text-primary)]">
+          <div className="flex flex-col gap-6 border-t border-[var(--color-border)] pt-8">
+            <FooterMotionPreference labels={copy.motion} />
+            <p className="text-center text-[0.8125rem] leading-[190.6%] text-[var(--color-text-primary)]">
               {copy.copyright}
             </p>
           </div>

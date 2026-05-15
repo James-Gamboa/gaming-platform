@@ -1,3 +1,4 @@
+import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { HomeStage } from "@/components/atoms/home/HomeStage";
 import { HubGamesFeedCarousel } from "@/components/organisms/hub/HubGamesFeedCarousel";
 import type { getMessages } from "@/lang/getMessages";
@@ -90,39 +91,41 @@ export const HubGamesFeed = async ({
 
   return (
     <HomeStage>
-      <div className="space-y-8">
-        <header className="max-w-3xl space-y-2">
-          <h2 className="font-[family-name:var(--font-family-sans)] text-2xl font-bold text-[var(--color-text-primary)] sm:text-3xl">
-            {hub.feedTitle}
-          </h2>
-          <p className="text-sm leading-relaxed text-[var(--color-text-primary)]/85 sm:text-base">
-            {hub.feedSubtitle}
-          </p>
-          <p className="text-xs text-[var(--color-text-muted)]">
-            {common.dataAttribution}
-          </p>
-        </header>
+      <ScrollReveal y={34} duration={0.85}>
+        <div className="space-y-8">
+          <header className="max-w-3xl space-y-2">
+            <h2 className="font-[family-name:var(--font-family-sans)] text-2xl font-bold text-[var(--color-text-primary)] sm:text-3xl">
+              {hub.feedTitle}
+            </h2>
+            <p className="text-sm leading-relaxed text-[var(--color-text-primary)]/85 sm:text-base">
+              {hub.feedSubtitle}
+            </p>
+            <p className="text-xs text-[var(--color-text-muted)]">
+              {common.dataAttribution}
+            </p>
+          </header>
 
-        <HubGamesFeedCarousel
-          locale={locale}
-          slides={slides}
-          cardLabels={{
-            viewGame: common.viewGame,
-            userRating: common.userRating,
-            metacritic: common.metacritic,
-            released: common.released,
-            ratingsCountTemplate: common.ratingsCount,
-          }}
-          labels={{
-            gameListAria: common.a11y.gameList,
-            carouselPrev: common.carouselPrev,
-            carouselNext: common.carouselNext,
-            carouselDotsGroup: common.carouselDotsGroup,
-            carouselGoToSlide: common.carouselGoToSlide,
-            carouselNumeric: common.carouselNumeric,
-          }}
-        />
-      </div>
+          <HubGamesFeedCarousel
+            locale={locale}
+            slides={slides}
+            cardLabels={{
+              viewGame: common.viewGame,
+              userRating: common.userRating,
+              metacritic: common.metacritic,
+              released: common.released,
+              ratingsCountTemplate: common.ratingsCount,
+            }}
+            labels={{
+              gameListAria: common.a11y.gameList,
+              carouselPrev: common.carouselPrev,
+              carouselNext: common.carouselNext,
+              carouselDotsGroup: common.carouselDotsGroup,
+              carouselGoToSlide: common.carouselGoToSlide,
+              carouselNumeric: common.carouselNumeric,
+            }}
+          />
+        </div>
+      </ScrollReveal>
     </HomeStage>
   );
 };

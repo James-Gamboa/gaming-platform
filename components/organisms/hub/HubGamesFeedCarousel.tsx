@@ -19,6 +19,7 @@ import {
   CarouselItem,
   type CarouselApi,
 } from "@/components/ui/carousel";
+import { TiltHoverFrame } from "@/components/motion/tilt-hover-frame";
 import type { Locale } from "@/lang/locales";
 import { cn } from "@/lib/utils";
 import type { RawgGameResult } from "@/types/rawg";
@@ -121,11 +122,13 @@ export const HubGamesFeedCarousel = ({
               >
                 {slideGames.map((game) => (
                   <li key={game.id} className="h-full">
-                    <HubGameCard
-                      game={game}
-                      locale={locale}
-                      labels={cardLabels}
-                    />
+                    <TiltHoverFrame maxTilt={5}>
+                      <HubGameCard
+                        game={game}
+                        locale={locale}
+                        labels={cardLabels}
+                      />
+                    </TiltHoverFrame>
                   </li>
                 ))}
               </ul>

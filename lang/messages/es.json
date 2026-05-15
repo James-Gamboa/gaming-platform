@@ -2,6 +2,11 @@
   "common": {
     "appName": "JamesXP",
     "metaSiteName": "JamesXP — Noticias y tendencias gaming",
+    "motion": {
+      "enableCinematicMotion": "Activar movimiento cinemático y desplazamiento suave",
+      "disableCinematicMotion": "Desactivar movimiento cinemático y desplazamiento suave",
+      "blockedByOs": "Tu sistema tiene activada la preferencia “reducir movimiento”: los efectos cinemáticos permanecen apagados."
+    },
     "a11y": {
       "languageSwitcherNav": "Selector de idioma",
       "languageCurrent": "Idioma actual",

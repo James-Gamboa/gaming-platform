@@ -91,6 +91,7 @@ export const HomePageTemplate = ({
           sourcesBody: home.footer.sourcesBody,
           links: home.footer.links,
           copyright: home.footer.copyright,
+          motion: common.motion,
           a11y: home.footer.a11y,
         }}
       />

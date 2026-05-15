@@ -97,6 +97,7 @@ export const GameDetailTemplate = ({
           sourcesBody: messages.home.footer.sourcesBody,
           links: messages.home.footer.links,
           copyright: messages.home.footer.copyright,
+          motion: messages.common.motion,
           a11y: messages.home.footer.a11y,
         }}
       />

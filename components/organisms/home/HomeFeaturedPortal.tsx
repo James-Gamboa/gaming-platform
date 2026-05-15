@@ -10,6 +10,7 @@ import {
   sliceMetacriticRankedGames,
 } from "@/lib/rawg/top-games-metrics";
 
+import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { HomeFeaturedSpotlight } from "@/components/organisms/home/HomeFeaturedSpotlight";
 
 export type HomeFeaturedPortalProps = {
@@ -38,9 +39,11 @@ export const HomeFeaturedPortal = async ({
       : (hero?.short_screenshots?.[0]?.image ?? null);
 
   return (
-    <HomeFeaturedSpotlight
-      imageAlt={messages.home.featured.imageAlt}
-      imageSrc={dynamicSrc ?? undefined}
-    />
+    <ScrollReveal className="w-full" y={40} duration={0.95}>
+      <HomeFeaturedSpotlight
+        imageAlt={messages.home.featured.imageAlt}
+        imageSrc={dynamicSrc ?? undefined}
+      />
+    </ScrollReveal>
   );
 };

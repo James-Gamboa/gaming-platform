@@ -2,6 +2,11 @@
   "common": {
     "appName": "JamesXP",
     "metaSiteName": "JamesXP — Gaming news & trends",
+    "motion": {
+      "enableCinematicMotion": "Turn on cinematic motion & smooth scrolling",
+      "disableCinematicMotion": "Turn off cinematic motion & smooth scrolling",
+      "blockedByOs": "Your system prefers reduced motion, so cinematic effects stay off."
+    },
     "a11y": {
       "languageSwitcherNav": "Language switcher",
       "languageCurrent": "Current language",

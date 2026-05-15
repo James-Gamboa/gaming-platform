@@ -3,6 +3,8 @@
 @import "tailwindcss";
 
 @import "./tokens.css";
+@import "./motion-layer.css";
+@import "lenis/dist/lenis.css";
 
 @layer base {
   html,

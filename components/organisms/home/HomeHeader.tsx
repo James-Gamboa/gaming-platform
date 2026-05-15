@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 
+import { HomeStage } from "@/components/atoms/home/HomeStage";
 import { ExploreNavMenu } from "@/components/molecules/explore/ExploreNavMenu";
 import type { getMessages } from "@/lang/getMessages";
 import { SiteHeaderNav } from "@/components/molecules/home/SiteHeaderNav";
-import { HomeStage } from "@/components/atoms/home/HomeStage";
+import { MotionStickySiteHeader } from "@/components/motion/motion-sticky-header";
 import { buildNewsPath } from "@/lib/home-nav";
 import type { Locale } from "@/lang/locales";
 
@@ -46,7 +47,7 @@ export const HomeHeader = ({
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[var(--color-border)]/20 bg-[var(--color-overlay-dark-medium)] backdrop-blur-[var(--blur-backdrop-strong)]">
+    <MotionStickySiteHeader className="sticky top-0 z-50 w-full border-b border-[var(--color-border)]/20 bg-[var(--color-overlay-dark-medium)] backdrop-blur-[var(--blur-backdrop-strong)] motion-header-surface">
       <HomeStage>
         <div className="flex w-full min-h-16 items-center py-3 sm:min-h-[72px] sm:py-4">
           <SiteHeaderNav
@@ -72,6 +73,6 @@ export const HomeHeader = ({
           />
         </div>
       </HomeStage>
-    </header>
+    </MotionStickySiteHeader>
   );
 };
