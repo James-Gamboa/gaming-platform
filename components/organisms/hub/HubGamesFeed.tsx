@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import type { getMessages } from "@/lang/getMessages";
 import type { Locale } from "@/lang/locales";
 import { buildGamePath } from "@/lib/game-paths";
+import { sortGamesByHybridDiscoveryScore } from "@/lib/ranking/hybrid-discovery-score";
 import { getHubRawgGamesQuery } from "@/lib/rawg/hub-rawg-queries";
 import { fetchRawgGames, hasRawgCredentials } from "@/lib/rawg/rawg-fetch";
 import { sliceMetacriticRankedGames } from "@/lib/rawg/top-games-metrics";
@@ -102,7 +103,8 @@ export const HubGamesFeed = async ({
 
   let results = payload.results ?? [];
   if (slug === "topGames") {
-    results = sliceMetacriticRankedGames(results, 24);
+    const pool = sliceMetacriticRankedGames(results, 48);
+    results = sortGamesByHybridDiscoveryScore(pool).slice(0, 24);
   }
 
   if (results.length === 0) {

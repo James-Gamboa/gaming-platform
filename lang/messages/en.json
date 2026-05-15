@@ -306,10 +306,10 @@
       "metaTitle": "Top games — JamesXP",
       "metaDescription": "Metacritic-ranked games from RAWG — critic Metascores in a curated freshness window.",
       "title": "Top games",
-      "body": "This desk tracks RAWG Metacritic ordering (Metascores ~70–100) inside a recent-release window — critic-first, refreshed via ISR.",
+      "body": "This desk pulls a Metacritic-shaped pool from RAWG (Metascores ~70–100) in a recent-release window, then re-ranks with a critic-dominant hybrid score (community, recency, wishlist momentum) — refreshed via ISR.",
       "ctaHome": "Back to home",
       "feedTitle": "Metacritic leaders",
-      "feedSubtitle": "RAWG `ordering=-metacritic` with Metascores in the 70–100 band (approx.) — critic-first chart, same ~6-year freshness window."
+      "feedSubtitle": "Metacritic band from RAWG `ordering=-metacritic`, then our hybrid (critic-heavy) resort — community + recency + `added` when present, same ~6-year freshness window."
     },
     "releases": {
       "metaTitle": "Releases — JamesXP",

@@ -1,5 +1,6 @@
 /**
- * Top games desk & featured spotlight — Metacritic only (RAWG Metascore), not community rating.
+ * Top games desk pool — RAWG filters anchor on Metacritic (`ordering=-metacritic`, score band).
+ * Final ordering on the hub applies `sortGamesByHybridDiscoveryScore` (Metacritic-dominant blend).
  */
 
 import type { RawgGameResult } from "@/types/rawg";

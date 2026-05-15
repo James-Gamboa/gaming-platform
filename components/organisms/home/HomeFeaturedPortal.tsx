@@ -1,4 +1,5 @@
 import type { getMessages } from "@/lang/getMessages";
+import { sortGamesByHybridDiscoveryScore } from "@/lib/ranking/hybrid-discovery-score";
 import {
   catalogListingExclusions,
   topRatedEligibleReleaseDates,
@@ -27,8 +28,9 @@ export const HomeFeaturedPortal = async ({
   });
 
   const pool = payload?.results ?? [];
-  const ranked = sliceMetacriticRankedGames(pool, 12);
-  const hero = ranked[0] ?? pool[0];
+  const rankedPool = sliceMetacriticRankedGames(pool, 24);
+  const ranked = sortGamesByHybridDiscoveryScore(rankedPool);
+  const hero = ranked[0] ?? rankedPool[0] ?? pool[0];
 
   const dynamicSrc =
     hero?.background_image && hero.background_image.length > 0

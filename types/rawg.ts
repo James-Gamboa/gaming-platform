@@ -29,6 +29,8 @@ export type RawgGameResult = {
   /** Present on many `/games` list responses — used for mature-content filtering */
   tags?: RawgGenre[];
   esrb_rating?: RawgEsrbRatingBrief | null;
+  /** Wishlist/backlog momentum on RAWG — used in hybrid ranking when present */
+  added?: number;
 };
 
 export type RawgGamesListResponse = {

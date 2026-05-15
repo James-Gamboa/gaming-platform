@@ -306,10 +306,10 @@
       "metaTitle": "Top juegos — JamesXP",
       "metaDescription": "Ranking por Metacritic desde RAWG — Metascores en ventana reciente.",
       "title": "Top juegos",
-      "body": "Este escritorio usa ordenación Metacritic en RAWG (Metascores ~70–100) en ventana de lanzamientos recientes — prioridad críticos, ISR.",
+      "body": "Este escritorio obtiene un pool Metacritic desde RAWG (Metascores ~70–100) en ventana reciente y lo reordena con un score híbrido dominado por críticos (comunidad, antigüedad, momentum `added`) — ISR.",
       "ctaHome": "Volver al inicio",
       "feedTitle": "Líderes Metacritic",
-      "feedSubtitle": "RAWG `ordering=-metacritic` con Metascores ~70–100 — ranking por crítica, ventana de frescura ~6 años."
+      "feedSubtitle": "Banda Metacritic RAWG (`ordering=-metacritic`), luego reordenación híbrida (prioridad críticos): comunidad + frescura + `added` si viene en la lista, ventana ~6 años."
     },
     "releases": {
       "metaTitle": "Lanzamientos — JamesXP",
