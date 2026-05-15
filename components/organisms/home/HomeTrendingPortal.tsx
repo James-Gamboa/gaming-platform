@@ -2,6 +2,10 @@ import { getDefaultTrendingGames } from "@/constants/default-trending-games";
 import { HOME_MEDIA } from "@/constants/home-media";
 import type { getMessages } from "@/lang/getMessages";
 import { mapRawgResultsToTrendingCards } from "@/lib/rawg/map-trending-cards";
+import {
+  catalogListingExclusions,
+  trendingEligibleReleaseDates,
+} from "@/lib/rawg/catalog-query-helpers";
 import { fetchRawgGames } from "@/lib/rawg/rawg-fetch";
 import type { Locale } from "@/lang/locales";
 
@@ -17,7 +21,12 @@ export const HomeTrendingPortal = async ({
   messages,
 }: HomeTrendingPortalProps) => {
   const lang = locale === "es" ? "es" : "en";
-  const payload = await fetchRawgGames({ pageSize: 8, ordering: "-added" });
+  const payload = await fetchRawgGames({
+    pageSize: 8,
+    ordering: "-added",
+    dates: trendingEligibleReleaseDates(),
+    ...catalogListingExclusions(),
+  });
   const results = payload?.results?.slice(0, 4) ?? [];
   const fallbackCover = HOME_MEDIA.trending[0];
   const games =

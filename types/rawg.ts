@@ -9,6 +9,12 @@ export type RawgScreenshot = {
   image: string;
 };
 
+export type RawgEsrbRatingBrief = {
+  id: number;
+  name: string;
+  slug: string;
+};
+
 export type RawgGameResult = {
   id: number;
   slug: string;
@@ -20,6 +26,9 @@ export type RawgGameResult = {
   ratings_count: number;
   metacritic?: number | null;
   genres?: RawgGenre[];
+  /** Present on many `/games` list responses — used for mature-content filtering */
+  tags?: RawgGenre[];
+  esrb_rating?: RawgEsrbRatingBrief | null;
 };
 
 export type RawgGamesListResponse = {

@@ -1,33 +1,41 @@
 import type { HubDeskSlug } from "@/types/hub-desk";
 
+import {
+  catalogListingExclusions,
+  releasedBetweenRollingDays,
+  trendingEligibleReleaseDates,
+  topRatedEligibleReleaseDates,
+} from "@/lib/rawg/catalog-query-helpers";
 import { buildRawgQueryForNewReleasesFilter } from "./new-releases-filters";
 import type { RawgGamesQuery } from "./rawg-fetch";
+import { TOP_DESK_METACRITIC_RANGE } from "./top-games-metrics";
 
 const HUB_PAGE_SIZE = 24;
-
-const formatIsoDate = (d: Date) => d.toISOString().slice(0, 10);
-
-const hubExclusions = (): Pick<
-  RawgGamesQuery,
-  "excludeAdditions" | "excludeParents"
-> => ({
-  excludeAdditions: true,
-  excludeParents: true,
-});
 
 /**
  * Maps each editorial hub to a RAWG `/games` query (ordering, filters, tags).
  * @see https://rawg.io/apidocs
  */
 export const getHubRawgGamesQuery = (slug: HubDeskSlug): RawgGamesQuery => {
-  const ex = hubExclusions();
+  const ex = catalogListingExclusions();
 
   if (slug === "trending") {
-    return { pageSize: HUB_PAGE_SIZE, ordering: "-added", ...ex };
+    return {
+      pageSize: HUB_PAGE_SIZE,
+      ordering: "-added",
+      dates: trendingEligibleReleaseDates(),
+      ...ex,
+    };
   }
 
   if (slug === "topGames") {
-    return { pageSize: HUB_PAGE_SIZE, ordering: "-rating", ...ex };
+    return {
+      pageSize: 48,
+      ordering: "-metacritic",
+      metacritic: TOP_DESK_METACRITIC_RANGE,
+      dates: topRatedEligibleReleaseDates(),
+      ...ex,
+    };
   }
 
   if (slug === "upcoming") {
@@ -36,14 +44,10 @@ export const getHubRawgGamesQuery = (slug: HubDeskSlug): RawgGamesQuery => {
   }
 
   if (slug === "releases") {
-    const today = new Date();
-    const end = formatIsoDate(today);
-    const start = new Date(today);
-    start.setUTCDate(start.getUTCDate() - 120);
     return {
       pageSize: HUB_PAGE_SIZE,
       ordering: "-released",
-      dates: `${formatIsoDate(start)},${end}`,
+      dates: releasedBetweenRollingDays(120),
       ...ex,
     };
   }
@@ -53,6 +57,7 @@ export const getHubRawgGamesQuery = (slug: HubDeskSlug): RawgGamesQuery => {
       pageSize: HUB_PAGE_SIZE,
       ordering: "-metacritic",
       metacritic: "70,100",
+      dates: topRatedEligibleReleaseDates(),
       ...ex,
     };
   }
@@ -62,6 +67,7 @@ export const getHubRawgGamesQuery = (slug: HubDeskSlug): RawgGamesQuery => {
       pageSize: HUB_PAGE_SIZE,
       ordering: "-rating",
       tags: "7",
+      dates: trendingEligibleReleaseDates(),
       ...ex,
     };
   }
@@ -71,6 +77,7 @@ export const getHubRawgGamesQuery = (slug: HubDeskSlug): RawgGamesQuery => {
       pageSize: HUB_PAGE_SIZE,
       ordering: "-rating",
       genres: "5",
+      dates: topRatedEligibleReleaseDates(),
       ...ex,
     };
   }
@@ -80,9 +87,15 @@ export const getHubRawgGamesQuery = (slug: HubDeskSlug): RawgGamesQuery => {
       pageSize: HUB_PAGE_SIZE,
       ordering: "-added",
       genres: "51",
+      dates: trendingEligibleReleaseDates(),
       ...ex,
     };
   }
 
-  return { pageSize: HUB_PAGE_SIZE, ordering: "-rating", ...ex };
+  return {
+    pageSize: HUB_PAGE_SIZE,
+    ordering: "-rating",
+    dates: topRatedEligibleReleaseDates(),
+    ...ex,
+  };
 };

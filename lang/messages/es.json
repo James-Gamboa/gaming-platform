@@ -87,7 +87,7 @@
     },
     "newReleases": {
       "title": "Nuevos lanzamientos",
-      "subtitle": "Filtra el catálogo RAWG en vivo: últimos 30 días, tendencias, próximos estrenos, populares, recién añadidos o por género.",
+      "subtitle": "Filtra el catálogo RAWG en vivo: por defecto últimos 30 días ordenados por fecha de lanzamiento; también tendencia (ventana de lanzamientos recientes), próximos estrenos, populares en los últimos dos años, recién añadidos o por género.",
       "ctaLabel": "Abrir en RAWG",
       "filters": {
         "filterLabel": "Vista",
@@ -184,27 +184,27 @@
       "trends": {
         "label": "Tendencias",
         "title": "Tendencias",
-        "intro": "Lo que gana tracción en el catálogo — el cable en vivo más cercano a “trending”."
+        "intro": "Impulso en listas de RAWG (`-added`) limitado a juegos lanzados en ~3 años: sensación de tendencia real sin que picos de catálogo muy antiguos dominen el feed."
       },
       "esports": {
         "label": "Esports",
         "title": "Esports",
-        "intro": "Multijugador competitivo desde RAWG — puente hacia energía LAN mientras llegan calendarios."
+        "intro": "Multijugador competitivo en RAWG, ordenado por nota de comunidad y acotado a lanzamientos de ~3 años para mantener la parrilla actual."
       },
       "top-games": {
         "label": "Top juegos",
         "title": "Top juegos",
-        "intro": "Líderes por nota de comunidad — la misma señal RAWG que en el inicio, ampliada."
+        "intro": "Solo Metascore RAWG (`ordering=-metacritic`, típicamente 70+) en ~6 años — sin media de estrellas de comunidad en este escritorio."
       },
       "new-releases": {
         "label": "Nuevos lanzamientos",
         "title": "Nuevos lanzamientos",
-        "intro": "Salidas recientes — anclaje para parches day-one y análisis."
+        "intro": "Ventana ~120 días ordenada por fecha de salida más reciente (`-released`): verdaderos estrenos según RAWG."
       },
       "community": {
         "label": "Comunidad",
         "title": "Comunidad",
-        "intro": "Impulso indie y picks con mirada comunitaria — terreno para spotlights."
+        "intro": "Corte indie con más actividad en RAWG (`-added`), limitado a lanzamientos de ~3 años."
       }
     },
     "meta": {
@@ -223,7 +223,7 @@
         },
         "top-games": {
           "title": "Top juegos",
-          "description": "Juegos mejor valorados en RAWG — charts con ISR."
+          "description": "Ranking por Metacritic en RAWG — critic scores con ISR."
         },
         "new-releases": {
           "title": "Nuevos lanzamientos",
@@ -304,12 +304,12 @@
     },
     "topGames": {
       "metaTitle": "Top juegos — JamesXP",
-      "metaDescription": "Rankings, joyas ocultas y picks personales de James — con ratings RAWG y conteos de comunidad.",
+      "metaDescription": "Ranking por Metacritic desde RAWG — Metascores en ventana reciente.",
       "title": "Top juegos",
-      "body": "Esta tabla mezcla ratings + engagement de RAWG con shoutouts semanales de James. Los charts se refrescan solos vía ISR.",
+      "body": "Este escritorio usa ordenación Metacritic en RAWG (Metascores ~70–100) en ventana de lanzamientos recientes — prioridad críticos, ISR.",
       "ctaHome": "Volver al inicio",
-      "feedTitle": "Líderes por nota de comunidad",
-      "feedSubtitle": "Orden por rating de usuarios en RAWG — la misma señal que alimenta los charts del inicio, ampliada aquí."
+      "feedTitle": "Líderes Metacritic",
+      "feedSubtitle": "RAWG `ordering=-metacritic` con Metascores ~70–100 — ranking por crítica, ventana de frescura ~6 años."
     },
     "releases": {
       "metaTitle": "Lanzamientos — JamesXP",

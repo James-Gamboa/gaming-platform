@@ -87,7 +87,7 @@
     },
     "newReleases": {
       "title": "New releases",
-      "subtitle": "Filter the live RAWG catalog — last 30 days, trending drops, upcoming launches, popular hits, recently added titles, or browse by genre.",
+      "subtitle": "Filter the live RAWG catalog — default shows last 30 days sorted by ship date; alternates include trending adds (recent-release window), upcoming, popular hits scoped to the last two years, fresh catalog adds, or genres.",
       "ctaLabel": "Open on RAWG",
       "filters": {
         "filterLabel": "View",
@@ -184,27 +184,27 @@
       "trends": {
         "label": "Trends",
         "title": "Trends",
-        "intro": "What’s gaining traction in the catalog — closest proxy to a live trending wire."
+        "intro": "RAWG wishlist/backlog momentum (`-added`) scoped to titles released within about three years — live-feeling trends without decades-old catalogue spikes dominating."
       },
       "esports": {
         "label": "Esports",
         "title": "Esports",
-        "intro": "Competitive multiplayer slice from RAWG — a bridge into LAN energy while schedules wire up."
+        "intro": "Competitive multiplayer slice from RAWG, ranked by community score and limited to releases from the last ~3 years so the grid stays contemporary."
       },
       "top-games": {
         "label": "Top games",
         "title": "Top games",
-        "intro": "Community-rated leaders — the same RAWG signal as the homepage charts, expanded for deep dives."
+        "intro": "RAWG Metascore only (`ordering=-metacritic`, scores typically 70+) within ~6 years — no community-star averaging on this desk."
       },
       "new-releases": {
         "label": "New releases",
         "title": "New releases",
-        "intro": "Recently shipped titles — day-one patch hooks and review angles land here."
+        "intro": "Ship-to-date window (~120 days) ordered by newest `released` first — true “just shipped” ordering from RAWG."
       },
       "community": {
         "label": "Community",
         "title": "Community",
-        "intro": "Indie momentum and community-forward picks — fertile ground for spotlights and reader votes."
+        "intro": "Indie-forward genre slice ordered by RAWG adds, limited to releases from about the last three years."
       }
     },
     "meta": {
@@ -223,7 +223,7 @@
         },
         "top-games": {
           "title": "Top games",
-          "description": "Top-rated games on RAWG — charts that refresh on ISR."
+          "description": "Metacritic-ranked catalog slice from RAWG — critic scores, ISR-refreshed."
         },
         "new-releases": {
           "title": "New releases",
@@ -304,12 +304,12 @@
     },
     "topGames": {
       "metaTitle": "Top games — JamesXP",
-      "metaDescription": "Top charts, hidden gems, and James’ personal picks — powered by RAWG ratings and community counts.",
+      "metaDescription": "Metacritic-ranked games from RAWG — critic Metascores in a curated freshness window.",
       "title": "Top games",
-      "body": "This leaderboard blends RAWG’s rating + engagement metrics with James’ weekly shoutouts. Charts refresh automatically via ISR.",
+      "body": "This desk tracks RAWG Metacritic ordering (Metascores ~70–100) inside a recent-release window — critic-first, refreshed via ISR.",
       "ctaHome": "Back to home",
-      "feedTitle": "Community-rated leaders",
-      "feedSubtitle": "RAWG user rating ordering — the same signal that powers homepage charts, expanded for this desk."
+      "feedTitle": "Metacritic leaders",
+      "feedSubtitle": "RAWG `ordering=-metacritic` with Metascores in the 70–100 band (approx.) — critic-first chart, same ~6-year freshness window."
     },
     "releases": {
       "metaTitle": "Releases — JamesXP",

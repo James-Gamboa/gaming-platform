@@ -1,3 +1,7 @@
+import {
+  catalogAdultFilterDisabled,
+  filterNonAdultCatalogGames,
+} from "@/lib/rawg/catalog-content-policy";
 import type {
   RawgGamesListResponse,
   RawgGenresListResponse,
@@ -79,7 +83,11 @@ export const fetchRawgGames = async (
     if (!res.ok) {
       return null;
     }
-    return (await res.json()) as RawgGamesListResponse;
+    const data = (await res.json()) as RawgGamesListResponse;
+    if (!catalogAdultFilterDisabled()) {
+      data.results = filterNonAdultCatalogGames(data.results);
+    }
+    return data;
   } catch {
     return null;
   }

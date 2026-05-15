@@ -23,6 +23,10 @@ import {
   splitOverviewParagraphs,
 } from "@/lib/game-text";
 import {
+  catalogAdultFilterDisabled,
+  isAdultOrientedCatalogEntry,
+} from "@/lib/rawg/catalog-content-policy";
+import {
   fetchGameDetailBundle,
   fetchRawgGameBySlug,
   pickGameHeroBackground,
@@ -91,6 +95,20 @@ const buildGameDetailPageDataUncached = async (
 ): Promise<GameDetailPageData | null> => {
   const game = await fetchRawgGameBySlug(slug);
   if (!game) {
+    return null;
+  }
+
+  if (
+    !catalogAdultFilterDisabled() &&
+    isAdultOrientedCatalogEntry({
+      name: game.name,
+      name_original: game.name_original,
+      slug: game.slug,
+      genres: game.genres,
+      tags: game.tags,
+      esrb_rating: game.esrb_rating,
+    })
+  ) {
     return null;
   }
 

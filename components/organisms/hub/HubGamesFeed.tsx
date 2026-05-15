@@ -8,6 +8,7 @@ import type { Locale } from "@/lang/locales";
 import { buildGamePath } from "@/lib/game-paths";
 import { getHubRawgGamesQuery } from "@/lib/rawg/hub-rawg-queries";
 import { fetchRawgGames, hasRawgCredentials } from "@/lib/rawg/rawg-fetch";
+import { sliceMetacriticRankedGames } from "@/lib/rawg/top-games-metrics";
 import { cn } from "@/lib/utils";
 import type { HubDeskSlug } from "@/types/hub-desk";
 import type { RawgGameResult } from "@/types/rawg";
@@ -99,7 +100,10 @@ export const HubGamesFeed = async ({
     );
   }
 
-  const results = payload.results ?? [];
+  let results = payload.results ?? [];
+  if (slug === "topGames") {
+    results = sliceMetacriticRankedGames(results, 24);
+  }
 
   if (results.length === 0) {
     return (

@@ -1,4 +1,10 @@
 import type { RawgGamesQuery } from "@/lib/rawg/rawg-fetch";
+import {
+  catalogListingExclusions,
+  formatRawgIsoUtc,
+  releasedBetweenRollingYears,
+  trendingEligibleReleaseDates,
+} from "@/lib/rawg/catalog-query-helpers";
 
 export const NEW_RELEASES_FILTER_VALUES = [
   "last30",
@@ -12,7 +18,8 @@ export const NEW_RELEASES_FILTER_VALUES = [
 export type NewReleasesFilterValue =
   (typeof NEW_RELEASES_FILTER_VALUES)[number];
 
-export const DEFAULT_NEW_RELEASES_FILTER: NewReleasesFilterValue = "popular";
+/** Default: newest retail dates first, last 30 days (true “new releases” rail). */
+export const DEFAULT_NEW_RELEASES_FILTER: NewReleasesFilterValue = "last30";
 
 export const parseNewReleasesFilter = (
   value: string | string[] | undefined,
@@ -41,8 +48,6 @@ export const parseGenreIdParam = (
   return parsed;
 };
 
-const formatIsoDate = (d: Date) => d.toISOString().slice(0, 10);
-
 /**
  * Maps UI filter selections to RAWG `/games` query parameters.
  * @see https://rawg.io/apidocs
@@ -51,14 +56,15 @@ export const buildRawgQueryForNewReleasesFilter = (params: {
   filter: NewReleasesFilterValue;
   genreId?: number;
 }): RawgGamesQuery => {
+  const ex = catalogListingExclusions();
   const today = new Date();
-  const end = formatIsoDate(today);
+  const end = formatRawgIsoUtc(today);
   const startLast30 = new Date(today);
   startLast30.setUTCDate(startLast30.getUTCDate() - 30);
-  const startLast30Iso = formatIsoDate(startLast30);
+  const startLast30Iso = formatRawgIsoUtc(startLast30);
   const tomorrow = new Date(today);
   tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
-  const tomorrowIso = formatIsoDate(tomorrow);
+  const tomorrowIso = formatRawgIsoUtc(tomorrow);
   const farFuture = "2035-12-31";
 
   if (params.filter === "last30") {
@@ -66,6 +72,7 @@ export const buildRawgQueryForNewReleasesFilter = (params: {
       pageSize: 12,
       ordering: "-released",
       dates: `${startLast30Iso},${end}`,
+      ...ex,
     };
   }
 
@@ -73,6 +80,8 @@ export const buildRawgQueryForNewReleasesFilter = (params: {
     return {
       pageSize: 12,
       ordering: "-added",
+      dates: trendingEligibleReleaseDates(),
+      ...ex,
     };
   }
 
@@ -81,6 +90,7 @@ export const buildRawgQueryForNewReleasesFilter = (params: {
       pageSize: 12,
       ordering: "released",
       dates: `${tomorrowIso},${farFuture}`,
+      ...ex,
     };
   }
 
@@ -88,6 +98,8 @@ export const buildRawgQueryForNewReleasesFilter = (params: {
     return {
       pageSize: 12,
       ordering: "-rating",
+      dates: releasedBetweenRollingYears(2),
+      ...ex,
     };
   }
 
@@ -95,6 +107,8 @@ export const buildRawgQueryForNewReleasesFilter = (params: {
     return {
       pageSize: 12,
       ordering: "-added",
+      dates: trendingEligibleReleaseDates(),
+      ...ex,
     };
   }
 
@@ -104,11 +118,14 @@ export const buildRawgQueryForNewReleasesFilter = (params: {
       pageSize: 12,
       ordering: "-rating",
       ...(genre ? { genres: genre } : {}),
+      ...ex,
     };
   }
 
   return {
     pageSize: 12,
     ordering: "-rating",
+    dates: releasedBetweenRollingYears(2),
+    ...ex,
   };
 };

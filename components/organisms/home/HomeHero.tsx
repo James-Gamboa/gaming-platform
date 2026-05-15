@@ -5,6 +5,10 @@ import { HomeStage } from "@/components/atoms/home/HomeStage";
 import { BRAND_MEDIA } from "@/constants/brand-media";
 import { buildGamePath } from "@/lib/game-paths";
 import { buildExplorePath, buildNewsPath } from "@/lib/home-nav";
+import {
+  catalogListingExclusions,
+  trendingEligibleReleaseDates,
+} from "@/lib/rawg/catalog-query-helpers";
 import { fetchRawgGames } from "@/lib/rawg/rawg-fetch";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lang/locales";
@@ -38,7 +42,12 @@ const pickCover = (game: {
 };
 
 export const HomeHero = async ({ locale, copy, className }: HomeHeroProps) => {
-  const payload = await fetchRawgGames({ pageSize: 12, ordering: "-added" });
+  const payload = await fetchRawgGames({
+    pageSize: 12,
+    ordering: "-added",
+    dates: trendingEligibleReleaseDates(),
+    ...catalogListingExclusions(),
+  });
   const tiles = (payload?.results ?? [])
     .map((game) => {
       const src = pickCover(game);
