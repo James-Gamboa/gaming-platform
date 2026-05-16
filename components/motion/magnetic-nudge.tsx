@@ -49,8 +49,14 @@ export const MagneticNudge = ({
     }
     const child = wrapRef.current.firstElementChild as HTMLElement;
     const rect = child.getBoundingClientRect();
-    const dx = ((event.clientX - rect.left - rect.width / 2) / rect.width) * strength * 2;
-    const dy = ((event.clientY - rect.top - rect.height / 2) / rect.height) * strength * 2;
+    const dx =
+      ((event.clientX - rect.left - rect.width / 2) / rect.width) *
+      strength *
+      2;
+    const dy =
+      ((event.clientY - rect.top - rect.height / 2) / rect.height) *
+      strength *
+      2;
     child.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
   };
 
@@ -66,10 +72,7 @@ export const MagneticNudge = ({
     });
   };
 
-  if (
-    !isValidElement(children) ||
-    !(children as MagneticNudgeChild).props
-  ) {
+  if (!isValidElement(children) || !(children as MagneticNudgeChild).props) {
     return <>{children}</>;
   }
 
@@ -78,10 +81,9 @@ export const MagneticNudge = ({
   }
 
   const child = cloneElement(children as MagneticNudgeChild, {
-    className:
-      `${
-        (children as MagneticNudgeChild).props.className ?? ""
-      } motion-magnetic-target`.trim(),
+    className: `${
+      (children as MagneticNudgeChild).props.className ?? ""
+    } motion-magnetic-target`.trim(),
     style: {
       ...(children as MagneticNudgeChild).props.style,
       transition: "transform 0.2s cubic-bezier(.16, 1, .3, 1)",

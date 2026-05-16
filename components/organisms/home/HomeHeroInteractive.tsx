@@ -72,11 +72,7 @@ export const HomeHeroInteractive = ({
         const compact = window.matchMedia("(max-width: 640px)").matches;
         const enableParallax = window.matchMedia("(min-width: 768px)").matches;
 
-        if (
-          enableParallax &&
-          backdropParallaxRef.current &&
-          shellRef.current
-        ) {
+        if (enableParallax && backdropParallaxRef.current && shellRef.current) {
           gsap.fromTo(
             backdropParallaxRef.current,
             { yPercent: -3 },

@@ -12,9 +12,7 @@ export type RawgCatalogSignals = {
   esrb_rating?: { slug: string } | null | undefined;
 };
 
-const BLOCKED_GENRE_SLUGS = new Set([
-  "adult",
-]);
+const BLOCKED_GENRE_SLUGS = new Set(["adult"]);
 
 /** Exact tag slugs known on RAWG / common sexual-content buckets */
 const BLOCKED_TAG_SLUGS = new Set([

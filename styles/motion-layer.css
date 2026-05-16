@@ -10,8 +10,7 @@
 }
 
 [data-motion-site-header][data-motion-site-header-depth="elevated"] {
-  backdrop-filter: blur(calc(var(--blur-backdrop-strong) * 1.15))
-    saturate(1.06);
+  backdrop-filter: blur(calc(var(--blur-backdrop-strong) * 1.15)) saturate(1.06);
   box-shadow:
     0 12px 32px rgb(0 0 0 / 14%),
     0 2px 6px rgb(0 0 0 / 9%);
@@ -43,13 +42,12 @@
   }
 
   .motion-ambient-hero-right {
-    animation: motion-ambient-shift 58s infinite alternate-reverse
-      ease-in-out;
+    animation: motion-ambient-shift 58s infinite alternate-reverse ease-in-out;
   }
 
   .motion-hero-float {
-    animation: motion-hero-float 28s cubic-bezier(0.45, 0, 0.55, 1)
-      infinite alternate;
+    animation: motion-hero-float 28s cubic-bezier(0.45, 0, 0.55, 1) infinite
+      alternate;
   }
 }
 

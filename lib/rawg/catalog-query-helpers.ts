@@ -1,6 +1,7 @@
 import type { RawgGamesQuery } from "@/lib/rawg/rawg-fetch";
 
-export const formatRawgIsoUtc = (d: Date): string => d.toISOString().slice(0, 10);
+export const formatRawgIsoUtc = (d: Date): string =>
+  d.toISOString().slice(0, 10);
 
 /** `dates` query: games whose `released` falls in [start, end] (UTC, YYYY-MM-DD). */
 export const releasedBetweenRollingDays = (days: number): string => {

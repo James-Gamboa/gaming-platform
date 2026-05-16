@@ -73,7 +73,9 @@ export const TiltHoverFrame = ({
       ref={shellRef}
       data-motion-tilt-shell={tiltActive ? "on" : "off"}
       className={cn(
-        tiltActive ? "motion-tilt-on relative h-full w-full rounded-[inherit]" : "contents motion-tilt-off",
+        tiltActive
+          ? "motion-tilt-on relative h-full w-full rounded-[inherit]"
+          : "contents motion-tilt-off",
         tiltActive &&
           "[transform-style:preserve-3d] will-change-transform [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] [transition-duration:180ms]",
         className,

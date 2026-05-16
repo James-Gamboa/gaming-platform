@@ -26,9 +26,7 @@ export const FooterMotionPreference = ({
   } = useMotionSettings();
 
   if (!preferenceHydrated) {
-    return (
-      <div aria-hidden className="mx-auto min-h-[3rem] w-full max-w-xl" />
-    );
+    return <div aria-hidden className="mx-auto min-h-[3rem] w-full max-w-xl" />;
   }
 
   const handleClick = (): void => {

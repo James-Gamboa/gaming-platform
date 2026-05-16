@@ -19,7 +19,8 @@ import { ensureGsapPlugins } from "@/lib/motion/register-gsap";
 
 const LenisReactContext = createContext<Lenis | null>(null);
 
-export const useLenisOptional = (): Lenis | null => useContext(LenisReactContext);
+export const useLenisOptional = (): Lenis | null =>
+  useContext(LenisReactContext);
 
 type SmoothScrollProviderProps = {
   children: ReactNode;

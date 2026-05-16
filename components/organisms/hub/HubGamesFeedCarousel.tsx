@@ -2,6 +2,7 @@
 
 import {
   type KeyboardEvent,
+  type RefObject,
   useCallback,
   useEffect,
   useState,
@@ -12,6 +13,7 @@ import {
   HubGameCard,
   type HubGameCardLabels,
 } from "@/components/molecules/hub/HubGameCard";
+import { useLenisOptional } from "@/components/motion/smooth-scroll-provider";
 import { Button } from "@/components/ui/button";
 import {
   Carousel,
@@ -38,6 +40,8 @@ export type HubGamesFeedCarouselProps = {
   slides: RawgGameResult[][];
   cardLabels: HubGameCardLabels;
   labels: HubGamesCarouselLabels;
+  /** Scroll target (e.g. section title) when changing carousel page — not the card grid. */
+  scrollAnchorRef?: RefObject<HTMLElement | null>;
 };
 
 const formatNumericLabel = (
@@ -45,16 +49,23 @@ const formatNumericLabel = (
   current: number,
   total: number,
 ): string =>
-  template.replace("{current}", String(current)).replace("{total}", String(total));
+  template
+    .replace("{current}", String(current))
+    .replace("{total}", String(total));
+
+/** Space for sticky header; keep in sync with title `scroll-mt-*` in `HubGamesDeskFeedSection`. */
+const CAROUSEL_SCROLL_OFFSET_PX = 92;
 
 export const HubGamesFeedCarousel = ({
   locale,
   slides,
   cardLabels,
   labels,
+  scrollAnchorRef,
 }: HubGamesFeedCarouselProps) => {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
+  const lenis = useLenisOptional();
 
   const totalSlides = slides.length;
 
@@ -78,16 +89,43 @@ export const HubGamesFeedCarousel = ({
     };
   }, [api, handleSelect]);
 
+  const scrollCarouselIntoView = useCallback((): void => {
+    window.requestAnimationFrame(() => {
+      const anchor = scrollAnchorRef?.current ?? null;
+      if (!anchor) {
+        return;
+      }
+
+      if (lenis) {
+        lenis.scrollTo(anchor, {
+          offset: -CAROUSEL_SCROLL_OFFSET_PX,
+          duration: 0.92,
+          programmatic: true,
+        });
+        return;
+      }
+
+      anchor.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+        inline: "nearest",
+      });
+    });
+  }, [lenis, scrollAnchorRef]);
+
   const handlePrev = () => {
     api?.scrollPrev();
+    scrollCarouselIntoView();
   };
 
   const handleNext = () => {
     api?.scrollNext();
+    scrollCarouselIntoView();
   };
 
   const handleDotActivate = (index: number) => {
     api?.scrollTo(index);
+    scrollCarouselIntoView();
   };
 
   const handleDotsKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -208,10 +246,12 @@ export const HubGamesFeedCarousel = ({
               </Button>
             </div>
 
-            <p
-              className="font-[family-name:var(--font-family-sans)] text-base tabular-nums text-[var(--color-text-muted)]"
-            >
-              {formatNumericLabel(labels.carouselNumeric, current + 1, totalSlides)}
+            <p className="font-[family-name:var(--font-family-sans)] text-base tabular-nums text-[var(--color-text-muted)]">
+              {formatNumericLabel(
+                labels.carouselNumeric,
+                current + 1,
+                totalSlides,
+              )}
             </p>
           </div>
         ) : null}

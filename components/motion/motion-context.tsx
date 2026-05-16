@@ -71,8 +71,7 @@ export const MotionProvider = ({ children }: MotionProviderProps) => {
     }
   }, []);
 
-  const motionEnabled =
-    preferenceHydrated && !reducedMotion && userWantsMotion;
+  const motionEnabled = preferenceHydrated && !reducedMotion && userWantsMotion;
 
   const value = useMemo(
     () => ({
@@ -104,7 +103,6 @@ export const useMotionSettings = (): MotionContextValue => {
   return ctx;
 };
 
-export const useMotionSettingsOptional =
-  (): MotionContextValue | null => {
-    return useContext(MotionContext);
-  };
+export const useMotionSettingsOptional = (): MotionContextValue | null => {
+  return useContext(MotionContext);
+};
