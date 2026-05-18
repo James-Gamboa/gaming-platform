@@ -9,7 +9,6 @@ import {
   Flame,
   Gamepad2,
   Rocket,
-  Sparkles,
   Star,
   TrendingUp,
   type LucideIcon,
@@ -46,6 +45,8 @@ export type HomeNewReleasesFilterBarProps = {
   copy: HomeNewReleasesFilterBarCopy;
   currentFilter: NewReleasesFilterValue;
   currentGenreId?: number;
+  /** `bar` = horizontal tabs; `rail` = vertical stack for desktop sidebar. */
+  layout?: "bar" | "rail";
   className?: string;
 };
 
@@ -59,7 +60,6 @@ const FILTER_ICONS: Record<
   added: Flame,
   popular: Star,
   indie: Gamepad2,
-  aaa: Sparkles,
 };
 
 export const HomeNewReleasesFilterBar = ({
@@ -68,6 +68,7 @@ export const HomeNewReleasesFilterBar = ({
   copy,
   currentFilter,
   currentGenreId,
+  layout = "bar",
   className,
 }: HomeNewReleasesFilterBarProps) => {
   const router = useRouter();
@@ -76,6 +77,7 @@ export const HomeNewReleasesFilterBar = ({
   const railRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
   const { motionEnabled } = useMotionSettings();
+  const isRail = layout === "rail";
 
   const basePath = useMemo(() => `/${locale}`, [locale]);
   const activeKey = NEW_RELEASES_PRIMARY_FILTER_VALUES.includes(
@@ -123,6 +125,9 @@ export const HomeNewReleasesFilterBar = ({
 
   const moveIndicator = useCallback(
     (button: HTMLButtonElement | null) => {
+      if (isRail) {
+        return;
+      }
       const rail = railRef.current;
       const indicator = indicatorRef.current;
       if (!rail || !indicator || !button) {
@@ -138,12 +143,12 @@ export const HomeNewReleasesFilterBar = ({
         ease: "power3.out",
       });
     },
-    [motionEnabled],
+    [isRail, motionEnabled],
   );
 
   useGSAP(
     () => {
-      if (!railRef.current) {
+      if (isRail || !railRef.current) {
         return;
       }
       ensureGsapPlugins();
@@ -153,7 +158,7 @@ export const HomeNewReleasesFilterBar = ({
       moveIndicator(activeButton);
     },
     {
-      dependencies: [activeKey, moveIndicator],
+      dependencies: [activeKey, isRail, moveIndicator],
       scope: railRef,
       revertOnUpdate: true,
     },
@@ -164,7 +169,8 @@ export const HomeNewReleasesFilterBar = ({
   return (
     <div
       className={cn(
-        "flex w-full flex-col gap-3 rounded-[1.25rem] border border-white/10 bg-[var(--color-surface-glass)]/45 p-3 backdrop-blur-xl transition-opacity sm:p-4",
+        "flex w-full flex-col gap-3 rounded-[1.25rem] border border-white/10 bg-[var(--color-surface-glass)]/45 backdrop-blur-xl transition-opacity",
+        isRail ? "p-3" : "p-3 sm:p-4",
         pending ? "opacity-70" : "opacity-100",
         className,
       )}
@@ -175,14 +181,21 @@ export const HomeNewReleasesFilterBar = ({
         ref={railRef}
         role="tablist"
         aria-label={copy.filterLabel}
-        className="relative flex gap-2 overflow-x-auto overscroll-x-contain pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory"
+        className={cn(
+          "relative",
+          isRail
+            ? "flex flex-col gap-1"
+            : "flex gap-2 overflow-x-auto overscroll-x-contain pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory",
+        )}
       >
-        <span
-          ref={indicatorRef}
-          aria-hidden
-          className="pointer-events-none absolute top-0 left-0 z-0 h-full min-w-[7rem] rounded-full border border-[var(--color-brand-primary)]/30 bg-[var(--color-brand-primary)]/12 shadow-[0_0_28px_rgba(250,144,33,0.18)]"
-          style={{ width: 120 }}
-        />
+        {!isRail ? (
+          <span
+            ref={indicatorRef}
+            aria-hidden
+            className="pointer-events-none absolute top-0 left-0 z-0 h-full min-w-[7rem] rounded-full border border-[var(--color-brand-primary)]/30 bg-[var(--color-brand-primary)]/12 shadow-[0_0_28px_rgba(250,144,33,0.18)]"
+            style={{ width: 120 }}
+          />
+        ) : null}
 
         {NEW_RELEASES_PRIMARY_FILTER_VALUES.map((key) => {
           const Icon = FILTER_ICONS[key];
@@ -196,10 +209,20 @@ export const HomeNewReleasesFilterBar = ({
               aria-selected={isActive}
               tabIndex={isActive ? 0 : -1}
               className={cn(
-                "relative z-[1] inline-flex shrink-0 snap-start items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-[color,transform] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]",
-                isActive
-                  ? "text-[var(--color-text-primary)]"
-                  : "text-[var(--color-text-muted)] hover:-translate-y-0.5 hover:text-[var(--color-text-primary)]",
+                "relative z-[1] inline-flex items-center gap-2 font-semibold transition-[color,transform,background-color,border-color] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]",
+                isRail
+                  ? cn(
+                      "w-full rounded-xl px-3 py-2.5 text-left text-sm",
+                      isActive
+                        ? "border border-[var(--color-brand-primary)]/35 bg-[var(--color-brand-primary)]/12 text-[var(--color-text-primary)] shadow-[0_0_20px_rgba(250,144,33,0.12)]"
+                        : "border border-transparent text-[var(--color-text-muted)] hover:border-white/10 hover:bg-white/5 hover:text-[var(--color-text-primary)]",
+                    )
+                  : cn(
+                      "shrink-0 snap-start rounded-full px-4 py-2.5 text-sm",
+                      isActive
+                        ? "text-[var(--color-text-primary)]"
+                        : "text-[var(--color-text-muted)] hover:-translate-y-0.5 hover:text-[var(--color-text-primary)]",
+                    ),
               )}
               onClick={(event) => {
                 handleFilterChange(key);
@@ -215,7 +238,11 @@ export const HomeNewReleasesFilterBar = ({
               }}
             >
               <Icon className="size-4 shrink-0" aria-hidden />
-              <span className="whitespace-nowrap">{copy.options[key]}</span>
+              <span
+                className={cn(isRail ? "leading-snug" : "whitespace-nowrap")}
+              >
+                {copy.options[key]}
+              </span>
             </button>
           );
         })}
@@ -230,7 +257,7 @@ export const HomeNewReleasesFilterBar = ({
             onChange={(e) => {
               handleGenreChange(e.target.value);
             }}
-            className="w-full min-w-[min(100%,220px)] sm:w-auto"
+            className="w-full min-w-0"
           >
             <NativeSelectOption value="">{copy.allGenres}</NativeSelectOption>
             {genres.map((g) => (

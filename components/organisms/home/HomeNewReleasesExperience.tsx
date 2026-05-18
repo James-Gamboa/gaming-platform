@@ -1,69 +1,68 @@
 "use client";
 
-import { Suspense, useRef } from "react";
+import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
 import { HomeStage } from "@/components/atoms/home/HomeStage";
-import {
-  HomeNewReleasesFilterBar,
-  type HomeNewReleasesFilterBarCopy,
-  type HomeNewReleasesGenreOption,
+import type {
+  HomeNewReleasesFilterBarCopy,
+  HomeNewReleasesGenreOption,
 } from "@/components/molecules/home/HomeNewReleasesFilterBar";
-import {
-  HomeNewReleaseCard,
-  type HomeNewReleaseCardCopy,
-} from "@/components/molecules/home/HomeNewReleaseCard";
+import { type HomeNewReleaseCardCopy } from "@/components/molecules/home/HomeNewReleaseCard";
+import type { HomeNewReleasesActiveSpotlightCopy } from "@/components/molecules/home/HomeNewReleasesActiveSpotlight";
 import {
   HomeNewReleasesHero,
   type HomeNewReleasesHeroCopy,
 } from "@/components/organisms/home/HomeNewReleasesHero";
+import {
+  HomeNewReleasesPagedGrid,
+  type HomeNewReleasesCarouselLabels,
+} from "@/components/organisms/home/HomeNewReleasesPagedGrid";
 import { useMotionSettings } from "@/components/motion/motion-context";
 import { ensureGsapPlugins } from "@/lib/motion/register-gsap";
 import type { NewReleasesFilterValue } from "@/lib/rawg/new-releases-filters";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lang/locales";
-import type { NewReleaseCardLayout, NewReleaseGameCard } from "@/types/new-release-game";
+import type { NewReleaseGameCard } from "@/types/new-release-game";
 
 export type HomeNewReleasesExperienceProps = {
   locale: Locale;
-  games: NewReleaseGameCard[];
+  slides: NewReleaseGameCard[][];
+  totalGameCount: number;
   genres: HomeNewReleasesGenreOption[];
   currentFilter: NewReleasesFilterValue;
   currentGenreId?: number;
   heroCopy: HomeNewReleasesHeroCopy;
   filterCopy: HomeNewReleasesFilterBarCopy;
   cardCopy: HomeNewReleaseCardCopy;
+  spotlightCopy: HomeNewReleasesActiveSpotlightCopy;
+  carouselLabels: HomeNewReleasesCarouselLabels;
   sectionAriaLabel: string;
-  listAriaLabel: string;
   className?: string;
-};
-
-const bentoClassForLayout = (layout: NewReleaseCardLayout): string => {
-  if (layout === "featured") {
-    return "lg:col-span-2 lg:row-span-2";
-  }
-  return "lg:col-span-1";
 };
 
 export const HomeNewReleasesExperience = ({
   locale,
-  games,
+  slides,
+  totalGameCount,
   genres,
   currentFilter,
   currentGenreId,
   heroCopy,
   filterCopy,
   cardCopy,
+  spotlightCopy,
+  carouselLabels,
   sectionAriaLabel,
-  listAriaLabel,
   className,
 }: HomeNewReleasesExperienceProps) => {
   const sectionRef = useRef<HTMLElement>(null);
-  const gridRef = useRef<HTMLUListElement>(null);
   const blobOrangeRef = useRef<HTMLDivElement>(null);
   const blobBlueRef = useRef<HTMLDivElement>(null);
   const { motionEnabled } = useMotionSettings();
+
+  const carouselKey = `${currentFilter}-${currentGenreId ?? "all"}`;
 
   useGSAP(
     () => {
@@ -93,32 +92,11 @@ export const HomeNewReleasesExperience = ({
             ease: "sine.inOut",
           });
         }
-
-        if (gridRef.current) {
-          const cards = gridRef.current.querySelectorAll("[data-nr-card]");
-          gsap.fromTo(
-            cards,
-            { autoAlpha: 0, y: 36, filter: "blur(8px)" },
-            {
-              autoAlpha: 1,
-              y: 0,
-              filter: "blur(0px)",
-              duration: 0.75,
-              stagger: 0.08,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: gridRef.current,
-                start: "top 86%",
-                toggleActions: "play none none none",
-              },
-            },
-          );
-        }
       });
 
       return () => mm.revert();
     },
-    { dependencies: [motionEnabled, games], scope: sectionRef },
+    { dependencies: [motionEnabled], scope: sectionRef },
   );
 
   return (
@@ -158,37 +136,23 @@ export const HomeNewReleasesExperience = ({
       />
 
       <HomeStage className="relative z-[1]">
-        <div className="mb-8 flex flex-col gap-6 lg:mb-10 lg:gap-8">
+        <div className="mb-8 lg:mb-10">
           <HomeNewReleasesHero copy={heroCopy} sectionRef={sectionRef} />
-          <Suspense fallback={null}>
-            <HomeNewReleasesFilterBar
-              locale={locale}
-              genres={genres}
-              copy={filterCopy}
-              currentFilter={currentFilter}
-              currentGenreId={currentGenreId}
-            />
-          </Suspense>
         </div>
 
-        <ul
-          ref={gridRef}
-          aria-label={listAriaLabel}
-          className="flex gap-3 overflow-x-auto overscroll-x-contain pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory sm:gap-4 lg:grid lg:grid-flow-dense lg:grid-cols-4 lg:auto-rows-[minmax(14rem,auto)] lg:gap-4 lg:overflow-visible lg:pb-0"
-        >
-          {games.map((game) => (
-            <li
-              key={game.id}
-              data-nr-card
-              className={cn(
-                "h-full shrink-0 snap-center lg:shrink",
-                bentoClassForLayout(game.layout),
-              )}
-            >
-              <HomeNewReleaseCard game={game} copy={cardCopy} className="h-full lg:w-full" />
-            </li>
-          ))}
-        </ul>
+        <HomeNewReleasesPagedGrid
+          key={carouselKey}
+          locale={locale}
+          genres={genres}
+          filterCopy={filterCopy}
+          currentFilter={currentFilter}
+          currentGenreId={currentGenreId}
+          slides={slides}
+          cardCopy={cardCopy}
+          spotlightCopy={spotlightCopy}
+          carouselLabels={carouselLabels}
+          totalGameCount={totalGameCount}
+        />
       </HomeStage>
     </section>
   );

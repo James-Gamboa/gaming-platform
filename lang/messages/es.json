@@ -121,9 +121,19 @@
           "popular": "Mejor valorados",
           "added": "Más esperados",
           "indie": "Indie",
-          "aaa": "AAA",
           "genres": "Géneros"
         }
+      },
+      "spotlight": {
+        "eyebrow": "Destacado ahora"
+      },
+      "carousel": {
+        "prev": "Ver juegos anteriores",
+        "next": "Ver más juegos",
+        "dotsGroup": "Páginas del catálogo de lanzamientos",
+        "goToSlide": "Ir a la página {n}",
+        "numeric": "Página {current} de {total}",
+        "showingCount": "Mostrando {start}–{end} de {total} juegos"
       },
       "a11y": {
         "section": "Nuevos lanzamientos",

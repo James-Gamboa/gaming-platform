@@ -14,7 +14,6 @@ export const NEW_RELEASES_FILTER_VALUES = [
   "added",
   "popular",
   "indie",
-  "aaa",
   "genres",
 ] as const;
 
@@ -26,7 +25,6 @@ export const NEW_RELEASES_PRIMARY_FILTER_VALUES = [
   "added",
   "popular",
   "indie",
-  "aaa",
 ] as const;
 
 export type NewReleasesFilterValue =
@@ -51,7 +49,7 @@ export const parseNewReleasesFilter = (
   if (!raw) {
     return DEFAULT_NEW_RELEASES_FILTER;
   }
-  if (raw === LEGACY_LAST30_FILTER) {
+  if (raw === LEGACY_LAST30_FILTER || raw === "aaa") {
     return "last14";
   }
   if (NEW_RELEASES_FILTER_VALUES.includes(raw as NewReleasesFilterValue)) {
@@ -100,7 +98,7 @@ export const buildRawgQueryForNewReleasesFilter = (params: {
 
   if (params.filter === "trending") {
     return {
-      pageSize: 12,
+      pageSize: 24,
       ordering: "-added",
       dates: trendingEligibleReleaseDates(),
       ...ex,
@@ -109,7 +107,7 @@ export const buildRawgQueryForNewReleasesFilter = (params: {
 
   if (params.filter === "upcoming") {
     return {
-      pageSize: 12,
+      pageSize: 24,
       ordering: "released",
       dates: `${tomorrowIso},${farFuture}`,
       ...ex,
@@ -118,7 +116,7 @@ export const buildRawgQueryForNewReleasesFilter = (params: {
 
   if (params.filter === "popular") {
     return {
-      pageSize: 12,
+      pageSize: 24,
       ordering: "-rating",
       dates: releasedBetweenRollingYears(2),
       ...ex,
@@ -127,7 +125,7 @@ export const buildRawgQueryForNewReleasesFilter = (params: {
 
   if (params.filter === "added") {
     return {
-      pageSize: 12,
+      pageSize: 24,
       ordering: "-added",
       dates: trendingEligibleReleaseDates(),
       ...ex,
@@ -136,19 +134,9 @@ export const buildRawgQueryForNewReleasesFilter = (params: {
 
   if (params.filter === "indie") {
     return {
-      pageSize: 12,
+      pageSize: 24,
       ordering: "-rating",
       tags: "7",
-      dates: releasedBetweenRollingYears(2),
-      ...ex,
-    };
-  }
-
-  if (params.filter === "aaa") {
-    return {
-      pageSize: 12,
-      ordering: "-metacritic",
-      metacritic: "80,100",
       dates: releasedBetweenRollingYears(2),
       ...ex,
     };
@@ -157,7 +145,7 @@ export const buildRawgQueryForNewReleasesFilter = (params: {
   if (params.filter === "genres") {
     const genre = params.genreId ? String(params.genreId) : undefined;
     return {
-      pageSize: 12,
+      pageSize: 24,
       ordering: "-rating",
       ...(genre ? { genres: genre } : {}),
       ...ex,

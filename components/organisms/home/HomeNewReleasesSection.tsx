@@ -2,6 +2,7 @@ import {
   HomeNewReleasesExperience,
   type HomeNewReleasesExperienceProps,
 } from "@/components/organisms/home/HomeNewReleasesExperience";
+import type { HomeNewReleasesCarouselLabels } from "@/components/organisms/home/HomeNewReleasesPagedGrid";
 import type { HomeNewReleasesFilterBarCopy } from "@/components/molecules/home/HomeNewReleasesFilterBar";
 import type { HomeNewReleaseCardCopy } from "@/components/molecules/home/HomeNewReleaseCard";
 import type { HomeNewReleasesHeroCopy } from "@/components/organisms/home/HomeNewReleasesHero";
@@ -9,9 +10,12 @@ import type { HomeNewReleasesGenreOption } from "@/components/molecules/home/Hom
 import type { NewReleasesFilterValue } from "@/lib/rawg/new-releases-filters";
 import type { Locale } from "@/lang/locales";
 import type { NewReleaseGameCard } from "@/types/new-release-game";
+
 export type HomeNewReleasesSectionCopy = HomeNewReleasesHeroCopy &
   Omit<HomeNewReleaseCardCopy, "externalAria"> & {
+    spotlight: { eyebrow: string };
     filters: HomeNewReleasesFilterBarCopy;
+    carousel: Omit<HomeNewReleasesCarouselLabels, "listAria">;
     a11y: {
       section: string;
       list: string;
@@ -22,7 +26,8 @@ export type HomeNewReleasesSectionCopy = HomeNewReleasesHeroCopy &
 
 export type HomeNewReleasesSectionProps = {
   locale: Locale;
-  games: NewReleaseGameCard[];
+  slides: NewReleaseGameCard[][];
+  totalGameCount: number;
   genres: HomeNewReleasesGenreOption[];
   currentFilter: NewReleasesFilterValue;
   currentGenreId?: number;
@@ -32,7 +37,8 @@ export type HomeNewReleasesSectionProps = {
 
 export const HomeNewReleasesSection = ({
   locale,
-  games,
+  slides,
+  totalGameCount,
   genres,
   currentFilter,
   currentGenreId,
@@ -41,13 +47,17 @@ export const HomeNewReleasesSection = ({
 }: HomeNewReleasesSectionProps) => {
   const experienceProps: HomeNewReleasesExperienceProps = {
     locale,
-    games,
+    slides,
+    totalGameCount,
     genres,
     currentFilter,
     currentGenreId,
     className,
     sectionAriaLabel: copy.a11y.section,
-    listAriaLabel: copy.a11y.list,
+    carouselLabels: {
+      ...copy.carousel,
+      listAria: copy.a11y.list,
+    },
     heroCopy: {
       title: copy.title,
       subtitle: copy.subtitle,
@@ -65,6 +75,16 @@ export const HomeNewReleasesSection = ({
       newBadge: copy.newBadge,
       trendingBadge: copy.trendingBadge,
       externalAria: copy.a11y.external,
+    },
+    spotlightCopy: {
+      eyebrow: copy.spotlight.eyebrow,
+      metacritic: copy.metacritic,
+      userRating: copy.userRating,
+      released: copy.released,
+      ratingsCountTemplate: copy.ratingsCountTemplate,
+      ctaLabel: copy.ctaLabel,
+      externalAria: copy.a11y.external,
+      statusChips: copy.statusChips,
     },
   };
 

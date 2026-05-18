@@ -166,14 +166,16 @@ export const HomeNewReleaseCard = ({
         <div className={cn("mt-auto", isFeatured ? "space-y-3" : "space-y-2")}>
           {game.genres.length > 0 ? (
             <p className="flex flex-wrap gap-1">
-              {(isFeatured ? game.genres : game.genres.slice(0, 2)).map((genre) => (
-                <span
-                  key={genre}
-                  className="rounded-full border border-white/10 bg-black/35 px-2 py-0.5 text-[0.7rem] font-medium text-[var(--color-text-primary)]/90 backdrop-blur-sm"
-                >
-                  {genre}
-                </span>
-              ))}
+              {(isFeatured ? game.genres : game.genres.slice(0, 2)).map(
+                (genre) => (
+                  <span
+                    key={genre}
+                    className="rounded-full border border-white/10 bg-black/35 px-2 py-0.5 text-[0.7rem] font-medium text-[var(--color-text-primary)]/90 backdrop-blur-sm"
+                  >
+                    {genre}
+                  </span>
+                ),
+              )}
             </p>
           ) : null}
 
@@ -238,7 +240,9 @@ export const HomeNewReleaseCard = ({
                 <span
                   className={cn(
                     "inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--gradient-cta)] font-semibold text-[var(--color-text-primary)] shadow-[0_8px_24px_rgba(250,144,33,0.25)]",
-                    isFeatured ? "px-3 py-1.5 text-xs" : "px-2.5 py-1 text-[0.65rem]",
+                    isFeatured
+                      ? "px-3 py-1.5 text-xs"
+                      : "px-2.5 py-1 text-[0.65rem]",
                   )}
                 >
                   {copy.ctaLabel}

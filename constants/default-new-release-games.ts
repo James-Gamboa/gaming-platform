@@ -114,7 +114,7 @@ const DEFAULT_ES: Array<{
   },
 ];
 
-const DEFAULT_GAME_COUNT = 8;
+const DEFAULT_GAME_COUNT = 16;
 
 export const getDefaultNewReleaseGames = (
   locale: Locale,

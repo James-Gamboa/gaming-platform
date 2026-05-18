@@ -93,10 +93,7 @@ export const HomeNewReleasesHero = ({
       ref={heroRef}
       className={cn("relative z-[2] max-w-[54rem] space-y-5", className)}
     >
-      <div
-        ref={badgeRef}
-        className="flex flex-wrap items-center gap-3"
-      >
+      <div ref={badgeRef} className="flex flex-wrap items-center gap-3">
         <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[var(--color-surface-glass)]/70 px-3 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-text-primary)] backdrop-blur-md">
           <span className="relative flex size-2" aria-hidden>
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--color-brand-primary)] opacity-60" />
@@ -113,9 +110,7 @@ export const HomeNewReleasesHero = ({
         ref={titleRef}
         className="font-[family-name:var(--font-family-alt)] text-[clamp(2rem,5vw,3.35rem)] font-extrabold leading-[0.98] tracking-[-0.03em]"
       >
-        <span
-          className="bg-gradient-to-br from-[var(--color-text-primary)] via-[var(--color-text-primary)] to-[var(--color-brand-highlight-end)] bg-clip-text text-transparent"
-        >
+        <span className="bg-gradient-to-br from-[var(--color-text-primary)] via-[var(--color-text-primary)] to-[var(--color-brand-highlight-end)] bg-clip-text text-transparent">
           {copy.title}
         </span>
       </h2>

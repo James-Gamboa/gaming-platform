@@ -107,11 +107,11 @@ export const HubGamesFeed = async ({
           }}
           labels={{
             gameListAria: common.a11y.gameList,
-            carouselPrev: common.carouselPrev,
-            carouselNext: common.carouselNext,
-            carouselDotsGroup: common.carouselDotsGroup,
-            carouselGoToSlide: common.carouselGoToSlide,
-            carouselNumeric: common.carouselNumeric,
+            prev: common.carouselPrev,
+            next: common.carouselNext,
+            dotsGroup: common.carouselDotsGroup,
+            goToSlide: common.carouselGoToSlide,
+            numeric: common.carouselNumeric,
           }}
         />
       </ScrollReveal>

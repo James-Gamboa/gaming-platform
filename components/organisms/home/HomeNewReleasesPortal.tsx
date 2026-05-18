@@ -2,13 +2,15 @@ import { getDefaultNewReleaseGames } from "@/constants/default-new-release-games
 import { HOME_MEDIA } from "@/constants/home-media";
 import type { getMessages } from "@/lang/getMessages";
 import { isReleasedInRollingDayWindow } from "@/lib/rawg/catalog-query-helpers";
+import { chunkNewReleaseCards } from "@/lib/rawg/chunk-new-release-cards";
+import { fetchAllRawgGames } from "@/lib/rawg/fetch-all-rawg-games";
 import {
   NEW_RELEASES_RECENT_SHIP_DAY_WINDOW,
   buildRawgQueryForNewReleasesFilter,
   type NewReleasesFilterValue,
 } from "@/lib/rawg/new-releases-filters";
 import { mapRawgResultsToNewReleaseCards } from "@/lib/rawg/map-new-release-cards";
-import { fetchRawgGames, fetchRawgGenres } from "@/lib/rawg/rawg-fetch";
+import { fetchRawgGenres } from "@/lib/rawg/rawg-fetch";
 import type { Locale } from "@/lang/locales";
 
 import { HomeNewReleasesSection } from "@/components/organisms/home/HomeNewReleasesSection";
@@ -28,8 +30,7 @@ export const HomeNewReleasesPortal = async ({
 }: HomeNewReleasesPortalProps) => {
   const lang = locale === "es" ? "es" : "en";
   const query = buildRawgQueryForNewReleasesFilter({ filter, genreId });
-  const payload = await fetchRawgGames(query);
-  const raw = payload?.results ?? [];
+  const raw = await fetchAllRawgGames(query);
   const filtered =
     filter === "last14"
       ? raw.filter((game) =>
@@ -39,12 +40,12 @@ export const HomeNewReleasesPortal = async ({
           ),
         )
       : raw;
-  const results = filtered.slice(0, 8);
+  const totalGameCount = filtered.length;
   const fallbackCover = HOME_MEDIA.projects[0];
-  const games =
-    results.length > 0
+  const allGames =
+    filtered.length > 0
       ? mapRawgResultsToNewReleaseCards(
-          results,
+          filtered,
           lang,
           fallbackCover,
           messages.home.newReleases.a11y.cardImage,
@@ -54,6 +55,8 @@ export const HomeNewReleasesPortal = async ({
           locale,
           messages.home.newReleases.a11y.cardImage,
         );
+  const slides = chunkNewReleaseCards(allGames);
+  const resolvedTotal = filtered.length > 0 ? totalGameCount : allGames.length;
 
   const genresPayload = await fetchRawgGenres(40);
   const genres =
@@ -66,7 +69,8 @@ export const HomeNewReleasesPortal = async ({
   return (
     <HomeNewReleasesSection
       locale={locale}
-      games={games}
+      slides={slides}
+      totalGameCount={resolvedTotal}
       genres={genres}
       currentFilter={filter}
       currentGenreId={genreId}

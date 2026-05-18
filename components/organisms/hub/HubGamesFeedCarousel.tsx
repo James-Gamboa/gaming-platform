@@ -1,38 +1,28 @@
 "use client";
 
-import {
-  type KeyboardEvent,
-  type RefObject,
-  useCallback,
-  useEffect,
-  useState,
-} from "react";
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { type RefObject, useCallback, useEffect, useState } from "react";
 
 import {
   HubGameCard,
   type HubGameCardLabels,
 } from "@/components/molecules/hub/HubGameCard";
+import {
+  CarouselPageControls,
+  type CarouselPageControlsLabels,
+} from "@/components/molecules/carousel/CarouselPageControls";
 import { useLenisOptional } from "@/components/motion/smooth-scroll-provider";
-import { Button } from "@/components/ui/button";
+import { TiltHoverFrame } from "@/components/motion/tilt-hover-frame";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   type CarouselApi,
 } from "@/components/ui/carousel";
-import { TiltHoverFrame } from "@/components/motion/tilt-hover-frame";
 import type { Locale } from "@/lang/locales";
-import { cn } from "@/lib/utils";
 import type { RawgGameResult } from "@/types/rawg";
 
-export type HubGamesCarouselLabels = {
+export type HubGamesCarouselLabels = CarouselPageControlsLabels & {
   gameListAria: string;
-  carouselPrev: string;
-  carouselNext: string;
-  carouselDotsGroup: string;
-  carouselGoToSlide: string;
-  carouselNumeric: string;
 };
 
 export type HubGamesFeedCarouselProps = {
@@ -128,20 +118,6 @@ export const HubGamesFeedCarousel = ({
     scrollCarouselIntoView();
   };
 
-  const handleDotsKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (totalSlides <= 1) {
-      return;
-    }
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      handlePrev();
-    }
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      handleNext();
-    }
-  };
-
   const showChrome = totalSlides > 1;
 
   return (
@@ -155,7 +131,7 @@ export const HubGamesFeedCarousel = ({
           {slides.map((slideGames, slideIndex) => (
             <CarouselItem key={slideIndex} className="basis-full pl-2 md:pl-4">
               <ul
-                aria-label={`${labels.gameListAria}. ${formatNumericLabel(labels.carouselNumeric, slideIndex + 1, totalSlides)}`}
+                aria-label={`${labels.gameListAria}. ${formatNumericLabel(labels.numeric, slideIndex + 1, totalSlides)}`}
                 className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
               >
                 {slideGames.map((game) => (
@@ -175,85 +151,15 @@ export const HubGamesFeedCarousel = ({
         </CarouselContent>
 
         {showChrome ? (
-          <div
-            className="mt-8 flex flex-col items-center gap-4"
-            onKeyDown={handleDotsKeyDown}
-          >
-            <div className="flex w-full max-w-md flex-wrap items-center justify-center gap-3 sm:gap-4">
-              <Button
-                type="button"
-                variant="outline"
-                size="icon-lg"
-                className="shrink-0 touch-manipulation rounded-full border-[var(--color-border)]/60"
-                disabled={current <= 0}
-                aria-label={labels.carouselPrev}
-                onClick={handlePrev}
-              >
-                <ChevronLeftIcon className="size-6" aria-hidden />
-              </Button>
-
-              <div
-                role="group"
-                aria-label={labels.carouselDotsGroup}
-                className="flex flex-wrap items-center justify-center gap-3 sm:gap-4"
-              >
-                {slides.map((_, dotIndex) => {
-                  const isActive = dotIndex === current;
-                  const dotLabel = labels.carouselGoToSlide.replace(
-                    "{n}",
-                    String(dotIndex + 1),
-                  );
-                  return (
-                    <button
-                      key={dotIndex}
-                      type="button"
-                      aria-label={dotLabel}
-                      aria-current={isActive ? true : undefined}
-                      tabIndex={0}
-                      className="flex size-11 touch-manipulation items-center justify-center rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]"
-                      onClick={() => handleDotActivate(dotIndex)}
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter" || event.key === " ") {
-                          event.preventDefault();
-                          handleDotActivate(dotIndex);
-                        }
-                      }}
-                    >
-                      <span
-                        aria-hidden
-                        className={cn(
-                          "block size-4 shrink-0 rounded-full transition-colors",
-                          isActive
-                            ? "bg-[var(--color-brand-primary)]"
-                            : "bg-[var(--color-border)] hover:bg-[var(--color-text-muted)]/50",
-                        )}
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-
-              <Button
-                type="button"
-                variant="outline"
-                size="icon-lg"
-                className="shrink-0 touch-manipulation rounded-full border-[var(--color-border)]/60"
-                disabled={current >= totalSlides - 1}
-                aria-label={labels.carouselNext}
-                onClick={handleNext}
-              >
-                <ChevronRightIcon className="size-6" aria-hidden />
-              </Button>
-            </div>
-
-            <p className="font-[family-name:var(--font-family-sans)] text-base tabular-nums text-[var(--color-text-muted)]">
-              {formatNumericLabel(
-                labels.carouselNumeric,
-                current + 1,
-                totalSlides,
-              )}
-            </p>
-          </div>
+          <CarouselPageControls
+            totalSlides={totalSlides}
+            current={current}
+            onPrev={handlePrev}
+            onNext={handleNext}
+            onDotActivate={handleDotActivate}
+            labels={labels}
+            className="mt-8"
+          />
         ) : null}
       </Carousel>
     </div>
