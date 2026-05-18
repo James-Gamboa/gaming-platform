@@ -1,4 +1,4 @@
-import { getDefaultDiscoverGames } from "@/constants/default-discover-games";
+import { getDefaultNewReleaseGames } from "@/constants/default-new-release-games";
 import { HOME_MEDIA } from "@/constants/home-media";
 import type { getMessages } from "@/lang/getMessages";
 import { isReleasedInRollingDayWindow } from "@/lib/rawg/catalog-query-helpers";
@@ -7,7 +7,7 @@ import {
   buildRawgQueryForNewReleasesFilter,
   type NewReleasesFilterValue,
 } from "@/lib/rawg/new-releases-filters";
-import { mapRawgResultsToDiscoverCards } from "@/lib/rawg/map-discover-cards";
+import { mapRawgResultsToNewReleaseCards } from "@/lib/rawg/map-new-release-cards";
 import { fetchRawgGames, fetchRawgGenres } from "@/lib/rawg/rawg-fetch";
 import type { Locale } from "@/lang/locales";
 
@@ -39,17 +39,18 @@ export const HomeNewReleasesPortal = async ({
           ),
         )
       : raw;
-  const results = filtered.slice(0, 6);
+  const results = filtered.slice(0, 8);
   const fallbackCover = HOME_MEDIA.projects[0];
   const games =
     results.length > 0
-      ? mapRawgResultsToDiscoverCards(
+      ? mapRawgResultsToNewReleaseCards(
           results,
           lang,
           fallbackCover,
           messages.home.newReleases.a11y.cardImage,
+          filter,
         )
-      : getDefaultDiscoverGames(
+      : getDefaultNewReleaseGames(
           locale,
           messages.home.newReleases.a11y.cardImage,
         );

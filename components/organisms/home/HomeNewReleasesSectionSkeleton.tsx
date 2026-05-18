@@ -15,26 +15,35 @@ export const HomeNewReleasesSectionSkeleton = ({
     <section
       aria-busy
       aria-label={ariaLabel}
-      className={cn("w-full py-16 sm:py-20 lg:py-24", className)}
+      className={cn(
+        "relative w-full overflow-hidden border-y border-[var(--color-border)]/15 py-16 sm:py-20 lg:py-24",
+        className,
+      )}
     >
-      <HomeStage className="space-y-10">
-        <div className="max-w-[51.625rem] space-y-3">
-          <Skeleton className="h-9 w-2/3 max-w-md rounded-md bg-[var(--color-surface-glass)]" />
-          <Skeleton className="h-4 w-full max-w-2xl rounded-md bg-[var(--color-surface-glass)]" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[var(--color-background-surface)]"
+      />
+      <HomeStage className="relative space-y-10">
+        <div className="max-w-[54rem] space-y-4">
+          <div className="flex flex-wrap gap-3">
+            <Skeleton className="h-8 w-44 rounded-full bg-[var(--color-surface-glass)]" />
+            <Skeleton className="h-8 w-52 rounded-full bg-[var(--color-surface-glass)]" />
+          </div>
+          <Skeleton className="h-12 w-full max-w-xl rounded-md bg-[var(--color-surface-glass)]" />
+          <Skeleton className="h-5 w-full max-w-2xl rounded-md bg-[var(--color-surface-glass)]" />
         </div>
-        <Skeleton className="h-24 w-full max-w-3xl rounded-[20px] bg-[var(--color-surface-glass)]" />
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 xl:gap-6">
-          {Array.from({ length: 6 }).map((_, index) => (
+        <Skeleton className="h-[4.25rem] w-full max-w-4xl rounded-[1.25rem] bg-[var(--color-surface-glass)]" />
+        <div className="flex gap-3 overflow-hidden sm:gap-4 lg:grid lg:grid-flow-dense lg:grid-cols-4 lg:gap-4">
+          {Array.from({ length: 8 }).map((_, index) => (
             <div
               key={index}
-              className="flex min-h-[260px] flex-col overflow-hidden rounded-[20px] border border-[var(--color-border)]/30 bg-[var(--color-surface-elevated)]/60"
+              className={cn(
+                "flex min-h-[15rem] w-[min(82vw,18.5rem)] shrink-0 flex-col overflow-hidden rounded-[1.25rem] border border-[var(--color-border)]/30 bg-[var(--color-surface-elevated)]/60 lg:w-auto lg:rounded-[1.35rem]",
+                index === 0 ? "lg:col-span-2 lg:row-span-2" : "lg:col-span-1",
+              )}
             >
-              <Skeleton className="aspect-[16/10] w-full rounded-none bg-[var(--color-surface-glass)]" />
-              <div className="flex flex-1 flex-col gap-2 p-5">
-                <Skeleton className="h-5 w-4/5 rounded-md bg-[var(--color-surface-glass)]" />
-                <Skeleton className="h-4 w-full rounded-md bg-[var(--color-surface-glass)]" />
-                <Skeleton className="mt-auto h-4 w-32 rounded-md bg-[var(--color-surface-glass)]" />
-              </div>
+              <Skeleton className="h-full min-h-[inherit] w-full rounded-none bg-[var(--color-surface-glass)]" />
             </div>
           ))}
         </div>

@@ -92,18 +92,36 @@
     },
     "newReleases": {
       "title": "New releases",
-      "subtitle": "Filter the live RAWG catalog — default shows roughly the last 14 days by ship date (UTC) so older SKUs drop off; alternates include trending adds (recent-release window), upcoming, popular hits scoped to the last two years, fresh catalog adds, or genres.",
-      "ctaLabel": "Open on RAWG",
+      "subtitle": "Explore the freshest drops, momentum picks, and upcoming launches across gaming.",
+      "badgeLive": "Updated in real time",
+      "badgeWeekly": "+12 releases this week",
+      "ctaLabel": "View game",
+      "metacritic": "Metacritic",
+      "userRating": "Rating",
+      "released": "Release",
+      "ratingsCountTemplate": "{count} ratings",
+      "newBadge": "New",
+      "trendingBadge": "Trending",
+      "statusChips": {
+        "new": "New",
+        "trending": "Trending now",
+        "mostPlayed": "Most played",
+        "justReleased": "Just dropped",
+        "availableToday": "Available today",
+        "comingSoon": "Coming soon"
+      },
       "filters": {
         "filterLabel": "View",
         "genreLabel": "Genre",
         "allGenres": "All genres",
         "options": {
-          "last14": "Last ~14 days",
+          "last14": "Last 14 days",
           "trending": "Trending",
           "upcoming": "Upcoming",
-          "popular": "Popular",
-          "added": "Recently added",
+          "popular": "Top rated",
+          "added": "Most anticipated",
+          "indie": "Indie",
+          "aaa": "AAA",
           "genres": "Genres"
         }
       },

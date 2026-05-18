@@ -11,9 +11,22 @@ export const NEW_RELEASES_FILTER_VALUES = [
   "last14",
   "trending",
   "upcoming",
-  "popular",
   "added",
+  "popular",
+  "indie",
+  "aaa",
   "genres",
+] as const;
+
+/** Primary segmented-control filters (genres remains URL-compatible). */
+export const NEW_RELEASES_PRIMARY_FILTER_VALUES = [
+  "last14",
+  "trending",
+  "upcoming",
+  "added",
+  "popular",
+  "indie",
+  "aaa",
 ] as const;
 
 export type NewReleasesFilterValue =
@@ -117,6 +130,26 @@ export const buildRawgQueryForNewReleasesFilter = (params: {
       pageSize: 12,
       ordering: "-added",
       dates: trendingEligibleReleaseDates(),
+      ...ex,
+    };
+  }
+
+  if (params.filter === "indie") {
+    return {
+      pageSize: 12,
+      ordering: "-rating",
+      tags: "7",
+      dates: releasedBetweenRollingYears(2),
+      ...ex,
+    };
+  }
+
+  if (params.filter === "aaa") {
+    return {
+      pageSize: 12,
+      ordering: "-metacritic",
+      metacritic: "80,100",
+      dates: releasedBetweenRollingYears(2),
       ...ex,
     };
   }

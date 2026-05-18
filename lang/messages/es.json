@@ -92,18 +92,36 @@
     },
     "newReleases": {
       "title": "Nuevos lanzamientos",
-      "subtitle": "Filtra el catálogo RAWG en vivo: por defecto ~últimos 14 días por fecha de lanzamiento (UTC) para que títulos más viejos no sigan como “nuevos”; también tendencia, próximos estrenos, populares (dos años), recién añadidos o género.",
-      "ctaLabel": "Abrir en RAWG",
+      "subtitle": "Explora los títulos más recientes, tendencias y próximos estrenos del gaming.",
+      "badgeLive": "Actualizado en tiempo real",
+      "badgeWeekly": "+12 lanzamientos esta semana",
+      "ctaLabel": "Ver ficha",
+      "metacritic": "Metacritic",
+      "userRating": "Valoración",
+      "released": "Lanzamiento",
+      "ratingsCountTemplate": "{count} valoraciones",
+      "newBadge": "Nuevo",
+      "trendingBadge": "Trending",
+      "statusChips": {
+        "new": "Nuevo",
+        "trending": "Trending now",
+        "mostPlayed": "Más jugado",
+        "justReleased": "Acaba de salir",
+        "availableToday": "Disponible hoy",
+        "comingSoon": "Coming soon"
+      },
       "filters": {
         "filterLabel": "Vista",
         "genreLabel": "Género",
         "allGenres": "Todos los géneros",
         "options": {
-          "last14": "~Últimos 14 días",
-          "trending": "Tendencia",
-          "upcoming": "Próximos",
-          "popular": "Populares",
-          "added": "Recién añadidos",
+          "last14": "Últimos 14 días",
+          "trending": "Tendencias",
+          "upcoming": "Próximos estrenos",
+          "popular": "Mejor valorados",
+          "added": "Más esperados",
+          "indie": "Indie",
+          "aaa": "AAA",
           "genres": "Géneros"
         }
       },
