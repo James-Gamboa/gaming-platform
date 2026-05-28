@@ -17,6 +17,10 @@ import {
   getPublisherNames,
   getTagNames,
 } from "@/lib/game-format";
+import {
+  buildPlaytimeEstimates,
+  type PlaytimeEstimates,
+} from "@/lib/playtime-estimates";
 import { translateOverviewToSpanishIfConfigured } from "@/lib/overview-machine-translate";
 import {
   buildOverviewSections,
@@ -75,6 +79,7 @@ const buildCopy = (
 export type GameDetailPageData = GameDetailExperienceProps & {
   releaseYear: string;
   modeLabels: string[];
+  playtimeEstimates: PlaytimeEstimates;
 };
 
 const overviewSectionsIncludeSpanish = (
@@ -160,6 +165,7 @@ const buildGameDetailPageDataUncached = async (
     publisherNames: getPublisherNames(game),
     releasedLabel: formatGameDate(game.released, locale),
     playtimeLabel: formatPlaytime(game.playtime, locale),
+    playtimeEstimates: buildPlaytimeEstimates(game.playtime),
     relatedNews,
     copy: buildCopy(messages),
     releaseYear,

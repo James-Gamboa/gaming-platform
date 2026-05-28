@@ -29,6 +29,13 @@ export const HomeTrendingPortal = async ({
   });
   const results = payload?.results?.slice(0, 4) ?? [];
   const fallbackCover = HOME_MEDIA.trending[0];
+  const metricsCopy = {
+    metacritic: messages.hubCommon.metacritic,
+    playtimeMain: messages.hubCommon.playtimeMain,
+    playtimeExtras: messages.hubCommon.playtimeExtras,
+    playtimeCompletionist: messages.hubCommon.playtimeCompletionist,
+    community: messages.hubCommon.community,
+  };
   const games =
     results.length > 0
       ? mapRawgResultsToTrendingCards(
@@ -36,6 +43,7 @@ export const HomeTrendingPortal = async ({
           lang,
           fallbackCover,
           messages.home.trending.a11y.cardImage,
+          metricsCopy,
         )
       : getDefaultTrendingGames(messages.home.trending.a11y.cardImage, lang);
 

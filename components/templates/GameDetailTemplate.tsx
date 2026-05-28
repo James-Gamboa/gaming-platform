@@ -5,6 +5,7 @@ import { HomeFooter } from "@/components/organisms/home/HomeFooter";
 import { HomeHeader } from "@/components/organisms/home/HomeHeader";
 import { GameDetailExperience } from "@/components/organisms/game/GameDetailExperience";
 import { GameDetailHero } from "@/components/organisms/game/GameDetailHero";
+import { PlaytimeBeatPanel } from "@/components/organisms/game/PlaytimeBeatPanel";
 import { GameQuickFacts } from "@/components/organisms/game/GameQuickFacts";
 import type { getMessages } from "@/lang/getMessages";
 import type { GameDetailPageData } from "@/lib/game-detail-build";
@@ -50,6 +51,12 @@ export const GameDetailTemplate = ({
               mixed: data.copy.metrics.mixed,
               low: data.copy.metrics.low,
             }}
+          />
+
+          <PlaytimeBeatPanel
+            locale={data.locale}
+            estimates={data.playtimeEstimates}
+            copy={data.copy.playtimeBeat}
           />
 
           <section className="grid w-full gap-8 lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,23rem)_minmax(0,1fr)] lg:items-start">

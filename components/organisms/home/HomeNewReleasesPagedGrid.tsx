@@ -311,6 +311,7 @@ export const HomeNewReleasesPagedGrid = ({
                               <div className="hidden h-full lg:block">
                                 <HomeNewReleasesActiveSpotlight
                                   game={game}
+                                  locale={locale}
                                   copy={spotlightCopy}
                                   slideIndex={slideIndex}
                                   slideDirection={slideDirection}
@@ -323,6 +324,7 @@ export const HomeNewReleasesPagedGrid = ({
                                 <HomeNewReleaseCard
                                   game={game}
                                   copy={cardCopy}
+                                  locale={locale}
                                   className="h-full w-[min(82vw,18.5rem)] sm:w-[min(78vw,20rem)]"
                                 />
                               </div>
@@ -331,6 +333,7 @@ export const HomeNewReleasesPagedGrid = ({
                             <HomeNewReleaseCard
                               game={game}
                               copy={cardCopy}
+                              locale={locale}
                               className="h-full lg:w-full"
                             />
                           )}

@@ -1,19 +1,19 @@
 import { Suspense } from "react";
 
 import { JamesXpMark } from "@/components/atoms/svg/JamesXpMark";
+import { HomeDiscoveryRail } from "@/components/organisms/home/HomeDiscoveryRail";
 import { HomeFeaturedPortal } from "@/components/organisms/home/HomeFeaturedPortal";
 import { HomeFooter } from "@/components/organisms/home/HomeFooter";
 import { HomeGamingNewsPortal } from "@/components/organisms/home/HomeGamingNewsPortal";
 import { HomeHeader } from "@/components/organisms/home/HomeHeader";
 import { HomeHero } from "@/components/organisms/home/HomeHero";
-import { HomeIntroStatement } from "@/components/organisms/home/HomeIntroStatement";
 import { HomeNewReleasesPortal } from "@/components/organisms/home/HomeNewReleasesPortal";
 import { HomeNewReleasesSectionSkeleton } from "@/components/organisms/home/HomeNewReleasesSectionSkeleton";
 import { HomeNewsSectionSkeleton } from "@/components/organisms/home/HomeNewsSectionSkeleton";
-import { HomeStorySection } from "@/components/organisms/home/HomeStorySection";
 import { HomeTrendingPortal } from "@/components/organisms/home/HomeTrendingPortal";
 import { HomeTrendingSectionSkeleton } from "@/components/organisms/home/HomeTrendingSectionSkeleton";
 import type { getMessages } from "@/lang/getMessages";
+import { EXPLORE_DESK_VALUES, type ExploreDesk } from "@/lib/explore-desk";
 import type { NewReleasesFilterValue } from "@/lib/rawg/new-releases-filters";
 import type { Locale } from "@/lang/locales";
 
@@ -56,14 +56,18 @@ export const HomePageTemplate = ({
         >
           <HomeTrendingPortal locale={locale} messages={messages} />
         </Suspense>
-        <HomeIntroStatement statement={home.intro.statement} />
         <Suspense fallback={null}>
           <HomeFeaturedPortal messages={messages} />
         </Suspense>
-        <HomeStorySection
-          title={home.story.title}
-          body={home.story.body}
-          decorAriaLabel={home.story.a11y.decor}
+        <HomeDiscoveryRail
+          locale={locale}
+          title={home.discoveryRail.title}
+          deskLabels={Object.fromEntries(
+            EXPLORE_DESK_VALUES.map((desk: ExploreDesk) => [
+              desk,
+              messages.explore.desks[desk].label,
+            ]),
+          ) as Record<ExploreDesk, string>}
         />
         <Suspense
           fallback={

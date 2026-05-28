@@ -16,7 +16,6 @@ export type HomeTrendingSectionProps = {
       section: string;
       seeAllTrending: string;
       cardImage: string;
-      metric: string;
     };
   };
   className?: string;
@@ -53,9 +52,7 @@ export const HomeTrendingSection = ({
               href={game.href}
               imageSrc={game.coverSrc}
               title={game.title}
-              metricLabel={game.metricLabel}
               imageAlt={game.coverAlt}
-              metricAriaLabel={copy.a11y.metric}
             />
           ))}
         </div>

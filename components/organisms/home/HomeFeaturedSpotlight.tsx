@@ -1,5 +1,4 @@
-import Image from "next/image";
-
+import { GameCoverImage } from "@/components/atoms/game/GameCoverImage";
 import { HOME_MEDIA } from "@/constants/home-media";
 import { cn } from "@/lib/utils";
 
@@ -30,13 +29,13 @@ export const HomeFeaturedSpotlight = ({
       <div className="relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2 px-[clamp(1rem,10.25vw,9.1875rem)]">
         <div className="relative w-full overflow-hidden rounded-[20px] shadow-[var(--shadow-card)] ring-1 ring-inset ring-white/10">
           <div className="relative aspect-[1146/462] w-full max-w-none">
-            <Image
+            <GameCoverImage
               src={src}
               alt={imageAlt}
               fill
               sizes="100vw"
-              className="object-cover object-center"
-              priority={false}
+              className="object-center"
+              priority
             />
             <div
               className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-black/60"

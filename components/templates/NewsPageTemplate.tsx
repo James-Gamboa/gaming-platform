@@ -125,14 +125,18 @@ export const NewsPageTemplate = ({
     <div className="min-h-screen w-full overflow-x-clip bg-[var(--color-background-surface)] text-[var(--color-text-primary)]">
       <HomeHeader locale={locale} messages={messages} brandMark={brandMark} />
       <main className="w-full">
-        <section className="w-full border-b border-[var(--color-border)]/30 bg-[var(--color-overlay-dark-medium)] py-12 sm:py-16">
-          <HomeStage>
+        <section className="relative w-full overflow-hidden border-b border-[var(--color-border)]/30 bg-[var(--gradient-hero-cinematic)] py-14 sm:py-20">
+          <div
+            className="pointer-events-none absolute inset-0 bg-[var(--gradient-section-fade)] opacity-50"
+            aria-hidden
+          />
+          <HomeStage className="relative">
             <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-3xl space-y-3">
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-text-accent)]">
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--color-data-accent)]">
                   {news.hubEyebrow}
                 </p>
-                <h1 className="font-[family-name:var(--font-family-sans)] text-[2rem] font-bold leading-tight sm:text-[2.5rem]">
+                <h1 className="font-[family-name:var(--font-family-display)] text-[2.25rem] font-bold leading-[1.05] sm:text-[2.75rem]">
                   {news.pageTitle}
                 </h1>
               </div>
@@ -174,7 +178,7 @@ export const NewsPageTemplate = ({
             className="w-full py-12 sm:py-16"
           >
             <HomeStage>
-              <article className="grid gap-8 overflow-hidden rounded-[24px] border border-[var(--color-border)]/40 bg-[var(--color-surface-elevated)]/80 shadow-[var(--shadow-card)] lg:grid-cols-[1.1fr_0.9fr]">
+              <article className="grid gap-8 overflow-hidden rounded-[var(--radius-editorial)] border border-[var(--color-border)]/40 bg-[var(--gradient-section-atmosphere)] shadow-[var(--shadow-elevated)] lg:grid-cols-[1.15fr_0.85fr]">
                 <div className="relative min-h-[280px] w-full overflow-hidden bg-[var(--color-background-surface)]">
                   <div className="relative z-20 min-h-[280px] w-full">
                     <MiniImageCarousel

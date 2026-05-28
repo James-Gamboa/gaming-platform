@@ -1,18 +1,8 @@
 import { buildGamePath } from "@/lib/game-paths";
+import { pickGameCoverArt } from "@/lib/rawg/rawg-image-url";
 import type { Locale } from "@/lang/locales";
 import type { RawgGameResult } from "@/types/rawg";
 import type { DiscoverGameCard } from "@/types/discover-game";
-
-const pickCover = (game: RawgGameResult): string | null => {
-  if (game.background_image && game.background_image.length > 0) {
-    return game.background_image;
-  }
-  const shot = game.short_screenshots?.[0]?.image;
-  if (shot && shot.length > 0) {
-    return shot;
-  }
-  return null;
-};
 
 const formatSubtitle = (game: RawgGameResult, locale: "en" | "es"): string => {
   const genres = (game.genres ?? [])
@@ -33,7 +23,7 @@ export const mapRawgResultsToDiscoverCards = (
   cardPrefix: string,
 ): DiscoverGameCard[] => {
   return results.map((game) => {
-    const cover = pickCover(game) ?? fallbackCover;
+    const cover = pickGameCoverArt(game, "cardLarge") ?? fallbackCover;
     const slug = game.slug || String(game.id);
     return {
       id: String(game.id),

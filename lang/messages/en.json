@@ -57,6 +57,9 @@
     "intro": {
       "statement": "Independent coverage with esports polish — fewer decks, more drops."
     },
+    "discoveryRail": {
+      "title": "Discover"
+    },
     "featured": {
       "imageAlt": "Featured spotlight — live catalog pick from RAWG"
     },
@@ -68,12 +71,11 @@
       }
     },
     "trending": {
-      "title": "Trending on the wire",
+      "title": "Trending",
       "seeAll": "SEE ALL",
       "a11y": {
         "section": "Trending games",
         "cardImage": "Game artwork",
-        "metric": "Rating and community engagement",
         "seeAllTrending": "See all trending games",
         "loading": "Loading trending games"
       }
@@ -85,6 +87,10 @@
       "badgeWeekly": "+12 releases this week",
       "ctaLabel": "View game",
       "metacritic": "Metacritic",
+      "playtimeMain": "Main",
+      "playtimeExtras": "+ extras",
+      "playtimeCompletionist": "100%",
+      "community": "Community",
       "userRating": "Rating",
       "released": "Release",
       "ratingsCountTemplate": "{count} ratings",
@@ -198,61 +204,85 @@
   },
   "explore": {
     "pageEyebrow": "Discover",
-    "filterLabel": "Desk",
-    "filterAria": "Choose a RAWG-powered discovery desk",
+    "filterLabel": "Category",
+    "filterAria": "Choose a discovery category",
     "ctaHome": "Back to home",
+    "filters": {
+      "title": "Narrow results",
+      "sortAria": "Browse by",
+      "genreLabel": "Genre",
+      "playtimeLabel": "Time to beat",
+      "yearLabel": "Release year",
+      "metacriticLabel": "Minimum score",
+      "searchLabel": "Search",
+      "searchPlaceholder": "Title or keyword…",
+      "clear": "Reset",
+      "apply": "Apply",
+      "sortOptions": {
+        "trending": "Trending",
+        "rating": "Community",
+        "released": "Newest",
+        "metacritic": "Top rated",
+        "added": "Most saved"
+      },
+      "playtimeOptions": {
+        "short": "Quick session",
+        "medium": "Weekend",
+        "long": "Long haul"
+      }
+    },
     "desks": {
       "trends": {
         "label": "Trends",
         "title": "Trends",
-        "intro": "RAWG wishlist/backlog momentum (`-added`) scoped to titles released within about three years — live-feeling trends without decades-old catalogue spikes dominating."
+        "intro": "What players are saving, booting, and talking about right now — a live pulse across recent releases."
       },
       "esports": {
         "label": "Esports",
         "title": "Esports",
-        "intro": "Competitive multiplayer slice from RAWG, ranked by community score and limited to releases from the last ~3 years so the grid stays contemporary."
+        "intro": "Competitive multiplayer with strong community scores — contemporary picks for your watchlist and party queue."
       },
       "top-games": {
         "label": "Top games",
         "title": "Top games",
-        "intro": "RAWG Metascore only (`ordering=-metacritic`, scores typically 70+) within ~6 years — no community-star averaging on this desk."
+        "intro": "Standout critic scores from recent years — the titles worth clearing your backlog for."
       },
       "new-releases": {
         "label": "New releases",
         "title": "New releases",
-        "intro": "Ship-to-date window (~120 days) ordered by newest `released` first — true “just shipped” ordering from RAWG."
+        "intro": "Freshly shipped games with the newest releases up front — day-one energy without the noise."
       },
       "community": {
         "label": "Community",
         "title": "Community",
-        "intro": "Indie-forward genre slice ordered by RAWG adds, limited to releases from about the last three years."
+        "intro": "Indie-forward picks gaining momentum — fertile ground for spotlights, guides, and reader favorites."
       }
     },
     "meta": {
       "default": {
         "title": "Discover",
-        "description": "Switch between RAWG-powered desks — trends, esports, top games, new releases, and community picks."
+        "description": "Browse trends, esports, top games, new releases, and community picks — curated discovery for JamesXP."
       },
       "desks": {
         "trends": {
           "title": "Trends",
-          "description": "Trending catalog pulse from RAWG — what players are booting up right now."
+          "description": "What players are booting up and talking about right now."
         },
         "esports": {
           "title": "Esports",
-          "description": "Esports-adjacent multiplayer slice from RAWG with strong community ratings."
+          "description": "Competitive multiplayer with strong community scores."
         },
         "top-games": {
           "title": "Top games",
-          "description": "Metacritic-ranked catalog slice from RAWG — critic scores, ISR-refreshed."
+          "description": "Standout critic scores from recent releases."
         },
         "new-releases": {
           "title": "New releases",
-          "description": "Recently shipped games from RAWG — newest releases first."
+          "description": "Recently shipped games, newest first."
         },
         "community": {
           "title": "Community",
-          "description": "Indie-forward picks from RAWG — community and spotlight energy."
+          "description": "Indie-forward picks with spotlight energy."
         }
       }
     }
@@ -268,6 +298,10 @@
     "viewGame": "View game",
     "userRating": "User score",
     "metacritic": "Metacritic",
+    "playtimeMain": "Main story",
+    "playtimeExtras": "Main + extras",
+    "playtimeCompletionist": "Completionist",
+    "community": "Community",
     "released": "Release date",
     "ratingsCount": "{count} ratings",
     "carouselPrev": "Previous page of games",
@@ -275,7 +309,7 @@
     "carouselDotsGroup": "Carousel pages",
     "carouselGoToSlide": "Go to page {n}",
     "carouselNumeric": "{current} / {total}",
-    "dataAttribution": "Live catalog preview from RAWG (ISR-cached).",
+    "dataAttribution": "Source · RAWG",
     "a11y": {
       "feedSection": "RAWG games feed for this hub",
       "gameList": "Games from RAWG for this hub",
@@ -298,8 +332,8 @@
       "title": "Trending",
       "body": "Trending is the live pulse: new installs, viral clips, and surprise drops. This hub will soon add James’ annotations on top of RAWG’s trending ordering.",
       "ctaHome": "Back to home",
-      "feedTitle": "What’s heating up",
-      "feedSubtitle": "Recently added attention on RAWG — closest proxy to “everyone is talking about this” until editorial layers ship."
+      "feedTitle": "Trending",
+      "feedSubtitle": "What players are saving, booting, and talking about right now."
     },
     "upcoming": {
       "metaTitle": "Upcoming games — JamesXP",
@@ -316,8 +350,8 @@
       "title": "Esports",
       "body": "Esports coverage will aggregate schedules, patch metas, and storyline arcs. For now, follow the news desk for major event headlines pulled from Steam feeds.",
       "ctaHome": "Back to home",
-      "feedTitle": "Competitive multiplayer slice",
-      "feedSubtitle": "RAWG tag “multiplayer” plus strong user ratings — not a full esports schedule, but a useful discovery bridge."
+      "feedTitle": "Esports",
+      "feedSubtitle": "Competitive multiplayer with strong community scores — build your watchlist."
     },
     "guides": {
       "metaTitle": "Guides — JamesXP",
@@ -334,8 +368,8 @@
       "title": "Top games",
       "body": "This desk pulls a Metacritic-shaped pool from RAWG (Metascores ~70–100) in a recent-release window, then re-ranks with a critic-dominant hybrid score (community, recency, wishlist momentum) — refreshed via ISR.",
       "ctaHome": "Back to home",
-      "feedTitle": "Metacritic leaders",
-      "feedSubtitle": "Metacritic band from RAWG `ordering=-metacritic`, then our hybrid (critic-heavy) resort — community + recency + `added` when present, same ~6-year freshness window."
+      "feedTitle": "Top games",
+      "feedSubtitle": "Standout critic scores from recent years — the titles worth your weekend."
     },
     "releases": {
       "metaTitle": "Releases — JamesXP",
@@ -343,8 +377,8 @@
       "title": "Releases",
       "body": "Releases centralizes everything hitting digital storefronts. Cross-link with the homepage “New releases” module for RAWG-powered filters.",
       "ctaHome": "Back to home",
-      "feedTitle": "Recently shipped",
-      "feedSubtitle": "Games with release dates in the last ~120 days, newest first — day-one patch and review hooks land here."
+      "feedTitle": "New releases",
+      "feedSubtitle": "Freshly shipped games with the newest releases up front."
     },
     "community": {
       "metaTitle": "Community — JamesXP",
@@ -352,8 +386,8 @@
       "title": "Community",
       "body": "Community is where reader voice meets James’ editorial filter — AMAs, highlight reels, and mod spotlights will live here soon.",
       "ctaHome": "Back to home",
-      "feedTitle": "Indie momentum",
-      "feedSubtitle": "Indie genre picks sorted by recent RAWG activity — fertile ground for community spotlights and reader votes."
+      "feedTitle": "Community",
+      "feedSubtitle": "Indie-forward picks gaining momentum — spotlights and reader favorites land here."
     }
   },
   "game": {
@@ -365,8 +399,6 @@
     "hero": {
       "watchTrailer": "Watch trailer",
       "officialSite": "Official site",
-      "favorite": "Add to favorites",
-      "favorited": "In favorites",
       "share": "Share",
       "shareCopied": "Link copied",
       "metacritic": "Metacritic",
@@ -387,6 +419,17 @@
       "modes": "Modes",
       "website": "Website",
       "achievements": "Achievements"
+    },
+    "playtimeBeat": {
+      "title": "How long to beat",
+      "subtitle": "Community-shaped duration estimates derived from catalog averages — compare main story, extras, and completionist runs.",
+      "disclaimer": "Modes are estimated from RAWG community averages using standard completion ratios. They are not official HowLongToBeat data.",
+      "main": "Main story",
+      "extras": "Main + extras",
+      "completionist": "Completionist",
+      "average": "Average",
+      "communityBadge": "Community estimate",
+      "noData": "No playtime data is available for this title yet."
     },
     "metrics": {
       "title": "Scores & stats",

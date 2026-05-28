@@ -1,6 +1,7 @@
 import "server-only";
 
 import { fetchRawgGames } from "@/lib/rawg/rawg-fetch";
+import { upgradeRawgImageUrl } from "@/lib/rawg/rawg-image-url";
 import type {
   GameDetailBundle,
   RawgAchievementsResponse,
@@ -137,16 +138,14 @@ export const fetchGameDetailBundle = async (
 };
 
 export const pickGameHeroBackground = (game: RawgGameDetail): string | null => {
-  if (
-    game.background_image_additional &&
-    game.background_image_additional.length > 0
-  ) {
-    return game.background_image_additional;
+  const additional = upgradeRawgImageUrl(
+    game.background_image_additional,
+    "backdrop",
+  );
+  if (additional) {
+    return additional;
   }
-  if (game.background_image && game.background_image.length > 0) {
-    return game.background_image;
-  }
-  return null;
+  return upgradeRawgImageUrl(game.background_image, "backdrop");
 };
 
 export const stripRawgHtml = (html: string): string =>

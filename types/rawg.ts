@@ -31,6 +31,8 @@ export type RawgGameResult = {
   esrb_rating?: RawgEsrbRatingBrief | null;
   /** Wishlist/backlog momentum on RAWG — used in hybrid ranking when present */
   added?: number;
+  /** Community-reported average hours — used for playtime filters */
+  playtime?: number;
 };
 
 export type RawgGamesListResponse = {

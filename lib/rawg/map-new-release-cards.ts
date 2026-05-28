@@ -1,6 +1,7 @@
 import { buildGamePath } from "@/lib/game-paths";
 import type { Locale } from "@/lang/locales";
 import type { NewReleasesFilterValue } from "@/lib/rawg/new-releases-filters";
+import { pickGameCoverArt } from "@/lib/rawg/rawg-image-url";
 import type { RawgGameResult } from "@/types/rawg";
 import type {
   NewReleaseCardLayout,
@@ -10,17 +11,6 @@ import type {
 
 const layoutForIndex = (index: number): NewReleaseCardLayout =>
   index === 0 ? "featured" : "standard";
-
-const pickCover = (game: RawgGameResult): string | null => {
-  if (game.background_image && game.background_image.length > 0) {
-    return game.background_image;
-  }
-  const shot = game.short_screenshots?.[0]?.image;
-  if (shot && shot.length > 0) {
-    return shot;
-  }
-  return null;
-};
 
 const formatReleased = (iso: string | null, locale: "en" | "es"): string => {
   if (!iso) {
@@ -92,7 +82,7 @@ export const mapRawgResultsToNewReleaseCards = (
   filter: NewReleasesFilterValue,
 ): NewReleaseGameCard[] => {
   return results.map((game, index) => {
-    const cover = pickCover(game) ?? fallbackCover;
+    const cover = pickGameCoverArt(game, "cardLarge") ?? fallbackCover;
     const slug = game.slug || String(game.id);
     const genres = (game.genres ?? []).slice(0, 3).map((g) => g.name);
     const metacritic =
@@ -110,6 +100,7 @@ export const mapRawgResultsToNewReleaseCards = (
       released: game.released,
       releasedLabel: formatReleased(game.released, locale),
       metacritic,
+      playtimeHours: game.playtime ?? 0,
       rating: game.rating,
       ratingsCount: game.ratings_count,
       ratingsCountLabel: formatRatingCount(game.ratings_count, locale),

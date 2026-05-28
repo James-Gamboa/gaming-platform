@@ -3,6 +3,7 @@ import {
   catalogListingExclusions,
   trendingEligibleReleaseDates,
 } from "@/lib/rawg/catalog-query-helpers";
+import { pickGameCoverArt } from "@/lib/rawg/rawg-image-url";
 import { fetchRawgGames } from "@/lib/rawg/rawg-fetch";
 import type { Locale } from "@/lang/locales";
 
@@ -24,16 +25,6 @@ export type HomeHeroProps = {
   className?: string;
 };
 
-const pickCover = (game: {
-  background_image: string | null;
-  short_screenshots?: { image: string }[];
-}) => {
-  if (game.background_image) {
-    return game.background_image;
-  }
-  return game.short_screenshots?.[0]?.image ?? null;
-};
-
 export const HomeHero = async ({ locale, copy, className }: HomeHeroProps) => {
   const payload = await fetchRawgGames({
     pageSize: 12,
@@ -43,7 +34,7 @@ export const HomeHero = async ({ locale, copy, className }: HomeHeroProps) => {
   });
   const tiles = (payload?.results ?? [])
     .map((game) => {
-      const src = pickCover(game);
+      const src = pickGameCoverArt(game, "card");
       if (!src) {
         return null;
       }

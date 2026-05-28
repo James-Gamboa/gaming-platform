@@ -1,20 +1,24 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+
+import { GameCoverImage } from "@/components/atoms/game/GameCoverImage";
 import { useEffect, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ArrowUpRight, Star } from "lucide-react";
 
+import { GameCardMetrics } from "@/components/molecules/game/GameCardMetrics";
 import { useMotionSettings } from "@/components/motion/motion-context";
+import { resolveGameCardMetadata } from "@/lib/game-card-metadata";
+import type { GameCardMetricsCopy } from "@/lib/game-card-metadata";
 import { ensureGsapPlugins } from "@/lib/motion/register-gsap";
+import type { Locale } from "@/lang/locales";
 import { cn } from "@/lib/utils";
 import type { NewReleaseGameCard } from "@/types/new-release-game";
 
-export type HomeNewReleasesActiveSpotlightCopy = {
+export type HomeNewReleasesActiveSpotlightCopy = GameCardMetricsCopy & {
   eyebrow: string;
-  metacritic: string;
   userRating: string;
   released: string;
   ratingsCountTemplate: string;
@@ -25,6 +29,7 @@ export type HomeNewReleasesActiveSpotlightCopy = {
 
 export type HomeNewReleasesActiveSpotlightProps = {
   game: NewReleaseGameCard;
+  locale: Locale;
   copy: HomeNewReleasesActiveSpotlightCopy;
   slideIndex: number;
   slideDirection: 1 | -1;
@@ -36,6 +41,7 @@ export type HomeNewReleasesActiveSpotlightProps = {
 
 export const HomeNewReleasesActiveSpotlight = ({
   game,
+  locale,
   copy,
   slideIndex,
   slideDirection,
@@ -50,11 +56,21 @@ export const HomeNewReleasesActiveSpotlight = ({
   const { motionEnabled } = useMotionSettings();
   const isExternal = game.href.startsWith("http");
   const userRating = game.rating > 0 ? game.rating.toFixed(1) : "—";
-  const ratingsLabel = copy.ratingsCountTemplate.replace(
-    "{count}",
-    game.ratingsCountLabel,
-  );
   const statusLabel = copy.statusChips[game.statusChip];
+  const metadata = resolveGameCardMetadata({
+    metacritic: game.metacritic,
+    playtime: game.playtimeHours,
+    rating: game.rating,
+    ratings_count: game.ratingsCount,
+    added: undefined,
+  });
+  const metricsCopy: GameCardMetricsCopy = {
+    metacritic: copy.metacritic,
+    playtimeMain: copy.playtimeMain,
+    playtimeExtras: copy.playtimeExtras,
+    playtimeCompletionist: copy.playtimeCompletionist,
+    community: copy.community,
+  };
 
   useGSAP(
     () => {
@@ -145,16 +161,15 @@ export const HomeNewReleasesActiveSpotlight = ({
           isEmbedded ? "min-h-[9.5rem] flex-[0.46]" : "aspect-[16/11]",
         )}
       >
-        <Image
+        <GameCoverImage
           src={game.coverSrc}
           alt={game.coverAlt}
           fill
           sizes={
             isEmbedded
-              ? "(min-width: 1024px) 50vw, 120px"
-              : "(max-width: 1023px) 120px, 320px"
+              ? "(min-width: 1024px) 50vw, 360px"
+              : "(max-width: 1023px) 45vw, 480px"
           }
-          className="object-cover"
           priority={slideIndex === 0}
         />
         <div
@@ -200,59 +215,62 @@ export const HomeNewReleasesActiveSpotlight = ({
           ) : null}
         </div>
 
-        <dl
+        <div
           className={cn(
-            "grid grid-cols-2 gap-2 text-sm",
+            "grid gap-2",
+            metadata.kind === "playtime" ? "grid-cols-1" : "grid-cols-2",
             isEmbedded ? "mt-auto" : "gap-3",
           )}
         >
           <div
             className={cn(
               "rounded-xl border border-white/8 bg-white/[0.03]",
+              metadata.kind === "playtime" ? "col-span-1" : "",
               isEmbedded ? "p-2.5" : "p-3",
             )}
           >
-            <dt className="text-[0.65rem] font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
-              {copy.metacritic}
-            </dt>
-            <dd className="mt-1 text-lg font-bold tabular-nums text-[var(--color-text-primary)]">
-              {game.metacritic ?? "—"}
-            </dd>
+            <GameCardMetrics
+              metadata={metadata}
+              locale={locale}
+              copy={metricsCopy}
+              userRatingLabel={copy.userRating}
+              variant="spotlight"
+            />
           </div>
+          {metadata.kind !== "playtime" ? (
+            <div
+              className={cn(
+                "rounded-xl border border-white/8 bg-white/[0.03]",
+                isEmbedded ? "p-2.5" : "p-3",
+              )}
+            >
+              <p className="text-[0.65rem] font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
+                {copy.userRating}
+              </p>
+              <p className="mt-1 flex items-center gap-1.5 text-lg font-bold tabular-nums text-[var(--color-text-primary)]">
+                <Star
+                  className="size-4 fill-[var(--color-brand-primary)] text-[var(--color-brand-primary)]"
+                  aria-hidden
+                />
+                {userRating}
+              </p>
+            </div>
+          ) : null}
           <div
             className={cn(
               "rounded-xl border border-white/8 bg-white/[0.03]",
+              metadata.kind === "playtime" ? "col-span-1" : "col-span-2",
               isEmbedded ? "p-2.5" : "p-3",
             )}
           >
-            <dt className="text-[0.65rem] font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
-              {copy.userRating}
-            </dt>
-            <dd className="mt-1 flex items-center gap-1.5 font-bold tabular-nums text-[var(--color-text-primary)]">
-              <Star
-                className="size-4 fill-[var(--color-brand-primary)] text-[var(--color-brand-primary)]"
-                aria-hidden
-              />
-              {userRating}
-            </dd>
-            <dd className="mt-0.5 text-[0.7rem] text-[var(--color-text-muted)]">
-              {ratingsLabel}
-            </dd>
-          </div>
-          <div
-            className={cn(
-              "col-span-2 rounded-xl border border-white/8 bg-white/[0.03]",
-              isEmbedded ? "p-2.5" : "p-3",
-            )}
-          >
-            <dt className="text-[0.65rem] font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
+            <p className="text-[0.65rem] font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
               {copy.released}
-            </dt>
-            <dd className="mt-1 font-medium text-[var(--color-text-primary)]">
+            </p>
+            <p className="mt-1 font-medium text-[var(--color-text-primary)]">
               {game.releasedLabel}
-            </dd>
+            </p>
           </div>
-        </dl>
+        </div>
 
         <Link
           href={game.href}

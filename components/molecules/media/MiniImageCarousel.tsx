@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 
+import { GameCoverImage } from "@/components/atoms/game/GameCoverImage";
 import {
   Carousel,
   CarouselContent,
@@ -25,7 +25,7 @@ export const MiniImageCarousel = ({
   images,
   alt,
   className,
-  sizes = "(max-width: 768px) 100vw, 50vw",
+  sizes = "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 520px",
   aspectClassName = "aspect-[16/10]",
 }: MiniImageCarouselProps) => {
   const clean = images.filter((u) => u && u.length > 0);
@@ -66,11 +66,10 @@ export const MiniImageCarousel = ({
           className,
         )}
       >
-        <Image
+        <GameCoverImage
           src={visible[0]}
           alt={alt}
           fill
-          className="object-cover"
           sizes={sizes}
           onError={() => {
             handleImgError(visible[0]);
@@ -92,11 +91,10 @@ export const MiniImageCarousel = ({
             <div
               className={cn("relative w-full overflow-hidden", aspectClassName)}
             >
-              <Image
+              <GameCoverImage
                 src={src}
                 alt={`${alt} — ${index + 1} / ${visible.length}`}
                 fill
-                className="object-cover"
                 sizes={sizes}
                 onError={() => {
                   handleImgError(src);

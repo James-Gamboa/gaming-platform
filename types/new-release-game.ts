@@ -18,6 +18,7 @@ export type NewReleaseGameCard = {
   released: string | null;
   releasedLabel: string;
   metacritic: number | null;
+  playtimeHours: number;
   rating: number;
   ratingsCount: number;
   ratingsCountLabel: string;

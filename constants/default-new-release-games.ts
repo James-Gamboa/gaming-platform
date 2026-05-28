@@ -135,6 +135,8 @@ export const getDefaultNewReleaseGames = (
       released: null,
       releasedLabel: item.releasedLabel,
       metacritic: index === 0 ? 88 : index % 2 === 0 ? 76 : null,
+      playtimeHours:
+        index === 0 ? 0 : index % 3 === 1 ? 24 : index % 3 === 2 ? 42 : 0,
       rating: 4.2 - index * 0.1,
       ratingsCount: 12_400 - index * 900,
       ratingsCountLabel: locale === "es" ? "12 mil" : "12K",

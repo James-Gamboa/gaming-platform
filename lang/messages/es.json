@@ -69,6 +69,9 @@
     "intro": {
       "statement": "Cobertura independiente con acabado esports — menos slides, más drops."
     },
+    "discoveryRail": {
+      "title": "Descubrir"
+    },
     "featured": {
       "imageAlt": "Spotlight destacado — selección en vivo desde RAWG"
     },
@@ -80,12 +83,11 @@
       }
     },
     "trending": {
-      "title": "Tendencias en el cable",
+      "title": "Tendencias",
       "seeAll": "VER TODO",
       "a11y": {
         "section": "Juegos en tendencia",
         "cardImage": "Arte del juego",
-        "metric": "Valoración y engagement de la comunidad",
         "seeAllTrending": "Ver todos los juegos en tendencia",
         "loading": "Cargando juegos en tendencia"
       }
@@ -97,6 +99,10 @@
       "badgeWeekly": "+12 lanzamientos esta semana",
       "ctaLabel": "Ver ficha",
       "metacritic": "Metacritic",
+      "playtimeMain": "Principal",
+      "playtimeExtras": "+ extras",
+      "playtimeCompletionist": "100 %",
+      "community": "Comunidad",
       "userRating": "Valoración",
       "released": "Lanzamiento",
       "ratingsCountTemplate": "{count} valoraciones",
@@ -210,61 +216,85 @@
   },
   "explore": {
     "pageEyebrow": "Descubrir",
-    "filterLabel": "Escritorio",
-    "filterAria": "Elige un escritorio de descubrimiento con RAWG",
+    "filterLabel": "Categoría",
+    "filterAria": "Elige una categoría de descubrimiento",
     "ctaHome": "Volver al inicio",
+    "filters": {
+      "title": "Afinar resultados",
+      "sortAria": "Explorar por",
+      "genreLabel": "Género",
+      "playtimeLabel": "Tiempo para completar",
+      "yearLabel": "Año de lanzamiento",
+      "metacriticLabel": "Puntuación mínima",
+      "searchLabel": "Buscar",
+      "searchPlaceholder": "Título o palabra clave…",
+      "clear": "Restablecer",
+      "apply": "Aplicar",
+      "sortOptions": {
+        "trending": "Tendencia",
+        "rating": "Comunidad",
+        "released": "Más recientes",
+        "metacritic": "Mejor valorados",
+        "added": "Más guardados"
+      },
+      "playtimeOptions": {
+        "short": "Sesión corta",
+        "medium": "Fin de semana",
+        "long": "Maratón"
+      }
+    },
     "desks": {
       "trends": {
         "label": "Tendencias",
         "title": "Tendencias",
-        "intro": "Impulso en listas de RAWG (`-added`) limitado a juegos lanzados en ~3 años: sensación de tendencia real sin que picos de catálogo muy antiguos dominen el feed."
+        "intro": "Lo que la gente guarda, arranca y comenta ahora — un pulso vivo entre lanzamientos recientes."
       },
       "esports": {
         "label": "Esports",
         "title": "Esports",
-        "intro": "Multijugador competitivo en RAWG, ordenado por nota de comunidad y acotado a lanzamientos de ~3 años para mantener la parrilla actual."
+        "intro": "Multijugador competitivo con buenas notas de comunidad — picks actuales para tu watchlist y squad."
       },
       "top-games": {
         "label": "Top juegos",
         "title": "Top juegos",
-        "intro": "Solo Metascore RAWG (`ordering=-metacritic`, típicamente 70+) en ~6 años — sin media de estrellas de comunidad en este escritorio."
+        "intro": "Puntuaciones de crítica destacadas de los últimos años — títulos que merecen vaciar el backlog."
       },
       "new-releases": {
         "label": "Nuevos lanzamientos",
         "title": "Nuevos lanzamientos",
-        "intro": "Ventana ~120 días ordenada por fecha de salida más reciente (`-released`): verdaderos estrenos según RAWG."
+        "intro": "Estrenos recién salidos, con lo más nuevo arriba — energía de día uno sin ruido."
       },
       "community": {
         "label": "Comunidad",
         "title": "Comunidad",
-        "intro": "Corte indie con más actividad en RAWG (`-added`), limitado a lanzamientos de ~3 años."
+        "intro": "Picks indie con impulso — terreno fértil para spotlights, guías y favoritos de lectores."
       }
     },
     "meta": {
       "default": {
         "title": "Descubrir",
-        "description": "Cambia entre escritorios RAWG: tendencias, esports, top juegos, nuevos lanzamientos y comunidad."
+        "description": "Explora tendencias, esports, top juegos, nuevos lanzamientos y comunidad — descubrimiento curado en JamesXP."
       },
       "desks": {
         "trends": {
           "title": "Tendencias",
-          "description": "Pulso trending del catálogo RAWG — lo que la gente arranca ahora."
+          "description": "Lo que la gente arranca y comenta ahora mismo."
         },
         "esports": {
           "title": "Esports",
-          "description": "Multijugador competitivo en RAWG con buenas valoraciones."
+          "description": "Multijugador competitivo con buenas valoraciones."
         },
         "top-games": {
           "title": "Top juegos",
-          "description": "Ranking por Metacritic en RAWG — critic scores con ISR."
+          "description": "Puntuaciones de crítica destacadas en lanzamientos recientes."
         },
         "new-releases": {
           "title": "Nuevos lanzamientos",
-          "description": "Lanzamientos recientes en RAWG — lo más nuevo primero."
+          "description": "Estrenos recientes, lo más nuevo primero."
         },
         "community": {
           "title": "Comunidad",
-          "description": "Picks indie desde RAWG — energía de comunidad."
+          "description": "Picks indie con energía de spotlight."
         }
       }
     }
@@ -280,6 +310,10 @@
     "viewGame": "Ver juego",
     "userRating": "Puntuación usuarios",
     "metacritic": "Metacritic",
+    "playtimeMain": "Historia",
+    "playtimeExtras": "Historia + extras",
+    "playtimeCompletionist": "Completista",
+    "community": "Comunidad",
     "released": "Fecha de lanzamiento",
     "ratingsCount": "{count} valoraciones",
     "carouselPrev": "Página anterior de juegos",
@@ -287,7 +321,7 @@
     "carouselDotsGroup": "Páginas del carrusel",
     "carouselGoToSlide": "Ir a la página {n}",
     "carouselNumeric": "{current} / {total}",
-    "dataAttribution": "Vista previa en vivo del catálogo RAWG (cache ISR).",
+    "dataAttribution": "Fuente · RAWG",
     "a11y": {
       "feedSection": "Listado RAWG de juegos para este hub",
       "gameList": "Juegos de RAWG para este hub",
@@ -310,8 +344,8 @@
       "title": "Tendencias",
       "body": "Tendencias es el pulso en vivo: instalaciones nuevas, clips virales y drops sorpresa. Pronto añadiremos anotaciones de James sobre el orden trending de RAWG.",
       "ctaHome": "Volver al inicio",
-      "feedTitle": "Lo que está ardiendo",
-      "feedSubtitle": "Añadidos recientes con tracción en RAWG — el proxy más cercano a \"todo el mundo habla de esto\" hasta las capas editoriales."
+      "feedTitle": "Tendencias",
+      "feedSubtitle": "Lo que la gente guarda, arranca y comenta ahora mismo."
     },
     "upcoming": {
       "metaTitle": "Próximos juegos — JamesXP",
@@ -328,8 +362,8 @@
       "title": "Esports",
       "body": "La cobertura esports reunirá calendarios, metas de parche y arcos narrativos. Por ahora sigue la sala de noticias para titulares de grandes eventos vía Steam.",
       "ctaHome": "Volver al inicio",
-      "feedTitle": "Multijugador competitivo",
-      "feedSubtitle": "Etiqueta \"multijugador\" en RAWG con buenas notas de usuarios — no es un calendario esports completo, pero sirve de puente de descubrimiento."
+      "feedTitle": "Esports",
+      "feedSubtitle": "Multijugador competitivo con buenas notas de comunidad — arma tu watchlist."
     },
     "guides": {
       "metaTitle": "Guías — JamesXP",
@@ -346,8 +380,8 @@
       "title": "Top juegos",
       "body": "Este escritorio obtiene un pool Metacritic desde RAWG (Metascores ~70–100) en ventana reciente y lo reordena con un score híbrido dominado por críticos (comunidad, antigüedad, momentum `added`) — ISR.",
       "ctaHome": "Volver al inicio",
-      "feedTitle": "Líderes Metacritic",
-      "feedSubtitle": "Banda Metacritic RAWG (`ordering=-metacritic`), luego reordenación híbrida (prioridad críticos): comunidad + frescura + `added` si viene en la lista, ventana ~6 años."
+      "feedTitle": "Top juegos",
+      "feedSubtitle": "Puntuaciones de crítica destacadas de los últimos años — títulos que merecen el fin de semana."
     },
     "releases": {
       "metaTitle": "Lanzamientos — JamesXP",
@@ -355,8 +389,8 @@
       "title": "Lanzamientos",
       "body": "Lanzamientos centraliza todo lo que golpea tiendas digitales. Cruza con el módulo \"Nuevos lanzamientos\" del inicio para filtros RAWG.",
       "ctaHome": "Volver al inicio",
-      "feedTitle": "Salidas recientes",
-      "feedSubtitle": "Juegos con fecha en los últimos ~120 días, más nuevos primero — anclaje para parches day-one y reseñas."
+      "feedTitle": "Nuevos lanzamientos",
+      "feedSubtitle": "Estrenos recién salidos, con lo más nuevo arriba."
     },
     "community": {
       "metaTitle": "Comunidad — JamesXP",
@@ -364,8 +398,8 @@
       "title": "Comunidad",
       "body": "Comunidad es donde la voz lectora se cruza con el filtro editorial de James — AMAs, highlight reels y mods llegarán pronto.",
       "ctaHome": "Volver al inicio",
-      "feedTitle": "Impulso indie",
-      "feedSubtitle": "Selección género indie ordenada por actividad reciente en RAWG — terreno para spotlights y votos de lectores."
+      "feedTitle": "Comunidad",
+      "feedSubtitle": "Picks indie con impulso — spotlights y favoritos de lectores."
     }
   },
   "game": {
@@ -377,8 +411,6 @@
     "hero": {
       "watchTrailer": "Ver tráiler",
       "officialSite": "Sitio oficial",
-      "favorite": "Añadir a favoritos",
-      "favorited": "En favoritos",
       "share": "Compartir",
       "shareCopied": "Enlace copiado",
       "metacritic": "Metacritic",
@@ -399,6 +431,17 @@
       "modes": "Modos",
       "website": "Sitio web",
       "achievements": "Logros"
+    },
+    "playtimeBeat": {
+      "title": "Cuánto dura",
+      "subtitle": "Estimaciones de duración con forma comunitaria a partir de promedios del catálogo — compara historia principal, extras y al 100 %.",
+      "disclaimer": "Los modos se estiman desde promedios de RAWG con ratios de finalización habituales. No son datos oficiales de HowLongToBeat.",
+      "main": "Historia principal",
+      "extras": "Principal + extras",
+      "completionist": "Completista",
+      "average": "Promedio",
+      "communityBadge": "Estimación comunidad",
+      "noData": "Aún no hay datos de tiempo de juego para este título."
     },
     "metrics": {
       "title": "Puntuaciones y stats",

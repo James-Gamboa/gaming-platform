@@ -1,5 +1,4 @@
-import Image from "next/image";
-
+import { GameCoverImage } from "@/components/atoms/game/GameCoverImage";
 import { HomeStage } from "@/components/atoms/home/HomeStage";
 import { GameHeroActions } from "@/components/molecules/game/GameHeroActions";
 import { GameHeroTrailer } from "@/components/molecules/game/GameHeroTrailer";
@@ -66,13 +65,13 @@ export const GameDetailHero = ({
       className="relative isolate min-h-[min(72vh,52rem)] w-full overflow-hidden"
     >
       {heroBackground ? (
-        <Image
+        <GameCoverImage
           src={heroBackground}
           alt=""
           fill
           priority
           sizes="100vw"
-          className="object-cover object-top scale-105"
+          className="object-top scale-105"
         />
       ) : (
         <section

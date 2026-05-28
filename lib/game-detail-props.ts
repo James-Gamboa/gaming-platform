@@ -32,8 +32,6 @@ export type GameDetailCopy = {
   hero: {
     watchTrailer: string;
     officialSite: string;
-    favorite: string;
-    favorited: string;
     share: string;
     shareCopied: string;
     metacritic: string;
@@ -64,6 +62,17 @@ export type GameDetailCopy = {
     positive: string;
     mixed: string;
     low: string;
+  };
+  playtimeBeat: {
+    title: string;
+    subtitle: string;
+    disclaimer: string;
+    main: string;
+    extras: string;
+    completionist: string;
+    average: string;
+    communityBadge: string;
+    noData: string;
   };
   tabs: {
     overview: string;

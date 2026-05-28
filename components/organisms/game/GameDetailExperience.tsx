@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+
+import { GameCoverImage } from "@/components/atoms/game/GameCoverImage";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { X } from "lucide-react";
 
@@ -19,16 +21,12 @@ import { readRecentlyViewed } from "@/lib/game-client-storage";
 import type { GameDetailExperienceProps } from "@/lib/game-detail-props";
 import { formatCompactNumber } from "@/lib/game-format";
 import type { GameOverviewSectionLang } from "@/lib/game-text";
+import { pickGameCoverArt, upgradeRawgImageUrl } from "@/lib/rawg/rawg-image-url";
 import { cn } from "@/lib/utils";
 import type { RawgGameResult } from "@/types/rawg";
 
-const pickCover = (game: RawgGameResult, fallback: string | null): string => {
-  if (game.background_image) {
-    return game.background_image;
-  }
-  const shot = game.short_screenshots?.[0]?.image;
-  return shot ?? fallback ?? "/icon.svg";
-};
+const pickCover = (game: RawgGameResult, fallback: string | null): string =>
+  pickGameCoverArt(game, "card") ?? fallback ?? "/icon.svg";
 
 export const GameDetailExperience = ({
   locale,
@@ -52,10 +50,11 @@ export const GameDetailExperience = ({
 
   const screenshots = useMemo(() => {
     const fromApi = bundle.screenshots.map((s) => s.image);
-    if (fromApi.length > 0) {
-      return fromApi;
-    }
-    return (game.short_screenshots ?? []).map((s) => s.image).filter(Boolean);
+    const raw =
+      fromApi.length > 0
+        ? fromApi
+        : (game.short_screenshots ?? []).map((s) => s.image).filter(Boolean);
+    return raw.map((url) => upgradeRawgImageUrl(url, "cardLarge") ?? url);
   }, [bundle.screenshots, game.short_screenshots]);
 
   const handleOpenLightbox = useCallback((index: number) => {
@@ -225,13 +224,14 @@ export const GameDetailExperience = ({
                     onClick={() => handleOpenLightbox(index)}
                     className="group relative block w-full overflow-hidden rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]"
                   >
-                    <Image
+                    <GameCoverImage
                       src={src}
                       alt={`${game.name} screenshot ${index + 1}`}
-                      width={800}
-                      height={450}
-                      className="h-auto w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                      width={1280}
+                      height={720}
+                      className="h-auto w-full transition duration-500 group-hover:scale-[1.02]"
                       loading="lazy"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 640px"
                     />
                   </button>
                 </li>
@@ -293,12 +293,11 @@ export const GameDetailExperience = ({
                     className="group flex gap-3 rounded-xl border border-[var(--color-border)]/35 bg-[var(--color-surface-elevated)]/50 p-3 transition hover:border-[var(--color-brand-primary)]/40"
                   >
                     <section className="relative h-20 w-32 shrink-0 overflow-hidden rounded-lg">
-                      <Image
+                      <GameCoverImage
                         src={pickCover(item, heroBackground)}
                         alt={item.name}
                         fill
-                        className="object-cover"
-                        sizes="128px"
+                        sizes="256px"
                       />
                     </section>
                     <section>
@@ -472,12 +471,13 @@ export const GameDetailExperience = ({
           </DialogTitle>
           {lightboxIndex !== null && screenshots[lightboxIndex] ? (
             <section className="relative">
-              <Image
+              <GameCoverImage
                 src={screenshots[lightboxIndex]}
                 alt={`${game.name} fullscreen`}
-                width={1600}
-                height={900}
+                width={1920}
+                height={1080}
                 className="h-auto max-h-[80vh] w-full rounded-lg object-contain"
+                quality={92}
               />
               <button
                 type="button"
@@ -530,12 +530,12 @@ const SimilarRail = ({
               className="group block overflow-hidden rounded-2xl border border-[var(--color-border)]/35 bg-[var(--color-surface-elevated)]/50 transition hover:-translate-y-0.5 hover:border-[var(--color-brand-primary)]/45"
             >
               <section className="relative aspect-[16/10] overflow-hidden">
-                <Image
+                <GameCoverImage
                   src={pickCover(item, heroBackground)}
                   alt={item.name}
                   fill
-                  className="object-cover transition duration-500 group-hover:scale-105 group-hover:blur-[1px]"
-                  sizes="(max-width:768px) 78vw, 32vw"
+                  className="transition duration-500 group-hover:scale-[1.03]"
+                  sizes="(max-width: 768px) 78vw, (max-width: 1200px) 40vw, 480px"
                 />
                 <section className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                 <section className="absolute inset-x-0 bottom-0 p-3">

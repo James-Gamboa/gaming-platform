@@ -1,3 +1,8 @@
+import {
+  filterGamesByPlaytimeBand,
+  mergeExploreFiltersIntoQuery,
+  type ExploreFilters,
+} from "@/lib/explore-filters";
 import { buildHubFeedBootstrap } from "@/lib/rawg/hub-feed-bootstrap";
 import { getHubRawgGamesQuery } from "@/lib/rawg/hub-rawg-queries";
 import { fetchRawgGames } from "@/lib/rawg/rawg-fetch";
@@ -20,8 +25,12 @@ const MAX_RAWG_PAGES = 12;
  */
 export const fetchHubCarouselSlides = async (
   slug: HubDeskSlug,
+  filters?: ExploreFilters,
 ): Promise<RawgGameResult[][] | null> => {
-  const query = getHubRawgGamesQuery(slug);
+  const baseQuery = getHubRawgGamesQuery(slug);
+  const query = filters
+    ? mergeExploreFiltersIntoQuery(baseQuery, filters)
+    : baseQuery;
   const seen = new Set<number>();
   const collected: RawgGameResult[] = [];
   const cap = HUB_CAROUSEL_MAX_SLIDES * HUB_CAROUSEL_SLIDE_SIZE;
@@ -63,7 +72,11 @@ export const fetchHubCarouselSlides = async (
     rawgPage += 1;
   }
 
-  return chunkIntoSlides(collected, cap);
+  const filtered = filters?.playtimeBand
+    ? filterGamesByPlaytimeBand(collected, filters.playtimeBand)
+    : collected;
+
+  return chunkIntoSlides(filtered, cap);
 };
 
 const chunkIntoSlides = (

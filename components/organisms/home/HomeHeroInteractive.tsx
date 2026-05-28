@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+
+import { GameCoverImage } from "@/components/atoms/game/GameCoverImage";
 import { useRef } from "react";
 
 import { useGSAP } from "@gsap/react";
@@ -242,22 +244,24 @@ export const HomeHeroInteractive = ({
                       href={buildGamePath(locale, game.slug)}
                       className="group relative aspect-[3/4] overflow-hidden rounded-xl ring-1 ring-white/10 transition-transform duration-300 hover:z-10 hover:-translate-y-1 hover:ring-[var(--color-brand-primary)]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]"
                     >
-                      <Image
+                      <GameCoverImage
                         src={game.src}
                         alt={game.title}
                         fill
                         priority={index === 0}
                         loading={index === 0 ? undefined : "eager"}
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        sizes="(max-width: 768px) 28vw, 140px"
+                        className="transition-transform duration-500 group-hover:scale-[1.04]"
+                        sizes="(max-width: 640px) 32vw, (max-width: 1024px) 22vw, 360px"
                       />
                       <div
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-90"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"
                         aria-hidden
                       />
-                      <p className="absolute inset-x-0 bottom-0 line-clamp-2 p-2 text-[10px] font-semibold leading-tight text-white sm:text-xs">
-                        {game.title}
-                      </p>
+                      <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black via-black/85 to-transparent px-2 pb-2.5 pt-7 sm:px-2.5 sm:pb-3 sm:pt-8">
+                        <p className="line-clamp-3 text-[10px] font-semibold leading-snug text-white sm:text-[11px] sm:leading-snug">
+                          {game.title}
+                        </p>
+                      </div>
                     </Link>
                   ))
                 ) : (

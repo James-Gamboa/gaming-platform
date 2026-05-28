@@ -68,6 +68,10 @@ export const HomeNewReleasesSection = ({
     cardCopy: {
       ctaLabel: copy.ctaLabel,
       metacritic: copy.metacritic,
+      playtimeMain: copy.playtimeMain,
+      playtimeExtras: copy.playtimeExtras,
+      playtimeCompletionist: copy.playtimeCompletionist,
+      community: copy.community,
       userRating: copy.userRating,
       released: copy.released,
       ratingsCountTemplate: copy.ratingsCountTemplate,
@@ -79,6 +83,10 @@ export const HomeNewReleasesSection = ({
     spotlightCopy: {
       eyebrow: copy.spotlight.eyebrow,
       metacritic: copy.metacritic,
+      playtimeMain: copy.playtimeMain,
+      playtimeExtras: copy.playtimeExtras,
+      playtimeCompletionist: copy.playtimeCompletionist,
+      community: copy.community,
       userRating: copy.userRating,
       released: copy.released,
       ratingsCountTemplate: copy.ratingsCountTemplate,

@@ -4,6 +4,7 @@ import {
   catalogListingExclusions,
   topRatedEligibleReleaseDates,
 } from "@/lib/rawg/catalog-query-helpers";
+import { pickGameCoverArt } from "@/lib/rawg/rawg-image-url";
 import { fetchRawgGames } from "@/lib/rawg/rawg-fetch";
 import {
   TOP_DESK_METACRITIC_RANGE,
@@ -33,10 +34,7 @@ export const HomeFeaturedPortal = async ({
   const ranked = sortGamesByHybridDiscoveryScore(rankedPool);
   const hero = ranked[0] ?? rankedPool[0] ?? pool[0];
 
-  const dynamicSrc =
-    hero?.background_image && hero.background_image.length > 0
-      ? hero.background_image
-      : (hero?.short_screenshots?.[0]?.image ?? null);
+  const dynamicSrc = hero ? pickGameCoverArt(hero, "hero") : null;
 
   return (
     <ScrollReveal className="w-full" y={40} duration={0.95}>

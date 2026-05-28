@@ -6,6 +6,7 @@ import { getMessages } from "@/lang/getMessages";
 import { parseLocaleParam } from "@/lang/locales";
 import { buildRouteMetadata } from "@/lib/metadata/build-route-metadata";
 import { parseExploreDesk, type ExploreDesk } from "@/lib/explore-desk";
+import { parseExploreFiltersForDesk } from "@/lib/explore-filters";
 
 type ExplorePageProps = {
   params: Promise<{ locale: string }>;
@@ -55,9 +56,15 @@ const ExplorePage = async ({ params, searchParams }: ExplorePageProps) => {
   const messages = await getMessages(locale);
   const sp = (await searchParams) ?? {};
   const desk = parseExploreDesk(sp.desk);
+  const filters = parseExploreFiltersForDesk(desk, sp);
 
   return (
-    <ExplorePortalTemplate locale={locale} messages={messages} desk={desk} />
+    <ExplorePortalTemplate
+      locale={locale}
+      messages={messages}
+      desk={desk}
+      filters={filters}
+    />
   );
 };
 

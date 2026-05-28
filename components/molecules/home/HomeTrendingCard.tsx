@@ -1,16 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Flame } from "lucide-react";
 
+import { GameCoverImage } from "@/components/atoms/game/GameCoverImage";
 import { cn } from "@/lib/utils";
 
 export type HomeTrendingCardProps = {
   href: string;
   imageSrc: string;
   title: string;
-  metricLabel: string;
   imageAlt: string;
-  metricAriaLabel: string;
   className?: string;
 };
 
@@ -18,9 +15,7 @@ export const HomeTrendingCard = ({
   href,
   imageSrc,
   title,
-  metricLabel,
   imageAlt,
-  metricAriaLabel,
   className,
 }: HomeTrendingCardProps) => {
   return (
@@ -33,31 +28,17 @@ export const HomeTrendingCard = ({
       )}
     >
       <div className="relative aspect-[251/277] w-full overflow-hidden rounded-[20px] shadow-[var(--shadow-card)]">
-        <Image
+        <GameCoverImage
           src={imageSrc}
           alt={imageAlt}
           fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 280px"
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, (max-width: 1536px) 28vw, 420px"
+          className="transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </div>
-      <div className="space-y-1 px-0.5">
-        <h3 className="line-clamp-2 font-[family-name:var(--font-family-alt)] text-lg font-semibold leading-snug text-[var(--color-text-primary)]">
-          {title}
-        </h3>
-        <div
-          className="flex items-center gap-2 text-[var(--color-text-primary)]"
-          aria-label={metricAriaLabel}
-        >
-          <Flame
-            className="size-6 shrink-0 text-[var(--color-brand-primary)]"
-            aria-hidden
-          />
-          <span className="font-[family-name:var(--font-family-alt)] text-[18px] font-medium leading-[187.5%] sm:text-[22px]">
-            {metricLabel}
-          </span>
-        </div>
-      </div>
+      <h3 className="line-clamp-2 px-0.5 font-[family-name:var(--font-family-alt)] text-lg font-semibold leading-snug text-[var(--color-text-primary)]">
+        {title}
+      </h3>
     </Link>
   );
 };

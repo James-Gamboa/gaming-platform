@@ -1,12 +1,16 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+
+import { GameCoverImage } from "@/components/atoms/game/GameCoverImage";
 import { useCallback, useRef, type PointerEvent } from "react";
 import { ArrowUpRight, Star } from "lucide-react";
 
+import { GameCardMetrics } from "@/components/molecules/game/GameCardMetrics";
 import { MagneticNudge } from "@/components/motion/magnetic-nudge";
 import { TiltHoverFrame } from "@/components/motion/tilt-hover-frame";
+import { resolveGameCardMetadata } from "@/lib/game-card-metadata";
+import type { Locale } from "@/lang/locales";
 import { cn } from "@/lib/utils";
 import type {
   NewReleaseCardLayout,
@@ -17,6 +21,10 @@ import type {
 export type HomeNewReleaseCardCopy = {
   ctaLabel: string;
   metacritic: string;
+  playtimeMain: string;
+  playtimeExtras: string;
+  playtimeCompletionist: string;
+  community: string;
   userRating: string;
   released: string;
   ratingsCountTemplate: string;
@@ -29,6 +37,7 @@ export type HomeNewReleaseCardCopy = {
 export type HomeNewReleaseCardProps = {
   game: NewReleaseGameCard;
   copy: HomeNewReleaseCardCopy;
+  locale: Locale;
   className?: string;
 };
 
@@ -64,6 +73,7 @@ const resolveAccentBadge = (
 export const HomeNewReleaseCard = ({
   game,
   copy,
+  locale,
   className,
 }: HomeNewReleaseCardProps) => {
   const shellRef = useRef<HTMLAnchorElement>(null);
@@ -72,10 +82,20 @@ export const HomeNewReleaseCard = ({
   const statusLabel = resolveStatusLabel(game, copy);
   const accentBadge = resolveAccentBadge(game, copy);
   const userRating = game.rating > 0 ? game.rating.toFixed(1) : "—";
-  const ratingsLabel = copy.ratingsCountTemplate.replace(
-    "{count}",
-    game.ratingsCountLabel,
-  );
+  const metadata = resolveGameCardMetadata({
+    metacritic: game.metacritic,
+    playtime: game.playtimeHours,
+    rating: game.rating,
+    ratings_count: game.ratingsCount,
+    added: undefined,
+  });
+  const metricsCopy = {
+    metacritic: copy.metacritic,
+    playtimeMain: copy.playtimeMain,
+    playtimeExtras: copy.playtimeExtras,
+    playtimeCompletionist: copy.playtimeCompletionist,
+    community: copy.community,
+  };
 
   const handlePointerMove = useCallback(
     (event: PointerEvent<HTMLAnchorElement>) => {
@@ -119,16 +139,16 @@ export const HomeNewReleaseCard = ({
       />
 
       <div className="absolute inset-0 overflow-hidden">
-        <Image
+        <GameCoverImage
           src={game.coverSrc}
           alt={game.coverAlt}
           fill
           sizes={
             game.layout === "featured"
-              ? "(max-width: 768px) 88vw, (max-width: 1200px) 58vw, 720px"
-              : "(max-width: 768px) 78vw, (max-width: 1200px) 34vw, 420px"
+              ? "(max-width: 768px) 88vw, (max-width: 1200px) 58vw, 900px"
+              : "(max-width: 768px) 78vw, (max-width: 1200px) 34vw, 480px"
           }
-          className="object-cover transition-transform duration-700 ease-out will-change-transform group-hover/nr-card:scale-[1.06] group-focus-within/nr-card:scale-[1.04]"
+          className="transition-transform duration-700 ease-out group-hover/nr-card:scale-[1.05] group-focus-within/nr-card:scale-[1.03]"
         />
       </div>
 
@@ -156,11 +176,13 @@ export const HomeNewReleaseCard = ({
               {accentBadge}
             </span>
           ) : null}
-          {game.metacritic ? (
-            <span className="rounded-full border border-white/10 bg-black/45 px-2.5 py-1 text-xs font-bold tabular-nums text-[var(--color-text-primary)] backdrop-blur-sm">
-              {copy.metacritic} {game.metacritic}
-            </span>
-          ) : null}
+          <GameCardMetrics
+            metadata={metadata}
+            locale={locale}
+            copy={metricsCopy}
+            userRatingLabel={copy.userRating}
+            variant="badge"
+          />
         </div>
 
         <div className={cn("mt-auto", isFeatured ? "space-y-3" : "space-y-2")}>
@@ -212,11 +234,6 @@ export const HomeNewReleaseCard = ({
                     aria-hidden
                   />
                   {userRating}
-                  {isFeatured ? (
-                    <span className="font-normal text-[var(--color-text-muted)]">
-                      ({ratingsLabel})
-                    </span>
-                  ) : null}
                 </dd>
               </div>
               <div>

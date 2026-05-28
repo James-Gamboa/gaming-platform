@@ -1,15 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Heart, Share2 } from "lucide-react";
+import { Share2 } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button-variants";
-import {
-  isInWishlist,
-  pushRecentlyViewed,
-  toggleWishlistItem,
-  type StoredGameRef,
-} from "@/lib/game-client-storage";
+import { pushRecentlyViewed, type StoredGameRef } from "@/lib/game-client-storage";
 import { cn } from "@/lib/utils";
 
 export type GameHeroActionsProps = {
@@ -17,8 +12,6 @@ export type GameHeroActionsProps = {
   website: string | null;
   trailerTabId: string;
   copy: {
-    favorite: string;
-    favorited: string;
     share: string;
     shareCopied: string;
     officialSite: string;
@@ -32,17 +25,10 @@ export const GameHeroActions = ({
   trailerTabId,
   copy,
 }: GameHeroActionsProps) => {
-  const [favorited, setFavorited] = useState(false);
   const [shareLabel, setShareLabel] = useState(copy.share);
 
   useEffect(() => {
-    setFavorited(isInWishlist(gameRef.id));
     pushRecentlyViewed(gameRef);
-  }, [gameRef]);
-
-  const handleToggleFavorite = useCallback(() => {
-    const next = toggleWishlistItem(gameRef);
-    setFavorited(next.some((g) => g.id === gameRef.id));
   }, [gameRef]);
 
   const handleShare = useCallback(async () => {
@@ -94,23 +80,6 @@ export const GameHeroActions = ({
           {copy.officialSite}
         </a>
       ) : null}
-      <button
-        type="button"
-        onClick={handleToggleFavorite}
-        aria-pressed={favorited}
-        className={cn(
-          buttonVariants({ variant: "outline", size: "lg" }),
-          "h-11 gap-2 rounded-full border-[var(--color-border)]/50 bg-[var(--color-surface-glass)] px-5 backdrop-blur-md",
-          favorited &&
-            "border-[var(--color-brand-primary)]/60 text-[var(--color-brand-primary)]",
-        )}
-      >
-        <Heart
-          className={cn("size-4", favorited && "fill-current")}
-          aria-hidden
-        />
-        {favorited ? copy.favorited : copy.favorite}
-      </button>
       <button
         type="button"
         onClick={handleShare}
