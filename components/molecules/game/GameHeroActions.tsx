@@ -4,7 +4,10 @@ import { useCallback, useEffect, useState } from "react";
 import { Share2 } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button-variants";
-import { pushRecentlyViewed, type StoredGameRef } from "@/lib/game-client-storage";
+import {
+  pushRecentlyViewed,
+  type StoredGameRef,
+} from "@/lib/game-client-storage";
 import { cn } from "@/lib/utils";
 
 export type GameHeroActionsProps = {

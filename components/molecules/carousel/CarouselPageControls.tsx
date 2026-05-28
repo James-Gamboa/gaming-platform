@@ -213,7 +213,7 @@ const CarouselDotButton = ({
       aria-label={dotLabel}
       aria-current={isActive ? true : undefined}
       tabIndex={isActive ? 0 : -1}
-      className="flex shrink-0 touch-manipulation items-center justify-center rounded-full transition-[transform,opacity] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]"
+      className="flex shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-full transition-[transform,opacity] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]"
       style={{ width: slotPx, height: slotPx }}
       onClick={() => onDotActivate(dotIndex)}
       onKeyDown={(event) => {

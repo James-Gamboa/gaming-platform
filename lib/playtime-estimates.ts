@@ -53,10 +53,7 @@ export const buildPlaytimeEstimates = (
   };
 };
 
-export const formatPlaytimeHours = (
-  hours: number,
-  locale: Locale,
-): string => {
+export const formatPlaytimeHours = (hours: number, locale: Locale): string => {
   if (hours <= 0) {
     return "—";
   }
@@ -85,9 +82,7 @@ export const matchesPlaytimeBand = (
   return hours > 35;
 };
 
-export const playtimeBandFromHours = (
-  hours: number,
-): PlaytimeBand | null => {
+export const playtimeBandFromHours = (hours: number): PlaytimeBand | null => {
   if (hours <= 0) {
     return null;
   }

@@ -45,10 +45,7 @@ const PlaytimeChipRow = ({
   compact?: boolean;
 }) => (
   <ul
-    className={cn(
-      "flex flex-wrap gap-1.5",
-      compact ? "gap-1" : "gap-1.5",
-    )}
+    className={cn("flex flex-wrap gap-1.5", compact ? "gap-1" : "gap-1.5")}
     aria-label={copy.playtimeMain}
   >
     {chips.map((chip) => (
@@ -255,9 +252,7 @@ export const GameCardMetrics = ({
             <dt className="font-medium text-[var(--color-text-muted)]">
               {copy.community}
             </dt>
-            <dd className="font-semibold tabular-nums">
-              {userRating ?? "—"}
-            </dd>
+            <dd className="font-semibold tabular-nums">{userRating ?? "—"}</dd>
           </>
         )}
       </div>

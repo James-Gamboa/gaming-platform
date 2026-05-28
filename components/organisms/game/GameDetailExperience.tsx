@@ -21,7 +21,10 @@ import { readRecentlyViewed } from "@/lib/game-client-storage";
 import type { GameDetailExperienceProps } from "@/lib/game-detail-props";
 import { formatCompactNumber } from "@/lib/game-format";
 import type { GameOverviewSectionLang } from "@/lib/game-text";
-import { pickGameCoverArt, upgradeRawgImageUrl } from "@/lib/rawg/rawg-image-url";
+import {
+  pickGameCoverArt,
+  upgradeRawgImageUrl,
+} from "@/lib/rawg/rawg-image-url";
 import { cn } from "@/lib/utils";
 import type { RawgGameResult } from "@/types/rawg";
 
@@ -222,7 +225,7 @@ export const GameDetailExperience = ({
                   <button
                     type="button"
                     onClick={() => handleOpenLightbox(index)}
-                    className="group relative block w-full overflow-hidden rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]"
+                    className="group relative block w-full cursor-pointer overflow-hidden rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]"
                   >
                     <GameCoverImage
                       src={src}

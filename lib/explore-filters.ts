@@ -38,9 +38,7 @@ export const getDefaultSortForDesk = (desk: ExploreDesk): ExploreSortKey => {
 };
 
 /** Sort tabs surfaced per desk — first item is the desk default. */
-export const getSortOptionsForDesk = (
-  desk: ExploreDesk,
-): ExploreSortKey[] => {
+export const getSortOptionsForDesk = (desk: ExploreDesk): ExploreSortKey[] => {
   if (desk === "new-releases") {
     return ["released", "trending", "rating", "metacritic"];
   }

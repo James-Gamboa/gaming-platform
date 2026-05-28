@@ -11,6 +11,39 @@
       "languageSwitcherNav": "Language switcher",
       "languageCurrent": "Current language",
       "languageSwitchTo": "Switch language to"
+    },
+    "search": {
+      "placeholder": "Search games, genres, studios, series…",
+      "placeholderShort": "Search catalog…",
+      "openSearch": "Open search",
+      "closeSearch": "Close search",
+      "loading": "Searching the catalog…",
+      "empty": "No matches yet",
+      "emptyHint": "Try a title, genre, developer, or franchise name.",
+      "error": "Search is unavailable — connect RAWG in your environment.",
+      "shortcutHint": "⌘K",
+      "viewAll": "View all results in Explore",
+      "gamesCountTemplate": "{count} games",
+      "matchLabels": {
+        "game": "Game",
+        "genre": "Genre",
+        "developer": "Developer",
+        "franchise": "Series"
+      },
+      "a11y": {
+        "combobox": "Search games and discovery",
+        "results": "Search suggestions",
+        "clear": "Clear search"
+      }
+    },
+    "searchPage": {
+      "title": "Search the catalog",
+      "subtitle": "Partial matches, franchises, genres, and studios — ranked as you type.",
+      "resultsHeading": "Results",
+      "meta": {
+        "title": "Search",
+        "description": "Search games, genres, developers, and series across the JamesXP catalog."
+      }
     }
   },
   "home": {

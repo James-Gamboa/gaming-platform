@@ -12,6 +12,7 @@ import {
 } from "@/lib/explore-filters";
 import type { ExploreDesk } from "@/lib/explore-desk";
 import type { Locale } from "@/lang/locales";
+import { interactiveChipClassName } from "@/lib/styles/interactive";
 import { cn } from "@/lib/utils";
 
 export type ExploreSortChipsProps = {
@@ -71,7 +72,8 @@ export const ExploreSortChips = ({
               })
             }
             className={cn(
-              "rounded-[var(--radius-pill)] border px-3.5 py-1.5 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]",
+              interactiveChipClassName,
+              "rounded-[var(--radius-pill)] border px-3.5 py-1.5 text-sm font-medium",
               active
                 ? "border-[var(--color-brand-primary)] bg-[var(--color-brand-primary)] text-[var(--color-text-inverse)] shadow-[var(--shadow-glow-brand)]"
                 : "border-[var(--color-border)]/35 bg-black/25 text-[var(--color-text-primary)]/88 hover:border-[var(--color-brand-primary)]/50",

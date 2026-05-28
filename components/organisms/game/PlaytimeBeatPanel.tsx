@@ -1,13 +1,7 @@
 "use client";
 
 import type { JSX } from "react";
-import {
-  Bar,
-  BarChart,
-  Cell,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { Bar, BarChart, Cell, XAxis, YAxis } from "recharts";
 
 import {
   ChartContainer,
@@ -47,7 +41,11 @@ export type PlaytimeBeatPanelProps = {
   className?: string;
 };
 
-type PlaytimeEstimateBucketKey = "main" | "extras" | "completionist" | "average";
+type PlaytimeEstimateBucketKey =
+  | "main"
+  | "extras"
+  | "completionist"
+  | "average";
 
 const labelForBucket = (
   key: PlaytimeEstimateBucketKey,

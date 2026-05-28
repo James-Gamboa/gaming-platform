@@ -70,6 +70,7 @@ export const HomeHeader = ({
               currentLanguagePrefix: common.a11y.languageCurrent,
               switchLanguagePrefix: common.a11y.languageSwitchTo,
             }}
+            search={common.search}
           />
         </div>
       </HomeStage>

@@ -19,7 +19,7 @@ import type { RawgMovieItem } from "@/types/rawg-game-detail";
 const TRAILER_TAB = "trailers";
 
 const heroBreadcrumbLinkClassName =
-  "text-[var(--color-text-primary)]/92 underline-offset-[0.2em] hover:text-[var(--color-text-accent)] hover:underline hover:decoration-[var(--color-text-accent)] focus-visible:rounded-sm focus-visible:text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text-primary)]";
+  "cursor-pointer text-[var(--color-text-primary)]/92 underline-offset-[0.2em] hover:text-[var(--color-text-accent)] hover:underline hover:decoration-[var(--color-text-accent)] focus-visible:rounded-sm focus-visible:text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text-primary)]";
 
 export type GameDetailHeroProps = Pick<
   GameDetailExperienceProps,

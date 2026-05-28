@@ -27,7 +27,11 @@ const toPlaytimeChips = (
 ): GameCardPlaytimeChip[] =>
   buckets
     .filter(
-      (bucket): bucket is PlaytimeEstimateBucket & { key: GameCardPlaytimeChip["key"] } =>
+      (
+        bucket,
+      ): bucket is PlaytimeEstimateBucket & {
+        key: GameCardPlaytimeChip["key"];
+      } =>
         bucket.key === "main" ||
         bucket.key === "extras" ||
         bucket.key === "completionist",

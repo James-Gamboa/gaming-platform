@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { GameCoverImage } from "@/components/atoms/game/GameCoverImage";
+import { interactiveCardLinkClassName } from "@/lib/styles/interactive";
 import { cn } from "@/lib/utils";
 
 export type HomeTrendingCardProps = {
@@ -23,7 +24,8 @@ export const HomeTrendingCard = ({
       href={href}
       aria-label={title}
       className={cn(
-        "group flex w-full flex-col gap-3 transition-transform duration-300 will-change-transform hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]",
+        "group flex w-full flex-col gap-3",
+        interactiveCardLinkClassName,
         className,
       )}
     >

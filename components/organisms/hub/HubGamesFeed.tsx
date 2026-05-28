@@ -34,17 +34,17 @@ export const HubGamesFeed = async ({
 
   if (!hasRawgCredentials()) {
     return wrapStage(
-        <div
-          role="status"
-          className="rounded-2xl border border-[var(--color-border)]/40 bg-[var(--color-surface-elevated)]/50 p-8 text-center"
-        >
-          <p className="text-lg font-semibold text-[var(--color-text-primary)]">
-            {common.missingKeyTitle}
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-primary)]/80">
-            {common.missingKeyBody}
-          </p>
-        </div>,
+      <div
+        role="status"
+        className="rounded-2xl border border-[var(--color-border)]/40 bg-[var(--color-surface-elevated)]/50 p-8 text-center"
+      >
+        <p className="text-lg font-semibold text-[var(--color-text-primary)]">
+          {common.missingKeyTitle}
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-primary)]/80">
+          {common.missingKeyBody}
+        </p>
+      </div>,
     );
   }
 
@@ -52,17 +52,17 @@ export const HubGamesFeed = async ({
 
   if (slides === null) {
     return wrapStage(
-        <div
-          role="alert"
-          className="rounded-2xl border border-[var(--color-border)]/40 bg-[var(--color-surface-elevated)]/50 p-8 text-center"
-        >
-          <p className="text-lg font-semibold text-[var(--color-text-primary)]">
-            {common.errorTitle}
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-primary)]/80">
-            {common.errorBody}
-          </p>
-        </div>,
+      <div
+        role="alert"
+        className="rounded-2xl border border-[var(--color-border)]/40 bg-[var(--color-surface-elevated)]/50 p-8 text-center"
+      >
+        <p className="text-lg font-semibold text-[var(--color-text-primary)]">
+          {common.errorTitle}
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-primary)]/80">
+          {common.errorBody}
+        </p>
+      </div>,
     );
   }
 
@@ -70,52 +70,52 @@ export const HubGamesFeed = async ({
 
   if (firstSlide.length === 0) {
     return wrapStage(
-        <div className="space-y-4">
-          <header>
-            <h2 className="font-[family-name:var(--font-family-display)] text-2xl font-bold tracking-tight text-[var(--color-text-primary)] sm:text-3xl">
-              {hub.feedTitle}
-            </h2>
-          </header>
-          <div
-            role="status"
-            className="rounded-2xl border border-[var(--color-border)]/40 bg-[var(--color-surface-elevated)]/50 p-8 text-center"
-          >
-            <p className="text-lg font-semibold text-[var(--color-text-primary)]">
-              {common.emptyTitle}
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-primary)]/80">
-              {common.emptyBody}
-            </p>
-          </div>
-        </div>,
+      <div className="space-y-4">
+        <header>
+          <h2 className="font-[family-name:var(--font-family-display)] text-2xl font-bold tracking-tight text-[var(--color-text-primary)] sm:text-3xl">
+            {hub.feedTitle}
+          </h2>
+        </header>
+        <div
+          role="status"
+          className="rounded-2xl border border-[var(--color-border)]/40 bg-[var(--color-surface-elevated)]/50 p-8 text-center"
+        >
+          <p className="text-lg font-semibold text-[var(--color-text-primary)]">
+            {common.emptyTitle}
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-primary)]/80">
+            {common.emptyBody}
+          </p>
+        </div>
+      </div>,
     );
   }
 
   return wrapStage(
     <ScrollReveal y={34} duration={0.85}>
       <HubGamesDeskFeedSection
-          feedTitle={hub.feedTitle}
-          locale={locale}
-          slides={slides}
-          cardLabels={{
-            viewGame: common.viewGame,
-            userRating: common.userRating,
-            metacritic: common.metacritic,
-            playtimeMain: common.playtimeMain,
-            playtimeExtras: common.playtimeExtras,
-            playtimeCompletionist: common.playtimeCompletionist,
-            community: common.community,
-            released: common.released,
-          }}
-          labels={{
-            gameListAria: common.a11y.gameList,
-            prev: common.carouselPrev,
-            next: common.carouselNext,
-            dotsGroup: common.carouselDotsGroup,
-            goToSlide: common.carouselGoToSlide,
-            numeric: common.carouselNumeric,
-          }}
-        />
+        feedTitle={hub.feedTitle}
+        locale={locale}
+        slides={slides}
+        cardLabels={{
+          viewGame: common.viewGame,
+          userRating: common.userRating,
+          metacritic: common.metacritic,
+          playtimeMain: common.playtimeMain,
+          playtimeExtras: common.playtimeExtras,
+          playtimeCompletionist: common.playtimeCompletionist,
+          community: common.community,
+          released: common.released,
+        }}
+        labels={{
+          gameListAria: common.a11y.gameList,
+          prev: common.carouselPrev,
+          next: common.carouselNext,
+          dotsGroup: common.carouselDotsGroup,
+          goToSlide: common.carouselGoToSlide,
+          numeric: common.carouselNumeric,
+        }}
+      />
     </ScrollReveal>,
   );
 };

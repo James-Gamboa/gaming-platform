@@ -2,6 +2,7 @@ import {
   catalogAdultFilterDisabled,
   filterNonAdultCatalogGames,
 } from "@/lib/rawg/catalog-content-policy";
+import { toRawgSearchParam } from "@/lib/search/normalize-search-query";
 import type {
   RawgGamesListResponse,
   RawgGenresListResponse,
@@ -66,7 +67,7 @@ export const fetchRawgGames = async (
     url.searchParams.set("metacritic", query.metacritic);
   }
   if (query.search && query.search.trim().length > 0) {
-    url.searchParams.set("search", query.search.trim());
+    url.searchParams.set("search", toRawgSearchParam(query.search));
   }
   if (query.excludeAdditions) {
     url.searchParams.set("exclude_additions", "true");

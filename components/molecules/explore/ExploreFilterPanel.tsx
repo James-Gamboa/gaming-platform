@@ -13,6 +13,7 @@ import {
 } from "@/lib/explore-filters";
 import type { ExploreDesk } from "@/lib/explore-desk";
 import type { PlaytimeBand } from "@/lib/playtime-estimates";
+import { interactiveChipClassName } from "@/lib/styles/interactive";
 import { cn } from "@/lib/utils";
 
 export type ExploreFilterPanelCopy = {
@@ -111,9 +112,7 @@ export const ExploreFilterPanel = ({
               event.preventDefault();
               const fd = new FormData(event.currentTarget);
               const q = String(fd.get("q") ?? "").trim();
-              navigate(
-                updateFilters(filters, { search: q || undefined }),
-              );
+              navigate(updateFilters(filters, { search: q || undefined }));
             }}
           >
             <Input
@@ -148,7 +147,8 @@ export const ExploreFilterPanel = ({
                     )
                   }
                   className={cn(
-                    "rounded-[var(--radius-pill)] border px-3 py-1.5 text-xs font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-data-accent)]",
+                    interactiveChipClassName,
+                    "rounded-[var(--radius-pill)] border px-3 py-1.5 text-xs font-medium focus-visible:outline-[var(--color-data-accent)]",
                     active
                       ? "border-[var(--color-data-accent)] bg-[var(--color-data-accent)]/12 text-[var(--color-data-accent)]"
                       : "border-[var(--color-border)]/40 text-[var(--color-text-primary)]/85 hover:border-[var(--color-data-accent)]/40",

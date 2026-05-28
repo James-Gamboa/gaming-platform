@@ -35,6 +35,37 @@
   * {
     @apply border-border outline-ring/50;
   }
+
+  /* Consistent pointer affordance for interactive controls */
+  a:any-link,
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="menuitem"]:not([aria-disabled="true"]),
+  [role="option"]:not([aria-disabled="true"]),
+  [role="link"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]),
+  [role="checkbox"]:not([aria-disabled="true"]),
+  [role="radio"]:not([aria-disabled="true"]),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [data-slot="button"],
+  [data-interactive="true"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"]:not([role="presentation"]) {
+    cursor: not-allowed;
+  }
+
+  input:not([type="button"]):not([type="submit"]):not([type="reset"]):not(
+      [type="checkbox"]
+    ):not([type="radio"]):not([type="file"]),
+  textarea {
+    cursor: text;
+  }
 }
 
 @theme inline {
@@ -147,4 +178,14 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* Navbar search — hide native type=search clear controls (single custom clear). */
+.platform-search-input::-webkit-search-decoration,
+.platform-search-input::-webkit-search-cancel-button,
+.platform-search-input::-webkit-search-results-button,
+.platform-search-input::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
 }

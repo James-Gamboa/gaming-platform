@@ -11,6 +11,39 @@
       "languageSwitcherNav": "Selector de idioma",
       "languageCurrent": "Idioma actual",
       "languageSwitchTo": "Cambiar idioma a"
+    },
+    "search": {
+      "placeholder": "Buscar juegos, géneros, estudios, sagas…",
+      "placeholderShort": "Buscar en el catálogo…",
+      "openSearch": "Abrir búsqueda",
+      "closeSearch": "Cerrar búsqueda",
+      "loading": "Buscando en el catálogo…",
+      "empty": "Sin coincidencias",
+      "emptyHint": "Prueba un título, género, desarrolladora o saga.",
+      "error": "Búsqueda no disponible — conecta RAWG en tu entorno.",
+      "shortcutHint": "Ctrl K",
+      "viewAll": "Ver todos los resultados en Explorar",
+      "gamesCountTemplate": "{count} juegos",
+      "matchLabels": {
+        "game": "Juego",
+        "genre": "Género",
+        "developer": "Desarrolladora",
+        "franchise": "Saga"
+      },
+      "a11y": {
+        "combobox": "Buscar juegos y descubrimiento",
+        "results": "Sugerencias de búsqueda",
+        "clear": "Borrar búsqueda"
+      }
+    },
+    "searchPage": {
+      "title": "Buscar en el catálogo",
+      "subtitle": "Coincidencias parciales, sagas, géneros y estudios — ordenados mientras escribes.",
+      "resultsHeading": "Resultados",
+      "meta": {
+        "title": "Búsqueda",
+        "description": "Busca juegos, géneros, desarrolladoras y sagas en el catálogo JamesXP."
+      }
     }
   },
   "seo": {

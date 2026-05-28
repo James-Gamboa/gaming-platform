@@ -1,11 +1,15 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { ChevronDown, Menu } from "lucide-react";
 
 import { LanguageSwitcher } from "@/components/molecules/LanguageSwitcher";
+import {
+  PlatformSearch,
+  type PlatformSearchLabels,
+} from "@/components/molecules/search/PlatformSearch";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Popover,
@@ -55,6 +59,7 @@ export type SiteHeaderNavProps = {
     currentLanguagePrefix: string;
     switchLanguagePrefix: string;
   };
+  search?: PlatformSearchLabels;
   className?: string;
 };
 
@@ -70,6 +75,7 @@ export const SiteHeaderNav = ({
   contactLabel,
   a11y,
   language,
+  search,
   className,
   extraNavBlock,
 }: SiteHeaderNavProps) => {
@@ -140,7 +146,7 @@ export const SiteHeaderNav = ({
       <Link
         href={`/${locale}`}
         aria-label={a11y.brandLink}
-        className="flex min-w-0 items-center gap-2.5 text-[var(--color-text-primary)] transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]"
+        className="flex min-w-0 shrink-0 items-center gap-2.5 text-[var(--color-text-primary)] transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]"
       >
         {brandMark ? (
           <span className="flex shrink-0 items-center">{brandMark}</span>
@@ -150,7 +156,19 @@ export const SiteHeaderNav = ({
         </span>
       </Link>
 
-      <div className="hidden min-w-0 items-center gap-6 xl:gap-8 2xl:gap-10 lg:flex">
+      {search ? (
+        <div className="flex min-w-0 flex-1 items-center justify-end px-1 sm:px-2 lg:justify-center lg:px-4">
+          <Suspense fallback={null}>
+            <PlatformSearch
+              locale={locale}
+              labels={search}
+              className="w-full max-w-md xl:max-w-xl 2xl:max-w-2xl"
+            />
+          </Suspense>
+        </div>
+      ) : null}
+
+      <div className="hidden min-w-0 shrink-0 items-center gap-6 xl:gap-8 2xl:gap-10 lg:flex">
         <nav
           aria-label={a11y.primaryNav}
           className="flex min-w-0 items-center gap-4 xl:gap-6 2xl:gap-8"
