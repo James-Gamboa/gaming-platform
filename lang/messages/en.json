@@ -46,10 +46,10 @@
       "title": "The player’s wire — reviews, leaks-adjacent truth, and charts that refresh while you scroll",
       "description": "JamesXP is a solo-run gaming newsroom built for speed: Steam headlines, RAWG catalog pulses, and a layout that feels closer to IGN than a pitch deck.",
       "ctaPrimary": "Open the news desk",
-      "ctaSecondary": "Discover desks",
+      "ctaSecondary": "Browse new releases",
       "a11y": {
         "ctaPrimary": "Open the JamesXP news desk",
-        "ctaSecondary": "Open discover RAWG desks",
+        "ctaSecondary": "Go to the new releases section on the homepage",
         "heroBackdrop": "Atmospheric gaming arena photography",
         "livePicks": "Live picks from RAWG"
       }
@@ -138,11 +138,11 @@
       }
     },
     "gamingNews": {
-      "title": "Latest headlines",
-      "subtitle": "Steam patch notes and studio wires merged into one scan-friendly column.",
+      "title": "Latest news",
+      "subtitle": "Steam patches, announcements, and updates at a glance.",
       "readMore": "Read article",
       "emptyTitle": "Feed is quiet",
-      "emptyBody": "We could not reach the Steam news endpoints. Retry shortly or jump to the news hub for more sources.",
+      "emptyBody": "We could not load the news feed. Try again shortly or visit the news hub.",
       "a11y": {
         "section": "Gaming news",
         "list": "News articles",

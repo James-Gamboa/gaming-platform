@@ -11,7 +11,7 @@ Every page reads this file before visual changes. Extend here; do not reinvent p
 
 | Surface | Macrostructure | Variation |
 |---------|----------------|-----------|
-| Home | **Stat-led + long-document hybrid** | Marquee hero → news rail → trending index → featured diptych → editorial statement → releases workbench |
+| Home | **Stat-led + long-document hybrid** | Marquee hero → new releases workbench → trending index → featured diptych → news footer rail |
 | Explore | **Catalogue / discovery hub** | Desk masthead → filter sidebar + adaptive feed grid (no repeated card-only rows) |
 | News | **Long-document editorial** | Featured headline hero → category index → dense article grid + RAWG rail |
 | Game detail | **Specimen + workbench** | Cinematic hero → score strip → HLTB duration panel → sticky facts + tabbed experience |

@@ -15,7 +15,7 @@ import { MagneticNudge } from "@/components/motion/magnetic-nudge";
 import { useMotionSettings } from "@/components/motion/motion-context";
 import { BRAND_MEDIA } from "@/constants/brand-media";
 import { buildGamePath } from "@/lib/game-paths";
-import { buildExplorePath, buildNewsPath } from "@/lib/home-nav";
+import { buildNewsPath } from "@/lib/home-nav";
 import { ensureGsapPlugins } from "@/lib/motion/register-gsap";
 import type { Locale } from "@/lang/locales";
 import { cn } from "@/lib/utils";
@@ -216,7 +216,7 @@ export const HomeHeroInteractive = ({
               </MagneticNudge>
               <MagneticNudge strength={6}>
                 <Link
-                  href={buildExplorePath(locale, "trends")}
+                  href={`/${locale}#new-releases`}
                   aria-label={copy.a11y.ctaSecondary}
                   className="motion-magnetic-target inline-flex min-h-12 min-w-[180px] items-center justify-center rounded-full border border-[var(--color-border)]/60 bg-[var(--color-surface-glass)]/80 px-7 text-sm font-semibold text-[var(--color-text-primary)] backdrop-blur-sm transition-colors hover:border-[var(--color-brand-primary)]/50 hover:text-[var(--color-text-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)] sm:text-base"
                 >

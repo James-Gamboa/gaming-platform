@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 
 import { JamesXpMark } from "@/components/atoms/svg/JamesXpMark";
-import { HomeDiscoveryRail } from "@/components/organisms/home/HomeDiscoveryRail";
 import { HomeFeaturedPortal } from "@/components/organisms/home/HomeFeaturedPortal";
 import { HomeFooter } from "@/components/organisms/home/HomeFooter";
 import { HomeGamingNewsPortal } from "@/components/organisms/home/HomeGamingNewsPortal";
@@ -13,7 +12,6 @@ import { HomeNewsSectionSkeleton } from "@/components/organisms/home/HomeNewsSec
 import { HomeTrendingPortal } from "@/components/organisms/home/HomeTrendingPortal";
 import { HomeTrendingSectionSkeleton } from "@/components/organisms/home/HomeTrendingSectionSkeleton";
 import type { getMessages } from "@/lang/getMessages";
-import { EXPLORE_DESK_VALUES, type ExploreDesk } from "@/lib/explore-desk";
 import type { NewReleasesFilterValue } from "@/lib/rawg/new-releases-filters";
 import type { Locale } from "@/lang/locales";
 
@@ -42,10 +40,17 @@ export const HomePageTemplate = ({
         </Suspense>
         <Suspense
           fallback={
-            <HomeNewsSectionSkeleton ariaLabel={home.gamingNews.a11y.loading} />
+            <HomeNewReleasesSectionSkeleton
+              ariaLabel={home.newReleases.a11y.loading}
+            />
           }
         >
-          <HomeGamingNewsPortal locale={locale} messages={messages} />
+          <HomeNewReleasesPortal
+            locale={locale}
+            messages={messages}
+            filter={releasesFilter}
+            genreId={releasesGenreId}
+          />
         </Suspense>
         <Suspense
           fallback={
@@ -59,29 +64,12 @@ export const HomePageTemplate = ({
         <Suspense fallback={null}>
           <HomeFeaturedPortal messages={messages} />
         </Suspense>
-        <HomeDiscoveryRail
-          locale={locale}
-          title={home.discoveryRail.title}
-          deskLabels={Object.fromEntries(
-            EXPLORE_DESK_VALUES.map((desk: ExploreDesk) => [
-              desk,
-              messages.explore.desks[desk].label,
-            ]),
-          ) as Record<ExploreDesk, string>}
-        />
         <Suspense
           fallback={
-            <HomeNewReleasesSectionSkeleton
-              ariaLabel={home.newReleases.a11y.loading}
-            />
+            <HomeNewsSectionSkeleton ariaLabel={home.gamingNews.a11y.loading} />
           }
         >
-          <HomeNewReleasesPortal
-            locale={locale}
-            messages={messages}
-            filter={releasesFilter}
-            genreId={releasesGenreId}
-          />
+          <HomeGamingNewsPortal locale={locale} messages={messages} />
         </Suspense>
       </main>
       <HomeFooter

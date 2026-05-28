@@ -58,10 +58,10 @@
       "title": "El cable del jugador — análisis, verdad sin humo y gráficos que se refrescan mientras lees",
       "description": "JamesXP es un newsroom en solitario pensado para velocidad: titulares Steam, latidos del catálogo RAWG y un layout que se siente más IGN que un deck comercial.",
       "ctaPrimary": "Abrir la sala de noticias",
-      "ctaSecondary": "Escritorios Descubrir",
+      "ctaSecondary": "Ver nuevos lanzamientos",
       "a11y": {
         "ctaPrimary": "Abrir la sala de noticias de JamesXP",
-        "ctaSecondary": "Abrir escritorios RAWG Descubrir",
+        "ctaSecondary": "Ir a la sección de nuevos lanzamientos en el inicio",
         "heroBackdrop": "Fotografía atmosférica de arena gaming",
         "livePicks": "Selección en vivo desde RAWG"
       }
@@ -150,11 +150,11 @@
       }
     },
     "gamingNews": {
-      "title": "Últimos titulares",
-      "subtitle": "Notas de parche Steam y cables de estudio fusionados en una columna fácil de escanear.",
+      "title": "Últimas noticias",
+      "subtitle": "Parches, anuncios y novedades de Steam, en un vistazo.",
       "readMore": "Leer artículo",
       "emptyTitle": "El feed está en silencio",
-      "emptyBody": "No pudimos alcanzar los endpoints de noticias Steam. Reintenta en unos minutos o ve al hub de noticias.",
+      "emptyBody": "No pudimos cargar las noticias. Reintenta en unos minutos o visita la sala de noticias.",
       "a11y": {
         "section": "Noticias gaming",
         "list": "Artículos de noticias",

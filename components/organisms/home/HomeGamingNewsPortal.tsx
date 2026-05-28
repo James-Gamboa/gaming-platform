@@ -27,6 +27,7 @@ export const HomeGamingNewsPortal = async ({
       locale={locale}
       articles={articles}
       copy={messages.home.gamingNews}
+      tone="footer"
     />
   );
 };

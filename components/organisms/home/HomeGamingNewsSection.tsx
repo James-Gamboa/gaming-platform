@@ -20,10 +20,13 @@ export type HomeGamingNewsSectionCopy = {
   };
 };
 
+export type HomeGamingNewsSectionTone = "default" | "footer";
+
 export type HomeGamingNewsSectionProps = {
   locale: Locale;
   articles: GamingNewsArticle[];
   copy: HomeGamingNewsSectionCopy;
+  tone?: HomeGamingNewsSectionTone;
   className?: string;
 };
 
@@ -42,23 +45,48 @@ export const HomeGamingNewsSection = ({
   locale,
   articles,
   copy,
+  tone = "default",
   className,
 }: HomeGamingNewsSectionProps) => {
+  const isFooterTone = tone === "footer";
+
   return (
     <section
       id="news"
       aria-label={copy.a11y.section}
       className={cn(
-        "w-full border-y border-[var(--color-border)]/25 bg-[var(--color-background-surface)]/80 py-16 sm:py-20 lg:py-24",
+        "w-full bg-[var(--color-background-surface)]/80",
+        isFooterTone
+          ? "border-t border-[var(--color-border)]/20 py-12 sm:py-14 lg:py-16"
+          : "border-y border-[var(--color-border)]/25 py-16 sm:py-20 lg:py-24",
         className,
       )}
     >
       <div className={homeStageClassName}>
-        <div className="mb-10 max-w-[51.625rem] space-y-2">
-          <h2 className="font-[family-name:var(--font-family-alt)] text-[1.75rem] font-bold leading-tight text-[var(--color-text-primary)] sm:text-[1.9375rem]">
+        <div
+          className={cn(
+            "max-w-[51.625rem] space-y-2",
+            isFooterTone ? "mb-8" : "mb-10",
+          )}
+        >
+          <h2
+            className={cn(
+              "font-[family-name:var(--font-family-alt)] font-bold leading-tight text-[var(--color-text-primary)]",
+              isFooterTone
+                ? "text-xl sm:text-2xl"
+                : "text-[1.75rem] sm:text-[1.9375rem]",
+            )}
+          >
             {copy.title}
           </h2>
-          <p className="text-base leading-relaxed text-[var(--color-text-primary)]/90">
+          <p
+            className={cn(
+              "leading-relaxed",
+              isFooterTone
+                ? "text-sm text-[var(--color-text-muted)]"
+                : "text-base text-[var(--color-text-primary)]/90",
+            )}
+          >
             {copy.subtitle}
           </p>
         </div>
@@ -79,7 +107,14 @@ export const HomeGamingNewsSection = ({
           >
             {articles.map((article) => (
               <li key={article.id}>
-                <article className="flex h-full flex-col overflow-hidden rounded-[20px] border border-[var(--color-border)]/40 bg-[var(--color-surface-elevated)]/90 shadow-[var(--shadow-card)] transition-transform duration-200 hover:-translate-y-0.5">
+                <article
+                  className={cn(
+                    "flex h-full flex-col overflow-hidden rounded-[20px] border border-[var(--color-border)]/40 bg-[var(--color-surface-elevated)]/90",
+                    isFooterTone
+                      ? "transition-colors duration-200 hover:border-[var(--color-border)]/55"
+                      : "shadow-[var(--shadow-card)] transition-transform duration-200 hover:-translate-y-0.5",
+                  )}
+                >
                   <MiniImageCarousel
                     images={getArticleImageGalleryUrls(article)}
                     alt={article.title}
