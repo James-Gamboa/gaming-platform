@@ -9,6 +9,7 @@ import {
 } from "@/lang/locales";
 import { JAMES_XP_LOGO_PATH } from "@/constants/brand-logo";
 import { getSiteUrl } from "@/lib/site-url";
+import enMessages from "@/lang/messages/en.json";
 
 import "../styles/globals.css";
 import { Geist } from "next/font/google";
@@ -23,8 +24,7 @@ export const metadata: Metadata = {
     default: "Home",
     template: "%s | JamesXP",
   },
-  description:
-    "JamesXP is James’ independent gaming news desk — headlines, RAWG charts, and esports energy.",
+  description: enMessages.home.meta.description,
   applicationName: "JamesXP",
   icons: {
     icon: [

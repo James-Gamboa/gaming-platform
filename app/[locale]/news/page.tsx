@@ -68,8 +68,8 @@ export const generateMetadata = async ({
   return buildRouteMetadata({
     locale,
     path: `/${locale}/news`,
-    title: messages.seo.pages.news.title,
-    description: messages.seo.pages.news.description,
+    title: messages.news.meta.title,
+    description: messages.news.meta.description,
   });
 };
 

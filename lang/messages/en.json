@@ -13,18 +13,6 @@
       "languageSwitchTo": "Switch language to"
     }
   },
-  "seo": {
-    "pages": {
-      "home": {
-        "title": "Home",
-        "description": "JamesXP — independent gaming news, Steam wires, RAWG charts, and esports energy."
-      },
-      "news": {
-        "title": "News",
-        "description": "Steam patch wires, RAWG rails, and a modern news desk layout."
-      }
-    }
-  },
   "home": {
     "meta": {
       "title": "JamesXP — Gaming news, trends & releases",

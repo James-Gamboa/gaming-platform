@@ -27,8 +27,8 @@ export const generateMetadata = async ({
   return buildRouteMetadata({
     locale,
     path: `/${locale}`,
-    title: messages.seo.pages.home.title,
-    description: messages.seo.pages.home.description,
+    title: messages.home.meta.title,
+    description: messages.home.meta.description,
   });
 };
 
