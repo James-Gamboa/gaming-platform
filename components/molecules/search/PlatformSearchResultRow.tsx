@@ -1,8 +1,8 @@
 "use client";
 
 import { Building2, Gamepad2, Layers, Tag } from "lucide-react";
-import Image from "next/image";
 
+import { GameCoverImage } from "@/components/atoms/game/GameCoverImage";
 import { cn } from "@/lib/utils";
 import type { PlatformSearchResult } from "@/types/platform-search";
 
@@ -58,12 +58,11 @@ export const PlatformSearchResultRow = ({
     >
       <div className="relative size-14 shrink-0 overflow-hidden rounded-[10px] bg-[var(--color-surface-elevated)] ring-1 ring-white/10">
         {result.imageUrl ? (
-          <Image
+          <GameCoverImage
             src={result.imageUrl}
             alt=""
             fill
             sizes="56px"
-            className="object-cover"
           />
         ) : (
           <span className="flex size-full items-center justify-center bg-[var(--gradient-section-atmosphere)]">

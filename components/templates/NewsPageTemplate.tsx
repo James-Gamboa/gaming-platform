@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 
+import { GameCoverImage } from "@/components/atoms/game/GameCoverImage";
 import { JamesXpMark } from "@/components/atoms/svg/JamesXpMark";
 import { HomeStage } from "@/components/atoms/home/HomeStage";
 import { MiniImageCarousel } from "@/components/molecules/media/MiniImageCarousel";
@@ -250,11 +250,11 @@ export const NewsPageTemplate = ({
                   rel="noopener noreferrer"
                   className="group relative h-44 w-36 shrink-0 overflow-hidden rounded-[16px] border border-[var(--color-border)]/40 shadow-[var(--shadow-card)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]"
                 >
-                  <Image
+                  <GameCoverImage
                     src={game.coverSrc}
                     alt={game.title}
                     fill
-                    className="object-cover transition-transform group-hover:scale-105"
+                    className="transition-transform group-hover:scale-105"
                     sizes="144px"
                   />
                   <div

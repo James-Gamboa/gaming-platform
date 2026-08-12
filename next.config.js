@@ -26,10 +26,21 @@ const nextConfig = {
     qualities: [75, 90, 92],
     deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920, 2048],
     imageSizes: [128, 256, 384, 512, 640, 750, 828, 1080, 1200, 1440],
+    minimumCacheTTL: 60 * 60 * 24,
     remotePatterns: [
       {
         protocol: "https",
         hostname: "images.igdb.com",
+        pathname: "/igdb/image/upload/**",
+      },
+      {
+        protocol: "https",
+        hostname: "img.youtube.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "i.ytimg.com",
         pathname: "/**",
       },
       {
