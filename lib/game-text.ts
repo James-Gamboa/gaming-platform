@@ -58,7 +58,7 @@ export type GameOverviewSection = {
 };
 
 /**
- * RAWG often concatenates English + "Español" / "Spanish" + Spanish in one blob.
+ * IGDB often concatenates English + "Español" / "Spanish" + Spanish in one blob.
  * Split into labeled sections for readability and accessibility.
  */
 export const buildOverviewSections = (text: string): GameOverviewSection[] => {

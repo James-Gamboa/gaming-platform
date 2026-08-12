@@ -1,11 +1,11 @@
 /**
- * Top games desk pool — RAWG filters anchor on Metacritic (`ordering=-metacritic`, score band).
+ * Top games desk pool — IGDB filters anchor on Metacritic (`ordering=-metacritic`, score band).
  * Final ordering on the hub applies `sortGamesByHybridDiscoveryScore` (Metacritic-dominant blend).
  */
 
 import type { RawgGameResult } from "@/types/rawg";
 
-/** RAWG `metacritic` query: `min,max` Metascore band (inclusive). */
+/** IGDB `metacritic` query: `min,max` Metascore band (inclusive). */
 export const TOP_DESK_METACRITIC_RANGE = "70,100";
 
 /** Keep rows that still carry a numeric Metascore after client filters (defensive). */

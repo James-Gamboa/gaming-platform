@@ -1,4 +1,4 @@
-/** Minimal RAWG game shape used by this app (see https://rawg.io/apidocs). */
+/** Minimal IGDB game shape used by this app (see https://rawg.io/apidocs). */
 export type RawgGenre = {
   id: number;
   name: string;
@@ -29,7 +29,7 @@ export type RawgGameResult = {
   /** Present on many `/games` list responses — used for mature-content filtering */
   tags?: RawgGenre[];
   esrb_rating?: RawgEsrbRatingBrief | null;
-  /** Wishlist/backlog momentum on RAWG — used in hybrid ranking when present */
+  /** Wishlist/backlog momentum on IGDB — used in hybrid ranking when present */
   added?: number;
   /** Community-reported average hours — used for playtime filters */
   playtime?: number;

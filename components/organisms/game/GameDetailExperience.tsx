@@ -21,6 +21,7 @@ import { readRecentlyViewed } from "@/lib/game-client-storage";
 import type { GameDetailExperienceProps } from "@/lib/game-detail-props";
 import { formatCompactNumber } from "@/lib/game-format";
 import type { GameOverviewSectionLang } from "@/lib/game-text";
+import { getYoutubeVideoId } from "@/lib/game-trailer";
 import {
   pickGameCoverArt,
   upgradeRawgImageUrl,
@@ -254,27 +255,40 @@ export const GameDetailExperience = ({
           ) : (
             <Carousel className="w-full" aria-label={copy.a11y.trailerCarousel}>
               <CarouselContent>
-                {bundle.movies.map((movie) => (
-                  <CarouselItem
-                    key={movie.id}
-                    className="basis-full sm:basis-1/2 lg:basis-2/3"
-                  >
-                    <section className="overflow-hidden rounded-2xl border border-[var(--color-border)]/35 bg-black/50">
-                      <video
-                        controls
-                        preload="metadata"
-                        poster={movie.preview}
-                        className="aspect-video w-full bg-black"
-                      >
-                        <source src={movie.data.max} />
-                        <source src={movie.data["480"]} />
-                      </video>
-                      <p className="p-3 text-sm font-medium text-[var(--color-text-primary)]">
-                        {movie.name}
-                      </p>
-                    </section>
-                  </CarouselItem>
-                ))}
+                {bundle.movies.map((movie) => {
+                  const youtubeId = getYoutubeVideoId(movie);
+                  return (
+                    <CarouselItem
+                      key={movie.id}
+                      className="basis-full sm:basis-1/2 lg:basis-2/3"
+                    >
+                      <section className="overflow-hidden rounded-2xl border border-[var(--color-border)]/35 bg-black/50">
+                        {youtubeId ? (
+                          <iframe
+                            title={movie.name}
+                            src={`https://www.youtube.com/embed/${youtubeId}?rel=0`}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowFullScreen
+                            className="aspect-video w-full bg-black"
+                          />
+                        ) : (
+                          <video
+                            controls
+                            preload="metadata"
+                            poster={movie.preview}
+                            className="aspect-video w-full bg-black"
+                          >
+                            <source src={movie.data.max} />
+                            <source src={movie.data["480"]} />
+                          </video>
+                        )}
+                        <p className="p-3 text-sm font-medium text-[var(--color-text-primary)]">
+                          {movie.name}
+                        </p>
+                      </section>
+                    </CarouselItem>
+                  );
+                })}
               </CarouselContent>
               <CarouselPrevious />
               <CarouselNext />

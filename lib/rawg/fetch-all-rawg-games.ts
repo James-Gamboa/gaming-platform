@@ -1,14 +1,13 @@
 import { fetchRawgGames, type RawgGamesQuery } from "@/lib/rawg/rawg-fetch";
 import type { RawgGameResult } from "@/types/rawg";
 
-/** RAWG allows up to 40 results per page on `/games`. */
-const RAWG_GAMES_PAGE_SIZE = 40;
+/** IGDB / catalog page size cap used by list queries. */
+const CATALOG_GAMES_PAGE_SIZE = 40;
 
 /**
- * Safety cap so SSR does not loop unbounded (40 × 15 = 600 titles max per filter).
- * Increase only if product needs deeper catalog paging.
+ * Safety cap so SSR does not loop unbounded (40 × 5 = 200 titles max per filter).
  */
-const MAX_PAGES = 15;
+const MAX_PAGES = 5;
 
 export type FetchAllRawgGamesOptions = {
   maxPages?: number;
@@ -16,13 +15,14 @@ export type FetchAllRawgGamesOptions = {
 };
 
 /**
- * Walks RAWG pagination until `next` is null or {@link MAX_PAGES} is reached.
+ * Walks catalog pagination until a page returns fewer than `pageSize` results
+ * or {@link MAX_PAGES} is reached. Works for IGDB (no `next` URL) and legacy shapes.
  */
 export const fetchAllRawgGames = async (
   query: RawgGamesQuery,
   options?: FetchAllRawgGamesOptions,
 ): Promise<RawgGameResult[]> => {
-  const pageSize = options?.pageSize ?? RAWG_GAMES_PAGE_SIZE;
+  const pageSize = options?.pageSize ?? CATALOG_GAMES_PAGE_SIZE;
   const maxPages = options?.maxPages ?? MAX_PAGES;
   const merged: RawgGameResult[] = [];
 
@@ -39,7 +39,10 @@ export const fetchAllRawgGames = async (
 
     merged.push(...payload.results);
 
-    if (!payload.next) {
+    if (payload.results.length < pageSize) {
+      break;
+    }
+    if (payload.next === null && page === 1 && !payload.count) {
       break;
     }
   }

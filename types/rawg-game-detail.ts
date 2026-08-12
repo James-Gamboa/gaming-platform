@@ -78,6 +78,15 @@ export type RawgGameDetail = {
   additions_count: number;
   parent_platforms: Array<{ platform: RawgNamedEntity }>;
   short_screenshots?: Array<{ id: number; image: string }>;
+  /**
+   * IGDB-hydrated extras used to fill the detail bundle without extra
+   * round-trips (trailers / DLC / similar). Not shown as UI fields directly.
+   */
+  igdbExtras?: {
+    movies: RawgMovieItem[];
+    additions: RawgGameResult[];
+    similar: RawgGameResult[];
+  };
 };
 
 export type RawgScreenshotItem = {

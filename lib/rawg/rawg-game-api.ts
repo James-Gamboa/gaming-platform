@@ -1,51 +1,20 @@
 import "server-only";
 
+import {
+  fetchIgdbGameBySlug,
+  fetchIgdbGameScreenshots,
+} from "@/lib/igdb/igdb-games";
 import { fetchRawgGames } from "@/lib/rawg/rawg-fetch";
 import { upgradeRawgImageUrl } from "@/lib/rawg/rawg-image-url";
 import type {
   GameDetailBundle,
-  RawgAchievementsResponse,
-  RawgAdditionsResponse,
   RawgGameDetail,
   RawgMoviesResponse,
   RawgScreenshotsResponse,
 } from "@/types/rawg-game-detail";
 import type { RawgGameResult } from "@/types/rawg";
 
-const RAWG_BASE = "https://api.rawg.io/api";
-const RAWG_REVALIDATE_SECONDS = 900;
-
-const getRawgApiKey = (): string | undefined => {
-  const key = process.env.RAWG_API_KEY;
-  if (!key || key.trim().length === 0) {
-    return undefined;
-  }
-  return key.trim();
-};
-
-const rawgFetch = async <T>(path: string): Promise<T | null> => {
-  const key = getRawgApiKey();
-  if (!key) {
-    return null;
-  }
-  const url = new URL(`${RAWG_BASE}${path}`);
-  url.searchParams.set("key", key);
-
-  try {
-    const res = await fetch(url.toString(), {
-      next: { revalidate: RAWG_REVALIDATE_SECONDS },
-      headers: { Accept: "application/json" },
-    });
-    if (!res.ok) {
-      return null;
-    }
-    return (await res.json()) as T;
-  } catch {
-    return null;
-  }
-};
-
-/** Resolves a game by RAWG slug or numeric id. */
+/** Resolves a game by slug or numeric id via IGDB. */
 export const fetchRawgGameBySlug = async (
   slug: string,
 ): Promise<RawgGameDetail | null> => {
@@ -53,58 +22,36 @@ export const fetchRawgGameBySlug = async (
   if (!trimmed) {
     return null;
   }
-  return rawgFetch<RawgGameDetail>(`/games/${encodeURIComponent(trimmed)}`);
+  return fetchIgdbGameBySlug(trimmed);
 };
 
 export const fetchRawgGameScreenshots = async (
   gameId: number,
 ): Promise<RawgScreenshotsResponse["results"]> => {
-  const data = await rawgFetch<RawgScreenshotsResponse>(
-    `/games/${gameId}/screenshots`,
-  );
-  return data?.results ?? [];
+  return fetchIgdbGameScreenshots(gameId);
 };
 
+/** Prefer IGDB YouTube videos already hydrated on the detail payload. */
 export const fetchRawgGameMovies = async (
-  gameId: number,
-): Promise<RawgMoviesResponse["results"]> => {
-  const data = await rawgFetch<RawgMoviesResponse>(`/games/${gameId}/movies`);
-  return data?.results ?? [];
-};
+  _gameId: number,
+): Promise<RawgMoviesResponse["results"]> => [];
 
-export const fetchRawgGameAchievements = async (
-  gameId: number,
-): Promise<RawgAchievementsResponse["results"]> => {
-  const data = await rawgFetch<RawgAchievementsResponse>(
-    `/games/${gameId}/achievements`,
-  );
-  return data?.results ?? [];
-};
+export const fetchRawgGameAchievements = async (_gameId: number) => [];
 
 export const fetchRawgGameAdditions = async (
-  gameId: number,
-): Promise<RawgGameResult[]> => {
-  const data = await rawgFetch<RawgAdditionsResponse>(
-    `/games/${gameId}/additions`,
-  );
-  return data?.results ?? [];
-};
+  _gameId: number,
+): Promise<RawgGameResult[]> => [];
 
 export const fetchSimilarRawgGames = async (
   game: RawgGameDetail,
   pageSize = 12,
 ): Promise<RawgGameResult[]> => {
   const genreIds = (game.genres ?? []).map((g) => String(g.id)).join(",");
-  const tagIds = (game.tags ?? [])
-    .slice(0, 2)
-    .map((t) => String(t.id))
-    .join(",");
 
   const list = await fetchRawgGames({
     pageSize,
     ordering: "-rating",
     genres: genreIds || undefined,
-    tags: !genreIds && tagIds ? tagIds : undefined,
     excludeAdditions: true,
     excludeParents: true,
   });
@@ -119,20 +66,29 @@ export const fetchSimilarRawgGames = async (
 export const fetchGameDetailBundle = async (
   game: RawgGameDetail,
 ): Promise<GameDetailBundle> => {
-  const [screenshots, movies, achievements, additions, similar] =
-    await Promise.all([
-      fetchRawgGameScreenshots(game.id),
-      fetchRawgGameMovies(game.id),
-      fetchRawgGameAchievements(game.id),
-      fetchRawgGameAdditions(game.id),
-      fetchSimilarRawgGames(game),
-    ]);
+  const extras = game.igdbExtras;
+  const screenshotsPromise = fetchRawgGameScreenshots(game.id);
+  const similarPromise =
+    extras?.similar && extras.similar.length > 0
+      ? Promise.resolve(extras.similar)
+      : fetchSimilarRawgGames(game);
+
+  const [screenshots, similar] = await Promise.all([
+    screenshotsPromise,
+    similarPromise,
+  ]);
 
   return {
-    screenshots,
-    movies,
-    achievements,
-    additions,
+    screenshots:
+      screenshots.length > 0
+        ? screenshots
+        : (game.short_screenshots ?? []).map((shot) => ({
+            id: shot.id,
+            image: shot.image,
+          })),
+    movies: extras?.movies ?? [],
+    achievements: [],
+    additions: extras?.additions ?? [],
     similar,
   };
 };
@@ -153,3 +109,14 @@ export const stripRawgHtml = (html: string): string =>
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+
+/** Drop server-only hydration bags before sending props to the client. */
+export const stripGameDetailClientPayload = (
+  game: RawgGameDetail,
+): RawgGameDetail => {
+  if (!game.igdbExtras) {
+    return game;
+  }
+  const { igdbExtras: _ignored, ...rest } = game;
+  return rest;
+};

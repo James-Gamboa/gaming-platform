@@ -5,6 +5,6 @@ export type TrendingGameCard = {
   coverSrc: string;
   coverAlt: string;
   href: string;
-  /** Preformatted rating line (e.g. from RAWG or fallback copy). */
+  /** Preformatted rating line (e.g. from IGDB or fallback copy). */
   metricLabel: string;
 };

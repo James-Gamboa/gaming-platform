@@ -15,11 +15,17 @@ import {
 import {
   normalizeSearchQuery,
   prioritizeSearchQueryVariants,
-  toRawgSearchParam,
+  toCatalogSearchParam,
   toSearchSlugCandidate,
 } from "@/lib/search/normalize-search-query";
 import { getGamePopularityScore } from "@/lib/search/search-popularity";
-import { fetchRawgGames, hasRawgCredentials } from "@/lib/rawg/rawg-fetch";
+import {
+  searchIgdbCollections,
+  searchIgdbCompanies,
+  searchIgdbGenres,
+  type IgdbNamedCatalogItem,
+} from "@/lib/igdb/igdb-games";
+import { fetchRawgGames, hasCatalogCredentials } from "@/lib/rawg/rawg-fetch";
 import { fetchRawgGameBySlug } from "@/lib/rawg/rawg-game-api";
 import { pickGameCoverArt } from "@/lib/rawg/rawg-image-url";
 import type {
@@ -33,62 +39,10 @@ import type {
 import type { RawgGameDetail } from "@/types/rawg-game-detail";
 import type { RawgGameResult } from "@/types/rawg";
 
-const RAWG_BASE = "https://api.rawg.io/api";
-const SEARCH_REVALIDATE_SECONDS = 300;
 const GAMES_FETCH_SIZE = 48;
 const NAMED_LIST_FETCH_SIZE = 12;
 const PRIMARY_VARIANT_BATCH = 3;
 const STRONG_FUZZY_MATCH_SCORE = 520;
-
-type RawgNamedListItem = {
-  id: number;
-  name: string;
-  slug: string;
-  games_count?: number;
-  image_background?: string | null;
-};
-
-type RawgListEnvelope<T> = {
-  results: T[];
-};
-
-const getRawgApiKey = (): string | undefined => {
-  const key = process.env.RAWG_API_KEY;
-  if (!key || key.trim().length === 0) {
-    return undefined;
-  }
-  return key.trim();
-};
-
-const fetchRawgSearchList = async <T>(
-  path: string,
-  query: string,
-  pageSize: number,
-): Promise<T[]> => {
-  const key = getRawgApiKey();
-  if (!key) {
-    return [];
-  }
-
-  const url = new URL(`${RAWG_BASE}${path}`);
-  url.searchParams.set("key", key);
-  url.searchParams.set("search", toRawgSearchParam(query));
-  url.searchParams.set("page_size", String(pageSize));
-
-  try {
-    const res = await fetch(url.toString(), {
-      next: { revalidate: SEARCH_REVALIDATE_SECONDS },
-      headers: { Accept: "application/json" },
-    });
-    if (!res.ok) {
-      return [];
-    }
-    const data = (await res.json()) as RawgListEnvelope<T>;
-    return data.results ?? [];
-  } catch {
-    return [];
-  }
-};
 
 const sanitizeGameBatch = (batch: RawgGameResult[]): RawgGameResult[] => {
   if (catalogAdultFilterDisabled()) {
@@ -97,14 +51,11 @@ const sanitizeGameBatch = (batch: RawgGameResult[]): RawgGameResult[] => {
   return filterNonAdultCatalogGames(batch);
 };
 
-/**
- * RAWG search — no `ordering` param so relevance is preserved (ordering=-rating
- * was burying exact title matches like Starfield behind unrelated high-rated hits).
- */
+/** IGDB search — no ordering override so relevance stays intact. */
 const fetchGamesForVariant = async (
   variant: string,
 ): Promise<RawgGameResult[]> => {
-  const search = toRawgSearchParam(variant);
+  const search = toCatalogSearchParam(variant);
   const payload = await fetchRawgGames({
     pageSize: GAMES_FETCH_SIZE,
     search,
@@ -211,8 +162,10 @@ const fetchGameCandidates = async (
   );
 };
 
-const mergeNamedResults = <T extends { id: number }>(batches: T[][]): T[] => {
-  const byId = new Map<number, T>();
+const mergeNamedResults = (
+  batches: IgdbNamedCatalogItem[][],
+): IgdbNamedCatalogItem[] => {
+  const byId = new Map<number, IgdbNamedCatalogItem>();
   for (const batch of batches) {
     for (const item of batch) {
       byId.set(item.id, item);
@@ -234,7 +187,7 @@ const mapGameResult = (game: RawgGameResult): PlatformSearchGameResult => ({
 });
 
 const mapGenreResult = (
-  genre: RawgNamedListItem,
+  genre: IgdbNamedCatalogItem,
 ): PlatformSearchGenreResult => ({
   type: "genre",
   id: genre.id,
@@ -245,7 +198,7 @@ const mapGenreResult = (
 });
 
 const mapDeveloperResult = (
-  dev: RawgNamedListItem,
+  dev: IgdbNamedCatalogItem,
 ): PlatformSearchDeveloperResult => ({
   type: "developer",
   id: dev.id,
@@ -256,7 +209,7 @@ const mapDeveloperResult = (
 });
 
 const mapFranchiseResult = (
-  collection: RawgNamedListItem,
+  collection: IgdbNamedCatalogItem,
 ): PlatformSearchFranchiseResult => ({
   type: "franchise",
   id: collection.id,
@@ -267,18 +220,15 @@ const mapFranchiseResult = (
 });
 
 const fetchNamedMatches = async (
-  path: string,
+  searchFn: (
+    query: string,
+    pageSize?: number,
+  ) => Promise<IgdbNamedCatalogItem[]>,
   variants: string[],
-): Promise<RawgNamedListItem[]> => {
+): Promise<IgdbNamedCatalogItem[]> => {
   const searchVariants = variants.slice(0, PRIMARY_VARIANT_BATCH);
   const batches = await Promise.all(
-    searchVariants.map((variant) =>
-      fetchRawgSearchList<RawgNamedListItem>(
-        path,
-        variant,
-        NAMED_LIST_FETCH_SIZE,
-      ),
-    ),
+    searchVariants.map((variant) => searchFn(variant, NAMED_LIST_FETCH_SIZE)),
   );
   return mergeNamedResults(batches);
 };
@@ -287,7 +237,7 @@ export const searchPlatformCatalog = async (
   rawQuery: string,
 ): Promise<PlatformSearchResponse> => {
   const query = normalizeSearchQuery(rawQuery);
-  const hasCredentials = hasRawgCredentials();
+  const hasCredentials = hasCatalogCredentials();
 
   if (!query) {
     return { query: rawQuery.trim(), results: [], hasCredentials };
@@ -301,9 +251,9 @@ export const searchPlatformCatalog = async (
 
   const [games, genresRaw, developersRaw, collectionsRaw] = await Promise.all([
     fetchGameCandidates(query, variants),
-    fetchNamedMatches("/genres", variants),
-    fetchNamedMatches("/developers", variants),
-    fetchNamedMatches("/collections", variants),
+    fetchNamedMatches(searchIgdbGenres, variants),
+    fetchNamedMatches(searchIgdbCompanies, variants),
+    fetchNamedMatches(searchIgdbCollections, variants),
   ]);
 
   const genres = rankByFuzzyMatch(genresRaw, query, (genre) => genre.name, {

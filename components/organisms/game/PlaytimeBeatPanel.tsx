@@ -42,10 +42,7 @@ export type PlaytimeBeatPanelProps = {
 };
 
 type PlaytimeEstimateBucketKey =
-  | "main"
-  | "extras"
-  | "completionist"
-  | "average";
+  "main" | "extras" | "completionist" | "average";
 
 const labelForBucket = (
   key: PlaytimeEstimateBucketKey,

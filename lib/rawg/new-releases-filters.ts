@@ -3,13 +3,11 @@ import {
   catalogListingExclusions,
   formatRawgIsoUtc,
   releasedBetweenRollingDays,
-  releasedBetweenRollingYears,
-  trendingEligibleReleaseDates,
+  topRatedEligibleReleaseDates,
 } from "@/lib/rawg/catalog-query-helpers";
 
 export const NEW_RELEASES_FILTER_VALUES = [
   "last14",
-  "trending",
   "upcoming",
   "added",
   "popular",
@@ -20,7 +18,6 @@ export const NEW_RELEASES_FILTER_VALUES = [
 /** Primary segmented-control filters (genres remains URL-compatible). */
 export const NEW_RELEASES_PRIMARY_FILTER_VALUES = [
   "last14",
-  "trending",
   "upcoming",
   "added",
   "popular",
@@ -32,6 +29,8 @@ export type NewReleasesFilterValue =
 
 /** Legacy URL/query value — maps to {@link NEW_RELEASES_RECENT_SHIP_DAY_WINDOW}. */
 const LEGACY_LAST30_FILTER = "last30";
+/** Former “Tendencias” filter — folded into most-anticipated. */
+const LEGACY_TRENDING_FILTER = "trending";
 
 /**
  * Rolling UTC window (calendar days) for the default “new releases” rail — excludes
@@ -51,6 +50,9 @@ export const parseNewReleasesFilter = (
   }
   if (raw === LEGACY_LAST30_FILTER || raw === "aaa") {
     return "last14";
+  }
+  if (raw === LEGACY_TRENDING_FILTER) {
+    return "added";
   }
   if (NEW_RELEASES_FILTER_VALUES.includes(raw as NewReleasesFilterValue)) {
     return raw as NewReleasesFilterValue;
@@ -73,8 +75,9 @@ export const parseGenreIdParam = (
 };
 
 /**
- * Maps UI filter selections to RAWG `/games` query parameters.
- * @see https://rawg.io/apidocs
+ * Maps UI filter selections to IGDB catalog query parameters.
+ * Shaped around fields IGDB actually returns reliably: release dates, hypes,
+ * total_rating, and genre ids (not IGDB-style category/tag filters).
  */
 export const buildRawgQueryForNewReleasesFilter = (params: {
   filter: NewReleasesFilterValue;
@@ -96,15 +99,6 @@ export const buildRawgQueryForNewReleasesFilter = (params: {
     };
   }
 
-  if (params.filter === "trending") {
-    return {
-      pageSize: 24,
-      ordering: "-added",
-      dates: trendingEligibleReleaseDates(),
-      ...ex,
-    };
-  }
-
   if (params.filter === "upcoming") {
     return {
       pageSize: 24,
@@ -114,30 +108,37 @@ export const buildRawgQueryForNewReleasesFilter = (params: {
     };
   }
 
+  /**
+   * Mejor valorados → all-time IGDB `total_rating` (no release-date window so
+   * classics like Ocarina of Time can appear).
+   */
   if (params.filter === "popular") {
     return {
       pageSize: 24,
       ordering: "-rating",
-      dates: releasedBetweenRollingYears(2),
       ...ex,
     };
   }
 
+  /**
+   * Más esperados → IGDB `hypes` (wishlist heat). No past-only date clamp so
+   * unreleased titles like GTA VI stay eligible.
+   */
   if (params.filter === "added") {
     return {
       pageSize: 24,
       ordering: "-added",
-      dates: trendingEligibleReleaseDates(),
       ...ex,
     };
   }
 
+  /** Indie → IGDB genre id 32; sort by rating among titles that have scores. */
   if (params.filter === "indie") {
     return {
       pageSize: 24,
       ordering: "-rating",
-      tags: "7",
-      dates: releasedBetweenRollingYears(2),
+      genres: "32",
+      dates: topRatedEligibleReleaseDates(),
       ...ex,
     };
   }
@@ -148,6 +149,7 @@ export const buildRawgQueryForNewReleasesFilter = (params: {
       pageSize: 24,
       ordering: "-rating",
       ...(genre ? { genres: genre } : {}),
+      dates: topRatedEligibleReleaseDates(),
       ...ex,
     };
   }
@@ -155,7 +157,7 @@ export const buildRawgQueryForNewReleasesFilter = (params: {
   return {
     pageSize: 12,
     ordering: "-rating",
-    dates: releasedBetweenRollingYears(2),
+    dates: topRatedEligibleReleaseDates(),
     ...ex,
   };
 };

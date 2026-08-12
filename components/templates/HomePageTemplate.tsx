@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 
 import { JamesXpMark } from "@/components/atoms/svg/JamesXpMark";
-import { HomeFeaturedPortal } from "@/components/organisms/home/HomeFeaturedPortal";
 import { HomeFooter } from "@/components/organisms/home/HomeFooter";
 import { HomeGamingNewsPortal } from "@/components/organisms/home/HomeGamingNewsPortal";
 import { HomeHeader } from "@/components/organisms/home/HomeHeader";
@@ -9,8 +8,8 @@ import { HomeHero } from "@/components/organisms/home/HomeHero";
 import { HomeNewReleasesPortal } from "@/components/organisms/home/HomeNewReleasesPortal";
 import { HomeNewReleasesSectionSkeleton } from "@/components/organisms/home/HomeNewReleasesSectionSkeleton";
 import { HomeNewsSectionSkeleton } from "@/components/organisms/home/HomeNewsSectionSkeleton";
-import { HomeTrendingPortal } from "@/components/organisms/home/HomeTrendingPortal";
 import { HomeTrendingSectionSkeleton } from "@/components/organisms/home/HomeTrendingSectionSkeleton";
+import { HomeUpcomingPortal } from "@/components/organisms/home/HomeUpcomingPortal";
 import type { getMessages } from "@/lang/getMessages";
 import type { NewReleasesFilterValue } from "@/lib/rawg/new-releases-filters";
 import type { Locale } from "@/lang/locales";
@@ -55,14 +54,11 @@ export const HomePageTemplate = ({
         <Suspense
           fallback={
             <HomeTrendingSectionSkeleton
-              ariaLabel={home.trending.a11y.loading}
+              ariaLabel={home.upcoming.a11y.loading}
             />
           }
         >
-          <HomeTrendingPortal locale={locale} messages={messages} />
-        </Suspense>
-        <Suspense fallback={null}>
-          <HomeFeaturedPortal messages={messages} />
+          <HomeUpcomingPortal locale={locale} messages={messages} />
         </Suspense>
         <Suspense
           fallback={

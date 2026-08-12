@@ -26,10 +26,8 @@ export const HomeHeader = ({
 
   const exploreItems = [
     { desk: "trends" as const, label: d.trends },
-    { desk: "esports" as const, label: d.esports },
     { desk: "top-games" as const, label: d.topGames },
     { desk: "new-releases" as const, label: d.newReleases },
-    { desk: "community" as const, label: d.community },
   ];
 
   const links = [

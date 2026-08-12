@@ -1,7 +1,7 @@
 import "server-only";
 
 /**
- * Spanish overview translation when RAWG text is English-only.
+ * Spanish overview translation when IGDB text is English-only.
  * Tries providers in order until one succeeds (all optional):
  *
  * 1. **DeepL** — `DEEPL_AUTH_KEY` (free tier exists; keys often end with `:fx`).

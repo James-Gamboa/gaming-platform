@@ -34,6 +34,7 @@ import {
   fetchGameDetailBundle,
   fetchRawgGameBySlug,
   pickGameHeroBackground,
+  stripGameDetailClientPayload,
   stripRawgHtml,
 } from "@/lib/rawg/rawg-game-api";
 import type { GamingNewsArticle } from "@/types/gaming-news";
@@ -42,7 +43,10 @@ const inferModes = (
   tags: { slug: string; name: string }[],
   locale: Locale,
 ): string[] => {
-  const slugs = tags.map((t) => t.slug);
+  const haystack = tags
+    .flatMap((t) => [t.slug, t.name])
+    .join(" ")
+    .toLowerCase();
   const modes: string[] = [];
   const add = (en: string, es: string, match: boolean) => {
     if (match) {
@@ -52,23 +56,22 @@ const inferModes = (
   add(
     "Single-player",
     "Un jugador",
-    slugs.some((s) => s.includes("single")),
+    /single[\s-]?player|singleplayer/.test(haystack),
   );
   add(
     "Multiplayer",
     "Multijugador",
-    slugs.some((s) => s.includes("multiplayer")),
+    /multi[\s-]?player|multiplayer/.test(haystack),
   );
   add(
     "Co-op",
     "Cooperativo",
-    slugs.some((s) => s.includes("co-op") || s.includes("coop")),
+    /co[\s-]?op|cooperative|cooperativ/.test(haystack),
   );
-  add(
-    "Online",
-    "Online",
-    slugs.some((s) => s.includes("online")),
-  );
+  add("Split screen", "Pantalla dividida", /split[\s-]?screen/.test(haystack));
+  add("MMO", "MMO", /\bmmo\b|massively/.test(haystack));
+  add("Battle Royale", "Battle Royale", /battle[\s-]?royale/.test(haystack));
+  add("Online", "Online", /\bonline\b/.test(haystack));
   return modes;
 };
 
@@ -152,7 +155,7 @@ const buildGameDetailPageDataUncached = async (
 
   return {
     locale,
-    game,
+    game: stripGameDetailClientPayload(game),
     bundle,
     heroBackground,
     overviewText,
@@ -173,5 +176,5 @@ const buildGameDetailPageDataUncached = async (
   };
 };
 
-/** Dedupes RAWG + optional DeepL work when metadata + page render share one request. */
+/** Dedupes IGDB + optional DeepL work when metadata + page render share one request. */
 export const buildGameDetailPageData = cache(buildGameDetailPageDataUncached);

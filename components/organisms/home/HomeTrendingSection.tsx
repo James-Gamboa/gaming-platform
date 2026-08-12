@@ -1,7 +1,7 @@
 import { HomeStage } from "@/components/atoms/home/HomeStage";
 import { HomeSeeAllLink } from "@/components/molecules/home/HomeSeeAllLink";
 import { HomeTrendingCard } from "@/components/molecules/home/HomeTrendingCard";
-import { buildNewsPath } from "@/lib/home-nav";
+import { buildExplorePath } from "@/lib/home-nav";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lang/locales";
 import type { TrendingGameCard } from "@/types/trending-game";
@@ -39,7 +39,7 @@ export const HomeTrendingSection = ({
             {copy.title}
           </h2>
           <HomeSeeAllLink
-            href={buildNewsPath(locale)}
+            href={buildExplorePath(locale, "trends")}
             label={copy.seeAll}
             ariaLabel={copy.a11y.seeAllTrending}
             className="shrink-0 self-start sm:self-center"

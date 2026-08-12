@@ -235,7 +235,7 @@ export const scoreFuzzyMatch = (text: string, query: string): number => {
 
 export type FuzzyRankOptions = {
   /**
-   * When true, every item is kept and only sorted (use for RAWG search hits
+   * When true, every item is kept and only sorted (use for IGDB search hits
    * so API results are never dropped by post-filtering).
    */
   preserveAll?: boolean;
@@ -288,7 +288,7 @@ const API_HIT_BASELINE_SCORE = 400;
 
 /**
  * Ranks catalog games for search — fuzzy relevance first, popularity as tie-breaker.
- * RAWG hits with weak fuzzy scores are kept (baseline) so API matches are never dropped.
+ * IGDB hits with weak fuzzy scores are kept (baseline) so API matches are never dropped.
  */
 export const rankGamesForSearch = <T extends { name: string; slug: string }>(
   games: T[],

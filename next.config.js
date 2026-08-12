@@ -29,7 +29,7 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "media.rawg.io",
+        hostname: "images.igdb.com",
         pathname: "/**",
       },
       {
@@ -49,11 +49,11 @@ const nextConfig = {
       ["trending", "trends"],
       ["reviews", "top-games"],
       ["upcoming", "new-releases"],
-      ["esports", "esports"],
-      ["guides", "community"],
+      ["esports", "trends"],
+      ["guides", "top-games"],
       ["top-games", "top-games"],
       ["releases", "new-releases"],
-      ["community", "community"],
+      ["community", "trends"],
     ];
 
     return deskByLegacySegment.map(([segment, desk]) => ({

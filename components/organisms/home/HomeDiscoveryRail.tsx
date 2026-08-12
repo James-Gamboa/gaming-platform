@@ -17,10 +17,8 @@ export type HomeDiscoveryRailProps = {
 
 const DESK_ACCENTS: Record<ExploreDesk, string> = {
   trends: "from-[var(--color-brand-primary)]/25 to-transparent",
-  esports: "from-[var(--color-data-accent)]/20 to-transparent",
   "top-games": "from-[var(--color-brand-accent)]/25 to-transparent",
   "new-releases": "from-white/10 to-transparent",
-  community: "from-[var(--color-brand-deep)]/30 to-transparent",
 };
 
 export const HomeDiscoveryRail = ({
@@ -48,7 +46,7 @@ export const HomeDiscoveryRail = ({
             </h2>
           </header>
 
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {EXPLORE_DESK_VALUES.map((desk, index) => {
               const label = deskLabels[desk];
               return (

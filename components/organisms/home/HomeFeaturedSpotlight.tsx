@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 export type HomeFeaturedSpotlightProps = {
   imageAlt: string;
-  /** Dynamic hero art (e.g. top RAWG pick). Falls back to `fallbackSrc`. */
+  /** Dynamic hero art (e.g. top catalog pick). Falls back to `fallbackSrc`. */
   imageSrc?: string;
   fallbackSrc?: string;
   className?: string;

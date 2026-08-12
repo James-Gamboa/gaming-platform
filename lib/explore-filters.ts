@@ -4,35 +4,25 @@ import { matchesPlaytimeBand } from "@/lib/playtime-estimates";
 import type { RawgGamesQuery } from "@/lib/rawg/rawg-fetch";
 import type { RawgGameResult } from "@/types/rawg";
 
-export type ExploreSortKey =
-  | "trending"
-  | "rating"
-  | "released"
-  | "metacritic"
-  | "added";
+export type ExploreSortKey = "trending" | "rating" | "released" | "metacritic";
 
 export type ExploreFilters = {
   sort: ExploreSortKey;
   genreId?: number;
+  /** Kept for legacy URLs; IGDB does not expose playtime, so UI no longer surfaces it. */
   playtimeBand?: PlaytimeBand;
   year?: number;
   metacriticMin?: number;
   search?: string;
 };
 
-/** Editorial default sort per discovery category (not shown in UI). */
+/** Editorial default sort per discovery category. */
 export const getDefaultSortForDesk = (desk: ExploreDesk): ExploreSortKey => {
   if (desk === "new-releases") {
     return "released";
   }
   if (desk === "top-games") {
-    return "metacritic";
-  }
-  if (desk === "esports") {
     return "rating";
-  }
-  if (desk === "community") {
-    return "added";
   }
   return "trending";
 };
@@ -43,15 +33,9 @@ export const getSortOptionsForDesk = (desk: ExploreDesk): ExploreSortKey[] => {
     return ["released", "trending", "rating", "metacritic"];
   }
   if (desk === "top-games") {
-    return ["metacritic", "rating", "released", "trending"];
+    return ["rating", "metacritic", "released", "trending"];
   }
-  if (desk === "esports") {
-    return ["rating", "trending", "released", "metacritic"];
-  }
-  if (desk === "community") {
-    return ["added", "trending", "rating", "released"];
-  }
-  return ["trending", "rating", "released", "metacritic", "added"];
+  return ["trending", "rating", "released", "metacritic"];
 };
 
 const SORT_ORDERING: Record<ExploreSortKey, string> = {
@@ -59,7 +43,6 @@ const SORT_ORDERING: Record<ExploreSortKey, string> = {
   rating: "-rating",
   released: "-released",
   metacritic: "-metacritic",
-  added: "-added",
 };
 
 const parsePositiveInt = (value: string | undefined): number | undefined => {
@@ -82,17 +65,22 @@ const parsePlaytimeBand = (
   return undefined;
 };
 
-const parseSort = (value: string | undefined): ExploreSortKey => {
+const parseSort = (
+  value: string | undefined,
+  fallback: ExploreSortKey,
+): ExploreSortKey => {
+  if (value === "added") {
+    return "trending";
+  }
   if (
     value === "rating" ||
     value === "released" ||
     value === "metacritic" ||
-    value === "added" ||
     value === "trending"
   ) {
     return value;
   }
-  return "trending";
+  return fallback;
 };
 
 const pickParam = (
@@ -116,7 +104,7 @@ export const parseExploreFilters = (
   const sortRaw = pickParam(searchParams, "sort");
 
   return {
-    sort: sortRaw ? parseSort(sortRaw) : "trending",
+    sort: parseSort(sortRaw, "trending"),
     genreId,
     playtimeBand: parsePlaytimeBand(pickParam(searchParams, "playtime")),
     year,
@@ -136,7 +124,9 @@ export const parseExploreFiltersForDesk = (
 
   return {
     ...parsed,
-    sort: hasSortParam ? parsed.sort : defaultSort,
+    sort: hasSortParam
+      ? parseSort(pickParam(searchParams, "sort"), defaultSort)
+      : defaultSort,
   };
 };
 
@@ -152,9 +142,6 @@ export const buildExploreFiltersQueryString = (
   }
   if (filters.genreId) {
     usp.set("genre", String(filters.genreId));
-  }
-  if (filters.playtimeBand) {
-    usp.set("playtime", filters.playtimeBand);
   }
   if (filters.year) {
     usp.set("year", String(filters.year));
@@ -173,8 +160,8 @@ const yearToDateRange = (year: number): string => {
 };
 
 /**
- * Merges URL-driven explore filters into a desk base RAWG query.
- * Playtime bands are applied client-side after fetch (RAWG has no HLTB modes).
+ * Merges URL-driven explore filters into a desk base IGDB catalog query.
+ * Year / critic floor / genre / search override the desk defaults when set.
  */
 export const mergeExploreFiltersIntoQuery = (
   base: RawgGamesQuery,
@@ -223,7 +210,6 @@ export const hasActiveExploreFilters = (
 ): boolean =>
   filters.sort !== getDefaultSortForDesk(desk) ||
   Boolean(filters.genreId) ||
-  Boolean(filters.playtimeBand) ||
   Boolean(filters.year) ||
   Boolean(filters.metacriticMin) ||
   Boolean(filters.search);

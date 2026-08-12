@@ -13,7 +13,7 @@ Every page reads this file before visual changes. Extend here; do not reinvent p
 | ----------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Home        | **Stat-led + long-document hybrid** | Sticky nav with instant catalog search → marquee hero → new releases workbench → trending index → featured diptych → news footer rail |
 | Explore     | **Catalogue / discovery hub**       | Desk masthead → filter sidebar + adaptive feed grid (no repeated card-only rows)                                                      |
-| News        | **Long-document editorial**         | Featured headline hero → category index → dense article grid + RAWG rail                                                              |
+| News        | **Long-document editorial**         | Featured headline hero → category index → dense article grid + IGDB rail                                                              |
 | Game detail | **Specimen + workbench**            | Cinematic hero → score strip → HLTB duration panel → sticky facts + tabbed experience                                                 |
 
 Sections must **not** share identical grid density, alignment, or card chrome. Alternate: full-bleed, split diptych, stat strip, hanging index numbers.

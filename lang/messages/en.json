@@ -20,7 +20,7 @@
       "loading": "Searching the catalog…",
       "empty": "No matches yet",
       "emptyHint": "Try a title, genre, developer, or franchise name.",
-      "error": "Search is unavailable — connect RAWG in your environment.",
+      "error": "Search is unavailable — connect IGDB (Twitch Client ID + Secret) in your environment.",
       "shortcutHint": "⌘K",
       "viewAll": "View all results in Explore",
       "gamesCountTemplate": "{count} games",
@@ -49,7 +49,7 @@
   "home": {
     "meta": {
       "title": "JamesXP — Gaming news, trends & releases",
-      "description": "JamesXP is an independent gaming media desk by James — breaking headlines, Steam wires, RAWG-powered charts, and esports energy without the agency fluff."
+      "description": "JamesXP is an independent gaming media desk by James — breaking headlines, Steam wires, IGDB charts, and competitive energy without the agency fluff."
     },
     "nav": {
       "home": "Home",
@@ -57,10 +57,8 @@
       "discover": "Discover",
       "discoverDesks": {
         "trends": "Trends",
-        "esports": "Esports",
         "topGames": "Top games",
-        "newReleases": "New releases",
-        "community": "Community"
+        "newReleases": "New releases"
       },
       "more": "More",
       "seeAll": "SEE ALL",
@@ -77,14 +75,14 @@
     "hero": {
       "kicker": "News · Patches · Drops · Esports",
       "title": "The player’s wire — reviews, leaks-adjacent truth, and charts that refresh while you scroll",
-      "description": "JamesXP is a solo-run gaming newsroom built for speed: Steam headlines, RAWG catalog pulses, and a layout that feels closer to IGN than a pitch deck.",
+      "description": "JamesXP is a solo-run gaming newsroom built for speed: Steam headlines, IGDB catalog pulses, and a layout that feels closer to IGN than a pitch deck.",
       "ctaPrimary": "Open the news desk",
       "ctaSecondary": "Browse new releases",
       "a11y": {
         "ctaPrimary": "Open the JamesXP news desk",
         "ctaSecondary": "Go to the new releases section on the homepage",
         "heroBackdrop": "Atmospheric gaming arena photography",
-        "livePicks": "Live picks from RAWG"
+        "livePicks": "Live picks from IGDB"
       }
     },
     "intro": {
@@ -94,7 +92,18 @@
       "title": "Discover"
     },
     "featured": {
-      "imageAlt": "Featured spotlight — live catalog pick from RAWG"
+      "imageAlt": "Featured spotlight — live catalog pick powered by IGDB"
+    },
+    "upcoming": {
+      "title": "Coming soon",
+      "seeAll": "SEE ALL",
+      "tba": "TBA",
+      "a11y": {
+        "section": "Upcoming game releases",
+        "cardImage": "Game artwork",
+        "seeAllUpcoming": "See all upcoming releases",
+        "loading": "Loading upcoming releases"
+      }
     },
     "story": {
       "title": "Why JamesXP exists",
@@ -143,7 +152,6 @@
         "allGenres": "All genres",
         "options": {
           "last14": "Last 14 days",
-          "trending": "Trending",
           "upcoming": "Upcoming",
           "popular": "Top rated",
           "added": "Most anticipated",
@@ -165,7 +173,7 @@
       "a11y": {
         "section": "New releases",
         "list": "Highlighted games",
-        "external": "Open game profile on RAWG",
+        "external": "Open game details",
         "cardImage": "Game artwork",
         "loading": "Loading new releases"
       }
@@ -185,9 +193,9 @@
     },
     "footer": {
       "linksColumnTitle": "Navigate",
-      "siteSummary": "JamesXP is an independent gaming news desk: Steam headlines, RAWG-powered discovery desks, and a layout tuned for scanning — no agency filler.",
+      "siteSummary": "JamesXP is an independent gaming news desk: Steam headlines, IGDB-powered discovery desks, and a layout tuned for scanning — no agency filler.",
       "sourcesColumnTitle": "Data sources",
-      "sourcesBody": "News items come from Steam’s public news APIs. Game metadata, charts, and discovery rails are powered by RAWG. This site does not sell a “tip line” or phone support; it is a media-style front end on those public feeds.",
+      "sourcesBody": "News items come from Steam’s public news APIs. Game metadata, charts, and discovery rails are powered by IGDB. This site does not sell a “tip line” or phone support; it is a media-style front end on those public feeds.",
       "links": [
         { "label": "News desk", "href": "/news" },
         { "label": "Discover desks", "href": "/explore" },
@@ -208,7 +216,7 @@
   "news": {
     "meta": {
       "title": "JamesXP — News desk",
-      "description": "Searchable Steam headlines, RAWG rails, and an editorial layout tuned for modern gaming coverage."
+      "description": "Searchable Steam headlines, catalog discovery rails, and an editorial layout tuned for modern gaming coverage."
     },
     "pageTitle": "News desk",
     "hubEyebrow": "JamesXP intelligence desk",
@@ -231,7 +239,7 @@
     "a11y": {
       "search": "Search gaming news",
       "featured": "Featured gaming article",
-      "rail": "RAWG games rail",
+      "rail": "Games catalog rail",
       "pagination": "Pagination"
     }
   },
@@ -242,21 +250,20 @@
     "ctaHome": "Back to home",
     "filters": {
       "title": "Narrow results",
-      "sortAria": "Browse by",
+      "sortAria": "Sort by",
       "genreLabel": "Genre",
       "playtimeLabel": "Time to beat",
       "yearLabel": "Release year",
-      "metacriticLabel": "Minimum score",
+      "metacriticLabel": "Minimum critic score",
       "searchLabel": "Search",
       "searchPlaceholder": "Title or keyword…",
       "clear": "Reset",
       "apply": "Apply",
       "sortOptions": {
-        "trending": "Trending",
-        "rating": "Community",
+        "trending": "Most anticipated",
+        "rating": "Top rated",
         "released": "Newest",
-        "metacritic": "Top rated",
-        "added": "Most saved"
+        "metacritic": "Best critics"
       },
       "playtimeOptions": {
         "short": "Quick session",
@@ -268,66 +275,48 @@
       "trends": {
         "label": "Trends",
         "title": "Trends",
-        "intro": "What players are saving, booting, and talking about right now — a live pulse across recent releases."
-      },
-      "esports": {
-        "label": "Esports",
-        "title": "Esports",
-        "intro": "Competitive multiplayer with strong community scores — contemporary picks for your watchlist and party queue."
+        "intro": "Highest IGDB hype across the catalog — wishlist heat without a date cutoff."
       },
       "top-games": {
         "label": "Top games",
         "title": "Top games",
-        "intro": "Standout critic scores from recent years — the titles worth clearing your backlog for."
+        "intro": "All-time player scores — classics and modern hits ranked by rating."
       },
       "new-releases": {
         "label": "New releases",
         "title": "New releases",
-        "intro": "Freshly shipped games with the newest releases up front — day-one energy without the noise."
-      },
-      "community": {
-        "label": "Community",
-        "title": "Community",
-        "intro": "Indie-forward picks gaining momentum — fertile ground for spotlights, guides, and reader favorites."
+        "intro": "Games shipped in recent months, newest first."
       }
     },
     "meta": {
       "default": {
         "title": "Discover",
-        "description": "Browse trends, esports, top games, new releases, and community picks — curated discovery for JamesXP."
+        "description": "Browse trends, top games, and new releases — curated discovery for JamesXP."
       },
       "desks": {
         "trends": {
           "title": "Trends",
-          "description": "What players are booting up and talking about right now."
-        },
-        "esports": {
-          "title": "Esports",
-          "description": "Competitive multiplayer with strong community scores."
+          "description": "Most anticipated titles by IGDB hype."
         },
         "top-games": {
           "title": "Top games",
-          "description": "Standout critic scores from recent releases."
+          "description": "All-time top-rated games."
         },
         "new-releases": {
           "title": "New releases",
           "description": "Recently shipped games, newest first."
-        },
-        "community": {
-          "title": "Community",
-          "description": "Indie-forward picks with spotlight energy."
         }
       }
     }
   },
   "hubCommon": {
-    "missingKeyTitle": "Connect RAWG to load this grid",
-    "missingKeyBody": "Set RAWG_API_KEY in your environment (see .env.example). JamesXP fetches catalog slices server-side with ISR.",
-    "errorTitle": "RAWG did not respond",
+    "missingKeyTitle": "Connect IGDB to load this grid",
+    "missingKeyBody": "Set TWITCH_CLIENT_ID and TWITCH_CLIENT_SECRET in your environment (see .env.example). JamesXP fetches catalog slices from IGDB server-side with ISR.",
+    "errorTitle": "IGDB did not respond",
     "errorBody": "The games service is temporarily unavailable. Try again in a few minutes.",
     "emptyTitle": "No games matched this desk",
-    "emptyBody": "Filters may be too tight or the catalog changed. Refresh later or open RAWG directly from the homepage charts.",
-    "openRawg": "Open on RAWG",
+    "emptyBody": "Filters may be too tight or the catalog changed. Refresh later or browse the homepage charts.",
+    "openIgdb": "Open on IGDB",
     "viewGame": "View game",
     "userRating": "User score",
     "metacritic": "Metacritic",
@@ -342,11 +331,11 @@
     "carouselDotsGroup": "Carousel pages",
     "carouselGoToSlide": "Go to page {n}",
     "carouselNumeric": "{current} / {total}",
-    "dataAttribution": "Source · RAWG",
+    "dataAttribution": "Source · IGDB",
     "a11y": {
-      "feedSection": "RAWG games feed for this hub",
-      "gameList": "Games from RAWG for this hub",
-      "externalGame": "Opens the game on RAWG in a new tab"
+      "feedSection": "IGDB games feed for this hub",
+      "gameList": "Games from IGDB for this hub",
+      "externalGame": "Opens the game on IGDB in a new tab"
     }
   },
   "hub": {
@@ -354,28 +343,28 @@
       "metaTitle": "Reviews — JamesXP",
       "metaDescription": "Scorecards, critiques, and long-read reviews curated by James — hub launching soon.",
       "title": "Reviews",
-      "body": "This desk will host James’ long-form reviews, scorecards, and seasonal rerankings. Until the CMS lands, jump into the newsroom for fresh takes or browse RAWG charts on the homepage.",
+      "body": "This desk will host James’ long-form reviews, scorecards, and seasonal rerankings. Until the CMS lands, jump into the newsroom for fresh takes or browse the homepage charts.",
       "ctaHome": "Back to home",
       "feedTitle": "Metacritic standouts",
       "feedSubtitle": "Titles with Metacritic 70–100, ordered by critic score — a starting point for review coverage."
     },
     "trending": {
       "metaTitle": "Trending — JamesXP",
-      "metaDescription": "What the community is booting up right now — powered by RAWG ordering and James’ commentary layers (coming soon).",
+      "metaDescription": "What the community is booting up right now — powered by the IGDB catalog and James’ commentary layers (coming soon).",
       "title": "Trending",
-      "body": "Trending is the live pulse: new installs, viral clips, and surprise drops. This hub will soon add James’ annotations on top of RAWG’s trending ordering.",
+      "body": "Trending is the live pulse: new installs, viral clips, and surprise drops. This hub will soon add James’ annotations on top of catalog hype signals.",
       "ctaHome": "Back to home",
       "feedTitle": "Trending",
       "feedSubtitle": "What players are saving, booting, and talking about right now."
     },
     "upcoming": {
       "metaTitle": "Upcoming games — JamesXP",
-      "metaDescription": "Release radar for the next big launches — dates sourced from RAWG’s public catalog.",
+      "metaDescription": "Release radar for the next big launches — dates sourced from the IGDB public catalog.",
       "title": "Upcoming games",
-      "body": "Track the next 90 days of launches with calendar-ready filters. Data hydrates from RAWG’s upcoming ordering while James wires editorial context.",
+      "body": "Track the next 90 days of launches with calendar-ready filters. Ship dates come from IGDB while James wires editorial context.",
       "ctaHome": "Back to home",
       "feedTitle": "Release radar",
-      "feedSubtitle": "Future-dated releases from RAWG, earliest ship dates first — ideal for calendar and preview copy."
+      "feedSubtitle": "Upcoming catalog dates, earliest first — ideal for calendars and previews."
     },
     "esports": {
       "metaTitle": "Esports — JamesXP",
@@ -390,25 +379,25 @@
       "metaTitle": "Guides — JamesXP",
       "metaDescription": "Build guides, progression routes, and seasonal tips — curated by James.",
       "title": "Guides",
-      "body": "Guides will live here as evergreen walkthroughs with video companions. Until launch, use the homepage filters to deep-dive genres via RAWG.",
+      "body": "Guides will live here as evergreen walkthroughs with video companions. Until launch, use the homepage filters to deep-dive genres in the catalog.",
       "ctaHome": "Back to home",
       "feedTitle": "RPG shelf for walkthroughs",
-      "feedSubtitle": "Role-playing catalog from RAWG, sorted by community rating — a natural pool for long-form guides."
+      "feedSubtitle": "Role-playing catalog sorted by community rating — a natural pool for long-form guides."
     },
     "topGames": {
       "metaTitle": "Top games — JamesXP",
-      "metaDescription": "Metacritic-ranked games from RAWG — critic Metascores in a curated freshness window.",
+      "metaDescription": "All-time top-rated games from the IGDB catalog — classics and modern hits.",
       "title": "Top games",
-      "body": "This desk pulls a Metacritic-shaped pool from RAWG (Metascores ~70–100) in a recent-release window, then re-ranks with a critic-dominant hybrid score (community, recency, wishlist momentum) — refreshed via ISR.",
+      "body": "This desk highlights the highest-rated games in the catalog (strong scores with enough votes) so you can clear your backlog with confidence.",
       "ctaHome": "Back to home",
       "feedTitle": "Top games",
-      "feedSubtitle": "Standout critic scores from recent years — the titles worth your weekend."
+      "feedSubtitle": "Standout player scores across all eras — the titles worth your weekend."
     },
     "releases": {
       "metaTitle": "Releases — JamesXP",
       "metaDescription": "Ship lists, day-one patches, and surprise drops — the release radar for JamesXP.",
       "title": "Releases",
-      "body": "Releases centralizes everything hitting digital storefronts. Cross-link with the homepage “New releases” module for RAWG-powered filters.",
+      "body": "Releases centralizes everything hitting digital storefronts. Cross-link with the homepage “New releases” module for catalog filters.",
       "ctaHome": "Back to home",
       "feedTitle": "New releases",
       "feedSubtitle": "Freshly shipped games with the newest releases up front."
@@ -456,7 +445,7 @@
     "playtimeBeat": {
       "title": "How long to beat",
       "subtitle": "Community-shaped duration estimates derived from catalog averages — compare main story, extras, and completionist runs.",
-      "disclaimer": "Modes are estimated from RAWG community averages using standard completion ratios. They are not official HowLongToBeat data.",
+      "disclaimer": "Modes are estimated from community averages using standard completion ratios. They are not official HowLongToBeat data.",
       "main": "Main story",
       "extras": "Main + extras",
       "completionist": "Completionist",

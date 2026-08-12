@@ -3,37 +3,33 @@ import type { HubDeskSlug } from "@/types/hub-desk";
 import {
   catalogListingExclusions,
   releasedBetweenRollingDays,
-  trendingEligibleReleaseDates,
-  topRatedEligibleReleaseDates,
 } from "@/lib/rawg/catalog-query-helpers";
 import { buildRawgQueryForNewReleasesFilter } from "./new-releases-filters";
 import type { RawgGamesQuery } from "./rawg-fetch";
-import { TOP_DESK_METACRITIC_RANGE } from "./top-games-metrics";
 
 const HUB_PAGE_SIZE = 24;
 
 /**
- * Maps each editorial hub to a RAWG `/games` query (ordering, filters, tags).
- * @see https://rawg.io/apidocs
+ * Maps each discovery hub to an IGDB-backed catalog query.
+ * Esports / community desks were removed — legacy slugs fall through to trends.
  */
 export const getHubRawgGamesQuery = (slug: HubDeskSlug): RawgGamesQuery => {
   const ex = catalogListingExclusions();
 
-  if (slug === "trending") {
+  if (slug === "trending" || slug === "esports" || slug === "community") {
     return {
       pageSize: HUB_PAGE_SIZE,
+      /** IGDB `hypes` — no past-only date clamp so unreleased heat stays visible. */
       ordering: "-added",
-      dates: trendingEligibleReleaseDates(),
       ...ex,
     };
   }
 
-  if (slug === "topGames") {
+  if (slug === "topGames" || slug === "reviews" || slug === "guides") {
     return {
       pageSize: 48,
-      ordering: "-metacritic",
-      metacritic: TOP_DESK_METACRITIC_RANGE,
-      dates: topRatedEligibleReleaseDates(),
+      /** All-time user score (IGDB `total_rating`) — classics included. */
+      ordering: "-rating",
       ...ex,
     };
   }
@@ -52,50 +48,9 @@ export const getHubRawgGamesQuery = (slug: HubDeskSlug): RawgGamesQuery => {
     };
   }
 
-  if (slug === "reviews") {
-    return {
-      pageSize: HUB_PAGE_SIZE,
-      ordering: "-metacritic",
-      metacritic: "70,100",
-      dates: topRatedEligibleReleaseDates(),
-      ...ex,
-    };
-  }
-
-  if (slug === "esports") {
-    return {
-      pageSize: HUB_PAGE_SIZE,
-      ordering: "-rating",
-      tags: "7",
-      dates: trendingEligibleReleaseDates(),
-      ...ex,
-    };
-  }
-
-  if (slug === "guides") {
-    return {
-      pageSize: HUB_PAGE_SIZE,
-      ordering: "-rating",
-      genres: "5",
-      dates: topRatedEligibleReleaseDates(),
-      ...ex,
-    };
-  }
-
-  if (slug === "community") {
-    return {
-      pageSize: HUB_PAGE_SIZE,
-      ordering: "-added",
-      genres: "51",
-      dates: trendingEligibleReleaseDates(),
-      ...ex,
-    };
-  }
-
   return {
     pageSize: HUB_PAGE_SIZE,
-    ordering: "-rating",
-    dates: topRatedEligibleReleaseDates(),
+    ordering: "-added",
     ...ex,
   };
 };

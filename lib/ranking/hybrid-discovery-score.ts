@@ -7,8 +7,8 @@ import type { RawgGameResult } from "@/types/rawg";
  *
  * Design goals:
  * - **Metacritic dominates** — critic signal is the anchor when present.
- * - **Community complements** — RAWG user rating is scaled by vote volume so tiny samples cannot spike the rank.
- * - **Recency & momentum** — release decay + RAWG “added” tail when available keep charts feeling current.
+ * - **Community complements** — IGDB user rating is scaled by vote volume so tiny samples cannot spike the rank.
+ * - **Recency & momentum** — release decay + IGDB “added” tail when available keep charts feeling current.
  *
  * Extend later with OpenCritic / Steam / news adapters behind the same input mapper pattern.
  */
@@ -54,7 +54,7 @@ const normalizedMetacritic = (input: HybridRankingInput): number => {
   return 0;
 };
 
-/** RAWG rating is 0–5; damp by log-scale vote trust toward ~COMMUNITY_VOTE_CAP reviews */
+/** IGDB rating is 0–5; damp by log-scale vote trust toward ~COMMUNITY_VOTE_CAP reviews */
 const normalizedCommunity = (input: HybridRankingInput): number => {
   const voteTrust = Math.min(
     1,
@@ -112,7 +112,7 @@ export const compareHybridDiscoveryScore = (
   return b.id - a.id;
 };
 
-/** Stable sort: hybrid score desc, then RAWG id desc as tie-break */
+/** Stable sort: hybrid score desc, then IGDB id desc as tie-break */
 export const sortGamesByHybridDiscoveryScore = (
   games: readonly RawgGameResult[],
 ): RawgGameResult[] => [...games].sort(compareHybridDiscoveryScore);

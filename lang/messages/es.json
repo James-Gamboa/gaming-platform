@@ -20,7 +20,7 @@
       "loading": "Buscando en el catálogo…",
       "empty": "Sin coincidencias",
       "emptyHint": "Prueba un título, género, desarrolladora o saga.",
-      "error": "Búsqueda no disponible — conecta RAWG en tu entorno.",
+      "error": "Búsqueda no disponible — conecta IGDB (Twitch Client ID + Secret) en tu entorno.",
       "shortcutHint": "Ctrl K",
       "viewAll": "Ver todos los resultados en Explorar",
       "gamesCountTemplate": "{count} juegos",
@@ -50,18 +50,18 @@
     "pages": {
       "home": {
         "title": "Inicio",
-        "description": "JamesXP — noticias gaming independientes, cables Steam, gráficos RAWG y energía esports."
+        "description": "JamesXP — noticias gaming independientes, cables Steam, gráficos IGDB y energía competitiva."
       },
       "news": {
         "title": "Noticias",
-        "description": "Cables de parches Steam, carril RAWG y sala de noticias editorial."
+        "description": "Cables de parches Steam, descubrimiento del catálogo y sala de noticias editorial."
       }
     }
   },
   "home": {
     "meta": {
       "title": "JamesXP — Noticias, tendencias y lanzamientos gaming",
-      "description": "JamesXP es la mesa independiente de James: titulares, cables Steam, gráficos RAWG y energía esports sin discurso de agencia."
+      "description": "JamesXP es la mesa independiente de James: titulares, cables Steam, gráficos IGDB y energía competitiva sin discurso de agencia."
     },
     "nav": {
       "home": "Inicio",
@@ -69,10 +69,8 @@
       "discover": "Descubrir",
       "discoverDesks": {
         "trends": "Tendencias",
-        "esports": "Esports",
         "topGames": "Top juegos",
-        "newReleases": "Nuevos lanzamientos",
-        "community": "Comunidad"
+        "newReleases": "Nuevos lanzamientos"
       },
       "more": "Más",
       "seeAll": "VER TODO",
@@ -89,14 +87,14 @@
     "hero": {
       "kicker": "Noticias · Parches · Drops · Esports",
       "title": "El cable del jugador — análisis, verdad sin humo y gráficos que se refrescan mientras lees",
-      "description": "JamesXP es un newsroom en solitario pensado para velocidad: titulares Steam, latidos del catálogo RAWG y un layout que se siente más IGN que un deck comercial.",
+      "description": "JamesXP es un newsroom en solitario pensado para velocidad: titulares Steam, latidos del catálogo IGDB y un layout que se siente más IGN que un deck comercial.",
       "ctaPrimary": "Abrir la sala de noticias",
       "ctaSecondary": "Ver nuevos lanzamientos",
       "a11y": {
         "ctaPrimary": "Abrir la sala de noticias de JamesXP",
         "ctaSecondary": "Ir a la sección de nuevos lanzamientos en el inicio",
         "heroBackdrop": "Fotografía atmosférica de arena gaming",
-        "livePicks": "Selección en vivo desde RAWG"
+        "livePicks": "Selección en vivo desde IGDB"
       }
     },
     "intro": {
@@ -106,7 +104,18 @@
       "title": "Descubrir"
     },
     "featured": {
-      "imageAlt": "Spotlight destacado — selección en vivo desde RAWG"
+      "imageAlt": "Spotlight destacado — selección en vivo desde IGDB"
+    },
+    "upcoming": {
+      "title": "Próximos estrenos",
+      "seeAll": "VER TODO",
+      "tba": "Por confirmar",
+      "a11y": {
+        "section": "Próximos lanzamientos de juegos",
+        "cardImage": "Arte del juego",
+        "seeAllUpcoming": "Ver todos los próximos estrenos",
+        "loading": "Cargando próximos estrenos"
+      }
     },
     "story": {
       "title": "Por qué existe JamesXP",
@@ -155,7 +164,6 @@
         "allGenres": "Todos los géneros",
         "options": {
           "last14": "Últimos 14 días",
-          "trending": "Tendencias",
           "upcoming": "Próximos estrenos",
           "popular": "Mejor valorados",
           "added": "Más esperados",
@@ -177,7 +185,7 @@
       "a11y": {
         "section": "Nuevos lanzamientos",
         "list": "Juegos destacados",
-        "external": "Abrir ficha del juego en RAWG",
+        "external": "Abrir ficha del juego",
         "cardImage": "Arte del juego",
         "loading": "Cargando nuevos lanzamientos"
       }
@@ -197,9 +205,9 @@
     },
     "footer": {
       "linksColumnTitle": "Navegación",
-      "siteSummary": "JamesXP es una mesa de noticias gaming independiente: titulares Steam, escritorios de descubrimiento con RAWG y un layout pensado para escanear — sin relleno de agencia.",
+      "siteSummary": "JamesXP es una mesa de noticias gaming independiente: titulares Steam, escritorios de descubrimiento con IGDB y un layout pensado para escanear — sin relleno de agencia.",
       "sourcesColumnTitle": "Fuentes de datos",
-      "sourcesBody": "Las noticias provienen de las APIs públicas de noticias de Steam. Metadatos de juegos, gráficos y carriles de descubrimiento usan RAWG. Este sitio no ofrece “línea de tips” ni teléfono de soporte; es un front tipo medio sobre esos feeds públicos.",
+      "sourcesBody": "Las noticias provienen de las APIs públicas de noticias de Steam. Metadatos de juegos, gráficos y carriles de descubrimiento usan IGDB. Este sitio no ofrece “línea de tips” ni teléfono de soporte; es un front tipo medio sobre esos feeds públicos.",
       "links": [
         { "label": "Sala de noticias", "href": "/news" },
         { "label": "Descubrir escritorios", "href": "/explore" },
@@ -220,7 +228,7 @@
   "news": {
     "meta": {
       "title": "JamesXP — Sala de noticias",
-      "description": "Titulares Steam buscables, carril RAWG y layout editorial para cobertura gaming moderna."
+      "description": "Titulares Steam buscables, descubrimiento del catálogo y layout editorial para cobertura gaming moderna."
     },
     "pageTitle": "Sala de noticias",
     "hubEyebrow": "Mesa de inteligencia JamesXP",
@@ -243,7 +251,7 @@
     "a11y": {
       "search": "Buscar noticias gaming",
       "featured": "Artículo gaming destacado",
-      "rail": "Carril de juegos RAWG",
+      "rail": "Carril de juegos del catálogo",
       "pagination": "Paginación"
     }
   },
@@ -254,21 +262,20 @@
     "ctaHome": "Volver al inicio",
     "filters": {
       "title": "Afinar resultados",
-      "sortAria": "Explorar por",
+      "sortAria": "Ordenar por",
       "genreLabel": "Género",
       "playtimeLabel": "Tiempo para completar",
       "yearLabel": "Año de lanzamiento",
-      "metacriticLabel": "Puntuación mínima",
+      "metacriticLabel": "Puntuación crítica mínima",
       "searchLabel": "Buscar",
       "searchPlaceholder": "Título o palabra clave…",
       "clear": "Restablecer",
       "apply": "Aplicar",
       "sortOptions": {
-        "trending": "Tendencia",
-        "rating": "Comunidad",
+        "trending": "Más esperados",
+        "rating": "Mejor puntuados",
         "released": "Más recientes",
-        "metacritic": "Mejor valorados",
-        "added": "Más guardados"
+        "metacritic": "Mejor crítica"
       },
       "playtimeOptions": {
         "short": "Sesión corta",
@@ -280,66 +287,48 @@
       "trends": {
         "label": "Tendencias",
         "title": "Tendencias",
-        "intro": "Lo que la gente guarda, arranca y comenta ahora — un pulso vivo entre lanzamientos recientes."
-      },
-      "esports": {
-        "label": "Esports",
-        "title": "Esports",
-        "intro": "Multijugador competitivo con buenas notas de comunidad — picks actuales para tu watchlist y squad."
+        "intro": "Lo más hyped del catálogo IGDB — impulso de wishlist sin cortar por fecha."
       },
       "top-games": {
         "label": "Top juegos",
         "title": "Top juegos",
-        "intro": "Puntuaciones de crítica destacadas de los últimos años — títulos que merecen vaciar el backlog."
+        "intro": "Los mejor valorados de todos los tiempos — clásicos y modernos por nota de jugadores."
       },
       "new-releases": {
         "label": "Nuevos lanzamientos",
         "title": "Nuevos lanzamientos",
-        "intro": "Estrenos recién salidos, con lo más nuevo arriba — energía de día uno sin ruido."
-      },
-      "community": {
-        "label": "Comunidad",
-        "title": "Comunidad",
-        "intro": "Picks indie con impulso — terreno fértil para spotlights, guías y favoritos de lectores."
+        "intro": "Estrenos de los últimos meses, con lo más nuevo arriba."
       }
     },
     "meta": {
       "default": {
         "title": "Descubrir",
-        "description": "Explora tendencias, esports, top juegos, nuevos lanzamientos y comunidad — descubrimiento curado en JamesXP."
+        "description": "Explora tendencias, top juegos y nuevos lanzamientos — descubrimiento curado en JamesXP."
       },
       "desks": {
         "trends": {
           "title": "Tendencias",
-          "description": "Lo que la gente arranca y comenta ahora mismo."
-        },
-        "esports": {
-          "title": "Esports",
-          "description": "Multijugador competitivo con buenas valoraciones."
+          "description": "Lo más esperado y con más hype del catálogo."
         },
         "top-games": {
           "title": "Top juegos",
-          "description": "Puntuaciones de crítica destacadas en lanzamientos recientes."
+          "description": "Mejor puntuados de todos los tiempos."
         },
         "new-releases": {
           "title": "Nuevos lanzamientos",
           "description": "Estrenos recientes, lo más nuevo primero."
-        },
-        "community": {
-          "title": "Comunidad",
-          "description": "Picks indie con energía de spotlight."
         }
       }
     }
   },
   "hubCommon": {
-    "missingKeyTitle": "Conecta RAWG para cargar esta parrilla",
-    "missingKeyBody": "Define RAWG_API_KEY en tu entorno (ver .env.example). JamesXP obtiene catálogos en servidor con ISR.",
-    "errorTitle": "RAWG no respondió",
+    "missingKeyTitle": "Conecta IGDB para cargar esta parrilla",
+    "missingKeyBody": "Define TWITCH_CLIENT_ID y TWITCH_CLIENT_SECRET en tu entorno (ver .env.example). JamesXP obtiene el catálogo desde IGDB en servidor con ISR.",
+    "errorTitle": "IGDB no respondió",
     "errorBody": "El servicio de juegos no está disponible temporalmente. Vuelve a intentarlo en unos minutos.",
     "emptyTitle": "Ningún juego coincide con este hub",
-    "emptyBody": "Los filtros pueden ser muy estrictos o el catálogo cambió. Actualiza más tarde o abre RAWG desde los charts del inicio.",
-    "openRawg": "Abrir en RAWG",
+    "emptyBody": "Los filtros pueden ser muy estrictos o el catálogo cambió. Actualiza más tarde o revisa los charts del inicio.",
+    "openIgdb": "Abrir en IGDB",
     "viewGame": "Ver juego",
     "userRating": "Puntuación usuarios",
     "metacritic": "Metacritic",
@@ -354,11 +343,11 @@
     "carouselDotsGroup": "Páginas del carrusel",
     "carouselGoToSlide": "Ir a la página {n}",
     "carouselNumeric": "{current} / {total}",
-    "dataAttribution": "Fuente · RAWG",
+    "dataAttribution": "Fuente · IGDB",
     "a11y": {
-      "feedSection": "Listado RAWG de juegos para este hub",
-      "gameList": "Juegos de RAWG para este hub",
-      "externalGame": "Abre el juego en RAWG en una pestaña nueva"
+      "feedSection": "Listado IGDB de juegos para este hub",
+      "gameList": "Juegos de IGDB para este hub",
+      "externalGame": "Abre el juego en IGDB en una pestaña nueva"
     }
   },
   "hub": {
@@ -366,28 +355,28 @@
       "metaTitle": "Análisis — JamesXP",
       "metaDescription": "Críticas, puntuaciones y largos de James — hub en construcción.",
       "title": "Análisis",
-      "body": "Aquí vivirán las críticas extensas, tarjetas de puntuación y rerankings estacionales. Mientras llega el CMS, entra en la sala de noticias o revisa los gráficos RAWG del inicio.",
+      "body": "Aquí vivirán las críticas extensas, tarjetas de puntuación y rerankings estacionales. Mientras llega el CMS, entra en la sala de noticias o revisa los gráficos del inicio.",
       "ctaHome": "Volver al inicio",
       "feedTitle": "Destacados en Metacritic",
       "feedSubtitle": "Títulos con Metacritic 70–100, ordenados por nota de críticos — punto de partida para cobertura de análisis."
     },
     "trending": {
       "metaTitle": "Tendencias — JamesXP",
-      "metaDescription": "Lo que la comunidad arranca ahora — con orden RAWG y pronto capas de comentario de James.",
+      "metaDescription": "Lo que la comunidad arranca ahora — impulsado por el catálogo IGDB y pronto capas de comentario de James.",
       "title": "Tendencias",
-      "body": "Tendencias es el pulso en vivo: instalaciones nuevas, clips virales y drops sorpresa. Pronto añadiremos anotaciones de James sobre el orden trending de RAWG.",
+      "body": "Tendencias es el pulso en vivo: instalaciones nuevas, clips virales y drops sorpresa. Pronto añadiremos anotaciones de James sobre el hype del catálogo.",
       "ctaHome": "Volver al inicio",
       "feedTitle": "Tendencias",
       "feedSubtitle": "Lo que la gente guarda, arranca y comenta ahora mismo."
     },
     "upcoming": {
       "metaTitle": "Próximos juegos — JamesXP",
-      "metaDescription": "Radar de lanzamientos — fechas desde el catálogo público RAWG.",
+      "metaDescription": "Radar de lanzamientos — fechas desde el catálogo público de IGDB.",
       "title": "Próximos juegos",
-      "body": "Sigue los próximos 90 días con filtros listos para calendario. Los datos vienen del orden \"upcoming\" de RAWG mientras James añade contexto editorial.",
+      "body": "Sigue los próximos 90 días con filtros listos para calendario. Las fechas de estreno vienen de IGDB mientras James añade contexto editorial.",
       "ctaHome": "Volver al inicio",
       "feedTitle": "Radar de lanzamientos",
-      "feedSubtitle": "Fechas futuras en RAWG, salidas más próximas primero — ideal para calendario y adelantos."
+      "feedSubtitle": "Fechas futuras del catálogo, salidas más próximas primero — ideal para adelantos."
     },
     "esports": {
       "metaTitle": "Esports — JamesXP",
@@ -402,25 +391,25 @@
       "metaTitle": "Guías — JamesXP",
       "metaDescription": "Builds, rutas de progreso y tips de temporada — curadas por James.",
       "title": "Guías",
-      "body": "Las guías vivirán aquí como walkthroughs evergreen con vídeo complementario. Hasta el lanzamiento, usa los filtros del inicio para explorar géneros vía RAWG.",
+      "body": "Las guías vivirán aquí como walkthroughs evergreen con vídeo complementario. Hasta el lanzamiento, usa los filtros del inicio para explorar géneros del catálogo.",
       "ctaHome": "Volver al inicio",
       "feedTitle": "Estantería RPG para guías",
-      "feedSubtitle": "Catálogo rol de RAWG ordenado por nota de comunidad — buen caldo para guías largas."
+      "feedSubtitle": "Catálogo de rol ordenado por nota de comunidad — buen caldo para guías largas."
     },
     "topGames": {
       "metaTitle": "Top juegos — JamesXP",
-      "metaDescription": "Ranking por Metacritic desde RAWG — Metascores en ventana reciente.",
+      "metaDescription": "Los mejor valorados del catálogo IGDB — clásicos y modernos por puntuación.",
       "title": "Top juegos",
-      "body": "Este escritorio obtiene un pool Metacritic desde RAWG (Metascores ~70–100) en ventana reciente y lo reordena con un score híbrido dominado por críticos (comunidad, antigüedad, momentum `added`) — ISR.",
+      "body": "Este escritorio destaca los juegos mejor puntuados del catálogo (notas altas con suficiente volumen) y los ordena para descubrir títulos que merecen el fin de semana.",
       "ctaHome": "Volver al inicio",
       "feedTitle": "Top juegos",
-      "feedSubtitle": "Puntuaciones de crítica destacadas de los últimos años — títulos que merecen el fin de semana."
+      "feedSubtitle": "Puntuaciones destacadas de todos los tiempos — títulos que merecen el fin de semana."
     },
     "releases": {
       "metaTitle": "Lanzamientos — JamesXP",
       "metaDescription": "Listas de salida, parches day-one y drops sorpresa — el radar de lanzamientos de JamesXP.",
       "title": "Lanzamientos",
-      "body": "Lanzamientos centraliza todo lo que golpea tiendas digitales. Cruza con el módulo \"Nuevos lanzamientos\" del inicio para filtros RAWG.",
+      "body": "Lanzamientos centraliza todo lo que golpea tiendas digitales. Cruza con el módulo \"Nuevos lanzamientos\" del inicio para filtrar el catálogo.",
       "ctaHome": "Volver al inicio",
       "feedTitle": "Nuevos lanzamientos",
       "feedSubtitle": "Estrenos recién salidos, con lo más nuevo arriba."
@@ -468,7 +457,7 @@
     "playtimeBeat": {
       "title": "Cuánto dura",
       "subtitle": "Estimaciones de duración con forma comunitaria a partir de promedios del catálogo — compara historia principal, extras y al 100 %.",
-      "disclaimer": "Los modos se estiman desde promedios de RAWG con ratios de finalización habituales. No son datos oficiales de HowLongToBeat.",
+      "disclaimer": "Los modos se estiman desde promedios de la comunidad con ratios de finalización habituales. No son datos oficiales de HowLongToBeat.",
       "main": "Historia principal",
       "extras": "Principal + extras",
       "completionist": "Completista",

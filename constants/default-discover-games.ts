@@ -33,7 +33,7 @@ export const getDefaultDiscoverGames = (
       subtitle: item.subtitle,
       coverSrc: src,
       coverAlt: `${cardPrefix}: ${item.title}`,
-      href: `/${locale}#trending`,
+      href: `/${locale}#upcoming`,
     };
   });
 };

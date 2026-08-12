@@ -18,7 +18,7 @@ export const releasedBetweenRollingYears = (years: number): string => {
   return `${formatRawgIsoUtc(start)},${formatRawgIsoUtc(end)}`;
 };
 
-/** Reduce DLC / edition noise on discovery lists (matches RAWG dashboard behaviour). */
+/** Reduce DLC / edition noise on discovery lists (matches IGDB dashboard behaviour). */
 export const catalogListingExclusions = (): Pick<
   RawgGamesQuery,
   "excludeAdditions" | "excludeParents"
@@ -28,9 +28,9 @@ export const catalogListingExclusions = (): Pick<
 });
 
 /**
- * Whether a RAWG `released` date (YYYY-MM-DD prefix) falls in the same UTC calendar
+ * Whether a IGDB `released` date (YYYY-MM-DD prefix) falls in the same UTC calendar
  * window as {@link releasedBetweenRollingDays} — aligns server validation with the
- * `dates` query sent to RAWG.
+ * `dates` query sent to IGDB.
  */
 export const isReleasedInRollingDayWindow = (
   released: string | null | undefined,
@@ -51,7 +51,7 @@ export const isReleasedInRollingDayWindow = (
 };
 
 /**
- * Trending uses RAWG `-added` (wishlist/backlog momentum). Restrict to titles released
+ * Trending uses IGDB `-added` (wishlist/backlog momentum). Restrict to titles released
  * within this window so decade-old catalogue spikes don’t dominate “trending”.
  */
 export const trendingEligibleReleaseDates = (): string =>
@@ -60,3 +60,15 @@ export const trendingEligibleReleaseDates = (): string =>
 /** Contemporary chart for “top by rating” hubs — avoids retro catalogue flooding the desk. */
 export const topRatedEligibleReleaseDates = (): string =>
   releasedBetweenRollingYears(6);
+
+/**
+ * Upcoming rail: from tomorrow through the next N days (UTC), earliest ship dates first.
+ */
+export const upcomingReleaseDatesWindow = (daysAhead = 90): string => {
+  const today = new Date();
+  const start = new Date(today);
+  start.setUTCDate(start.getUTCDate() + 1);
+  const end = new Date(start);
+  end.setUTCDate(end.getUTCDate() + Math.max(daysAhead - 1, 0));
+  return `${formatRawgIsoUtc(start)},${formatRawgIsoUtc(end)}`;
+};

@@ -1,6 +1,6 @@
 import type { RawgGameResult, RawgScreenshot } from "@/types/rawg";
 
-/** Target widths for RAWG `/media/resize/{w}/{h}/` CDN paths. */
+/** Target widths for IGDB `/media/resize/{w}/{h}/` CDN paths. */
 export type RawgImagePreset = "card" | "cardLarge" | "hero" | "backdrop";
 
 const PRESET_WIDTH: Record<RawgImagePreset, number> = {
@@ -13,7 +13,7 @@ const PRESET_WIDTH: Record<RawgImagePreset, number> = {
 const RESIZE_PATH = /\/media\/resize\/(\d+)\/([^/]+)\//;
 
 /**
- * Requests a larger variant from RAWG's resize CDN when the URL uses `/resize/{w}/`.
+ * Requests a larger variant from IGDB's resize CDN when the URL uses `/resize/{w}/`.
  * Non-resize URLs (e.g. full screenshots) are returned unchanged.
  */
 export const upgradeRawgImageUrl = (

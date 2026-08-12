@@ -12,21 +12,17 @@ import {
   hasActiveExploreFilters,
 } from "@/lib/explore-filters";
 import type { ExploreDesk } from "@/lib/explore-desk";
-import type { PlaytimeBand } from "@/lib/playtime-estimates";
-import { interactiveChipClassName } from "@/lib/styles/interactive";
 import { cn } from "@/lib/utils";
 
 export type ExploreFilterPanelCopy = {
   title: string;
   genreLabel: string;
-  playtimeLabel: string;
   yearLabel: string;
   metacriticLabel: string;
   searchLabel: string;
   searchPlaceholder: string;
   clear: string;
   apply: string;
-  playtimeOptions: Record<PlaytimeBand, string>;
   genreOptions: { id: number; label: string }[];
 };
 
@@ -124,42 +120,6 @@ export const ExploreFilterPanel = ({
             />
           </form>
         </div>
-
-        <fieldset className="space-y-2">
-          <legend className="text-xs font-medium text-[var(--color-text-muted)]">
-            {copy.playtimeLabel}
-          </legend>
-          <div className="flex flex-wrap gap-2">
-            {(
-              Object.entries(copy.playtimeOptions) as [PlaytimeBand, string][]
-            ).map(([band, label]) => {
-              const active = filters.playtimeBand === band;
-              return (
-                <button
-                  key={band}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() =>
-                    navigate(
-                      updateFilters(filters, {
-                        playtimeBand: active ? undefined : band,
-                      }),
-                    )
-                  }
-                  className={cn(
-                    interactiveChipClassName,
-                    "rounded-[var(--radius-pill)] border px-3 py-1.5 text-xs font-medium focus-visible:outline-[var(--color-data-accent)]",
-                    active
-                      ? "border-[var(--color-data-accent)] bg-[var(--color-data-accent)]/12 text-[var(--color-data-accent)]"
-                      : "border-[var(--color-border)]/40 text-[var(--color-text-primary)]/85 hover:border-[var(--color-data-accent)]/40",
-                  )}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-        </fieldset>
 
         <div className="space-y-2">
           <label

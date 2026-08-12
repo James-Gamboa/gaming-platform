@@ -10,7 +10,6 @@ import {
   Gamepad2,
   Rocket,
   Star,
-  TrendingUp,
   type LucideIcon,
 } from "lucide-react";
 
@@ -55,7 +54,6 @@ const FILTER_ICONS: Record<
   LucideIcon
 > = {
   last14: CalendarClock,
-  trending: TrendingUp,
   upcoming: Rocket,
   added: Flame,
   popular: Star,

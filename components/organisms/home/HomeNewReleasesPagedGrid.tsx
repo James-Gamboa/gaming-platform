@@ -231,7 +231,52 @@ export const HomeNewReleasesPagedGrid = ({
   };
 
   if (slides.length === 0) {
-    return null;
+    return (
+      <div className={cn("space-y-5", className)}>
+        <Suspense fallback={null}>
+          <HomeNewReleasesFilterBar
+            locale={locale}
+            genres={genres}
+            copy={filterCopy}
+            currentFilter={currentFilter}
+            currentGenreId={currentGenreId}
+            layout="bar"
+            className="lg:hidden"
+          />
+        </Suspense>
+        <div className="lg:flex lg:items-start lg:gap-6 xl:gap-8">
+          <aside
+            aria-label={filterCopy.filterLabel}
+            className="hidden shrink-0 lg:block lg:w-[min(100%,15.5rem)] xl:w-60"
+          >
+            <div className="sticky top-28">
+              <Suspense fallback={null}>
+                <HomeNewReleasesFilterBar
+                  locale={locale}
+                  genres={genres}
+                  copy={filterCopy}
+                  currentFilter={currentFilter}
+                  currentGenreId={currentGenreId}
+                  layout="rail"
+                />
+              </Suspense>
+            </div>
+          </aside>
+          <div className="min-w-0 flex-1 rounded-[1.25rem] border border-dashed border-[var(--color-border)]/40 px-6 py-14 text-center">
+            <p className="text-sm font-medium text-[var(--color-text-primary)]">
+              {locale === "es"
+                ? "No hay juegos para este filtro todavía."
+                : "No games for this filter yet."}
+            </p>
+            <p className="mt-2 text-sm text-[var(--color-text-muted)]">
+              {locale === "es"
+                ? "Prueba otra vista del menú o vuelve en unos minutos."
+                : "Try another view in the menu, or check back in a few minutes."}
+            </p>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   return (

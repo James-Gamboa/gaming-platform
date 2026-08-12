@@ -1,6 +1,6 @@
 /**
  * Keeps sexually-oriented catalog titles off discovery rails and game detail routes.
- * Uses RAWG tags/genres/ESRB when present, plus title/slug heuristics (“porn pack”, etc.).
+ * Uses IGDB tags/genres/ESRB when present, plus title/slug heuristics (“porn pack”, etc.).
  */
 
 export type RawgCatalogSignals = {
@@ -14,7 +14,7 @@ export type RawgCatalogSignals = {
 
 const BLOCKED_GENRE_SLUGS = new Set(["adult"]);
 
-/** Exact tag slugs known on RAWG / common sexual-content buckets */
+/** Exact tag slugs known on IGDB / common sexual-content buckets */
 const BLOCKED_TAG_SLUGS = new Set([
   "nsfw",
   "adult",
@@ -126,4 +126,4 @@ export const filterNonAdultCatalogGames = <T extends RawgCatalogSignals>(
 ): T[] => games.filter((g) => !isAdultOrientedCatalogEntry(g));
 
 export const catalogAdultFilterDisabled = (): boolean =>
-  process.env.RAWG_DISABLE_ADULT_FILTER?.trim() === "1";
+  process.env.CATALOG_DISABLE_ADULT_FILTER?.trim() === "1";

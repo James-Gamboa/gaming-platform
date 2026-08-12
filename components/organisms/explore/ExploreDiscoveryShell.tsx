@@ -5,7 +5,7 @@ import { ExploreSortChips } from "@/components/molecules/explore/ExploreSortChip
 import { HubGamesFeed } from "@/components/organisms/hub/HubGamesFeed";
 import type { getMessages } from "@/lang/getMessages";
 import type { Locale } from "@/lang/locales";
-import type { ExploreDesk } from "@/lib/explore-desk";
+import { EXPLORE_DESK_VALUES, type ExploreDesk } from "@/lib/explore-desk";
 import { exploreDeskToHubSlug } from "@/lib/explore-desk";
 import type { ExploreFilters } from "@/lib/explore-filters";
 import { fetchRawgGenres } from "@/lib/rawg/rawg-fetch";
@@ -31,23 +31,18 @@ export const ExploreDiscoveryShell = async ({
     .map((genre) => ({ id: genre.id, label: genre.name }));
 
   const deskLabels = Object.fromEntries(
-    (Object.keys(explore.desks) as ExploreDesk[]).map((key) => [
-      key,
-      explore.desks[key].title,
-    ]),
+    EXPLORE_DESK_VALUES.map((key) => [key, explore.desks[key].title]),
   ) as Record<ExploreDesk, string>;
 
   const filterCopy = {
     title: explore.filters.title,
     genreLabel: explore.filters.genreLabel,
-    playtimeLabel: explore.filters.playtimeLabel,
     yearLabel: explore.filters.yearLabel,
     metacriticLabel: explore.filters.metacriticLabel,
     searchLabel: explore.filters.searchLabel,
     searchPlaceholder: explore.filters.searchPlaceholder,
     clear: explore.filters.clear,
     apply: explore.filters.apply,
-    playtimeOptions: explore.filters.playtimeOptions,
     genreOptions,
   };
 

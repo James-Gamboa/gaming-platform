@@ -302,7 +302,7 @@ export const PlatformSearch = ({
       role="listbox"
       aria-label={labels.a11y.results}
       className={cn(
-        "overflow-hidden rounded-[18px] border border-[var(--color-border)]/35 bg-[var(--color-overlay-dark-medium)] shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-[var(--blur-backdrop-strong)]",
+        "overflow-hidden rounded-[18px] border border-[var(--color-border)]/50 bg-[var(--color-surface-elevated)] shadow-[0_24px_80px_rgba(0,0,0,0.75)]",
         variant === "desktop" &&
           "absolute left-0 right-0 top-[calc(100%+0.5rem)] z-[60]",
         variant === "mobile" && "mt-3",
@@ -503,7 +503,7 @@ export const PlatformSearch = ({
           />
           <div
             ref={mobileShellRef}
-            className="relative mx-3 mt-[max(0.75rem,env(safe-area-inset-top))] rounded-[20px] border border-[var(--color-border)]/35 bg-[var(--color-overlay-dark-medium)] p-3 shadow-[0_24px_80px_rgba(0,0,0,0.65)] backdrop-blur-[var(--blur-backdrop-strong)]"
+            className="relative mx-3 mt-[max(0.75rem,env(safe-area-inset-top))] rounded-[20px] border border-[var(--color-border)]/50 bg-[var(--color-surface-elevated)] p-3 shadow-[0_24px_80px_rgba(0,0,0,0.75)]"
           >
             <div className="mb-2 flex items-center justify-between gap-2">
               <p className="text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">

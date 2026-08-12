@@ -15,13 +15,13 @@ export const HUB_CAROUSEL_SLIDE_SIZE = 24;
 /** Maximum slides prefetched on the server (no client paging / no loading UI). */
 export const HUB_CAROUSEL_MAX_SLIDES = 6;
 
-const MAX_RAWG_PAGES = 12;
+const MAX_IGDB_PAGES = 12;
 
 /**
- * Prefetch deduped catalog rows across several RAWG pages, then chunk into fixed-size slides.
+ * Prefetch deduped catalog rows across several IGDB pages, then chunk into fixed-size slides.
  * All work runs on the server so the carousel can swap slides without async states.
  *
- * @returns `null` when the first RAWG request fails (missing key already handled upstream).
+ * @returns `null` when the first IGDB request fails (missing key already handled upstream).
  */
 export const fetchHubCarouselSlides = async (
   slug: HubDeskSlug,
@@ -37,7 +37,7 @@ export const fetchHubCarouselSlides = async (
 
   let rawgPage = 1;
 
-  while (rawgPage <= MAX_RAWG_PAGES && collected.length < cap) {
+  while (rawgPage <= MAX_IGDB_PAGES && collected.length < cap) {
     const payload = await fetchRawgGames({ ...query, page: rawgPage });
     if (!payload) {
       return rawgPage === 1 ? null : chunkIntoSlides(collected, cap);

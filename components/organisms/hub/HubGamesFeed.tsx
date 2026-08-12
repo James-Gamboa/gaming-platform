@@ -7,7 +7,7 @@ import type { getMessages } from "@/lang/getMessages";
 import type { Locale } from "@/lang/locales";
 import type { ExploreFilters } from "@/lib/explore-filters";
 import { fetchHubCarouselSlides } from "@/lib/rawg/hub-carousel-slides";
-import { hasRawgCredentials } from "@/lib/rawg/rawg-fetch";
+import { hasCatalogCredentials } from "@/lib/rawg/rawg-fetch";
 import type { HubDeskSlug } from "@/types/hub-desk";
 
 export type HubGamesFeedProps = {
@@ -32,7 +32,7 @@ export const HubGamesFeed = async ({
   const wrapStage = (node: ReactNode): JSX.Element =>
     embedded ? <>{node}</> : <HomeStage>{node}</HomeStage>;
 
-  if (!hasRawgCredentials()) {
+  if (!hasCatalogCredentials()) {
     return wrapStage(
       <div
         role="status"

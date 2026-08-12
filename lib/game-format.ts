@@ -30,10 +30,17 @@ export const formatPlaytime = (hours: number, locale: Locale): string => {
   return `${hours} h average`;
 };
 
-export const getPlatformNames = (game: RawgGameDetail): string[] =>
-  (game.parent_platforms ?? [])
+export const getPlatformNames = (game: RawgGameDetail): string[] => {
+  const fromParent = (game.parent_platforms ?? [])
     .map((entry) => entry.platform?.name)
     .filter((name): name is string => Boolean(name));
+  if (fromParent.length > 0) {
+    return fromParent;
+  }
+  return (game.platforms ?? [])
+    .map((entry) => entry.platform?.name)
+    .filter((name): name is string => Boolean(name));
+};
 
 export const getGenreNames = (game: RawgGameDetail): string[] =>
   (game.genres ?? []).map((g) => g.name);

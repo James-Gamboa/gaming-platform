@@ -56,10 +56,10 @@ const resolveStatusChip = (
   if (filter === "upcoming" || (offset !== null && offset > 0)) {
     return "comingSoon";
   }
-  if (filter === "trending") {
+  if (filter === "added") {
     return "trending";
   }
-  if (filter === "added" || filter === "popular") {
+  if (filter === "popular") {
     return "mostPlayed";
   }
   if (offset === 0) {

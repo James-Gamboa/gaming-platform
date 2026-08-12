@@ -13,6 +13,11 @@ export const proxy = (request: NextRequest) => {
     return NextResponse.next();
   }
 
+  /** Keep App Router handlers under `/api/*` out of the locale redirect. */
+  if (pathname === "/api" || pathname.startsWith("/api/")) {
+    return NextResponse.next();
+  }
+
   const segments = pathname.split("/").filter(Boolean);
   const firstSegment = segments[0];
 
@@ -40,5 +45,5 @@ export const proxy = (request: NextRequest) => {
 };
 
 export const config = {
-  matcher: ["/((?!_next|favicon.ico).*)"],
+  matcher: ["/((?!_next|favicon.ico|api(?:/|$)).*)"],
 };

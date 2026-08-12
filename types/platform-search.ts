@@ -1,8 +1,5 @@
 export type PlatformSearchResultType =
-  | "game"
-  | "genre"
-  | "developer"
-  | "franchise";
+  "game" | "genre" | "developer" | "franchise";
 
 export type PlatformSearchGameResult = {
   type: "game";

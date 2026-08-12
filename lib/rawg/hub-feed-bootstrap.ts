@@ -4,13 +4,13 @@ import type { HubDeskSlug } from "@/types/hub-desk";
 import type { RawgGameResult, RawgGamesListResponse } from "@/types/rawg";
 
 export type HubFeedBootstrap = {
-  /** First visible slice for this RAWG page */
+  /** First visible slice for this IGDB page */
   primary: RawgGameResult[];
-  /** Remaining hybrid-ranked rows from the same RAWG response (topGames only) */
+  /** Remaining hybrid-ranked rows from the same IGDB response (topGames only) */
   prefetchTail: RawgGameResult[];
-  /** Following RAWG `page` query value after this response */
+  /** Following IGDB `page` query value after this response */
   nextRawgPage: number;
-  /** Whether RAWG reports another `/games` page via `next` */
+  /** Whether IGDB reports another `/games` page via `next` */
   hasRemoteMore: boolean;
 };
 
@@ -26,7 +26,7 @@ const partitionTopGamesHybridSlices = (
 };
 
 /**
- * Normalizes one RAWG `/games` page into UI slices + pagination hints for hub feeds.
+ * Normalizes one IGDB `/games` page into UI slices + pagination hints for hub feeds.
  */
 export const buildHubFeedBootstrap = (
   slug: HubDeskSlug,

@@ -1,6 +1,6 @@
 import type { Locale } from "@/lang/locales";
 
-/** HowLongToBeat-style buckets derived from RAWG community average hours. */
+/** HowLongToBeat-style buckets derived from IGDB community average hours. */
 export type PlaytimeEstimateBucket = {
   key: "main" | "extras" | "completionist" | "average";
   hours: number;
@@ -8,7 +8,7 @@ export type PlaytimeEstimateBucket = {
 };
 
 export type PlaytimeEstimates = {
-  /** Source average from RAWG (`playtime` field), in hours. */
+  /** Source average from IGDB (`playtime` field), in hours. */
   sourceAverageHours: number;
   buckets: PlaytimeEstimateBucket[];
   hasData: boolean;
@@ -22,8 +22,8 @@ const roundHours = (value: number): number =>
   value < 1 ? Math.max(1, Math.round(value)) : Math.round(value);
 
 /**
- * Estimates HLTB-style durations from RAWG's community-reported average.
- * RAWG does not expose per-mode playtimes; ratios follow common catalog patterns.
+ * Estimates HLTB-style durations from IGDB's community-reported average.
+ * IGDB does not expose per-mode playtimes; ratios follow common catalog patterns.
  */
 export const buildPlaytimeEstimates = (
   averageHours: number,
@@ -65,7 +65,7 @@ export const formatPlaytimeHours = (hours: number, locale: Locale): string => {
 
 export type PlaytimeBand = "short" | "medium" | "long";
 
-/** Matches explore filter buckets against RAWG average hours when present. */
+/** Matches explore filter buckets against IGDB average hours when present. */
 export const matchesPlaytimeBand = (
   hours: number | undefined,
   band: PlaytimeBand,

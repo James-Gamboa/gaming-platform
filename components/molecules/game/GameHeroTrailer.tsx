@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 
+import { getYoutubeVideoId, isYoutubeMovie } from "@/lib/game-trailer";
 import type { RawgMovieItem } from "@/types/rawg-game-detail";
 import { cn } from "@/lib/utils";
 
@@ -25,7 +26,7 @@ export const GameHeroTrailer = ({
   const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
-    if (!movie) {
+    if (!movie || isYoutubeMovie(movie)) {
       return;
     }
     const el = videoRef.current;
@@ -45,6 +46,30 @@ export const GameHeroTrailer = ({
         <p className="max-w-xs text-sm leading-relaxed text-[var(--color-text-primary)]/70">
           {copy.trailerUnavailable}
         </p>
+      </aside>
+    );
+  }
+
+  const youtubeId = getYoutubeVideoId(movie);
+
+  if (youtubeId) {
+    return (
+      <aside className="w-full">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-text-accent)]">
+          {copy.featuredTrailer}
+        </p>
+        <section className="overflow-hidden rounded-2xl border border-[var(--color-border)]/40 bg-black shadow-[var(--shadow-card)] ring-1 ring-white/10">
+          <iframe
+            title={`${movie.name || gameName} trailer`}
+            src={`https://www.youtube.com/embed/${youtubeId}?rel=0`}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="aspect-video w-full bg-black"
+          />
+          <p className="border-t border-white/10 bg-black/55 px-3 py-2 text-sm font-medium text-[var(--color-text-primary)] backdrop-blur-sm">
+            {movie.name || gameName}
+          </p>
+        </section>
       </aside>
     );
   }

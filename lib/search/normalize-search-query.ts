@@ -1,7 +1,7 @@
 export const MIN_SEARCH_QUERY_LENGTH = 2;
 
-/** Soft cap for outbound RAWG `search` params (URL safety only — not a UI limit). */
-export const RAWG_SEARCH_PARAM_MAX_LENGTH = 512;
+/** Soft cap for outbound IGDB `search` params (URL safety only — not a UI limit). */
+export const CATALOG_SEARCH_PARAM_MAX_LENGTH = 512;
 
 /** Soft cap for API route validation (abuse guard, not UX). */
 export const SEARCH_QUERY_API_MAX_LENGTH = 2048;
@@ -45,17 +45,17 @@ export const normalizeSearchQuery = (raw: string): string | null => {
   return trimmed;
 };
 
-/** RAWG API param encoding — long phrases are truncated only at the network boundary. */
-export const toRawgSearchParam = (query: string): string => {
+/** Catalog API search param encoding — long phrases are truncated only at the network boundary. */
+export const toCatalogSearchParam = (query: string): string => {
   const trimmed = query.trim();
-  if (trimmed.length <= RAWG_SEARCH_PARAM_MAX_LENGTH) {
+  if (trimmed.length <= CATALOG_SEARCH_PARAM_MAX_LENGTH) {
     return trimmed;
   }
-  return trimmed.slice(0, RAWG_SEARCH_PARAM_MAX_LENGTH);
+  return trimmed.slice(0, CATALOG_SEARCH_PARAM_MAX_LENGTH);
 };
 
 /**
- * Unique RAWG `search` strings to query in parallel (spacing / casing variants).
+ * Unique IGDB `search` strings to query in parallel (spacing / casing variants).
  * Caps variant count for performance on very long phrases — not input length.
  */
 export const buildSearchQueryVariants = (raw: string): string[] => {
@@ -92,7 +92,7 @@ export const buildSearchQueryVariants = (raw: string): string[] => {
     .slice(0, MAX_SEARCH_VARIANTS);
 };
 
-/** Collapsed query as a RAWG slug candidate — "star field" → "starfield". */
+/** Collapsed query as an IGDB slug candidate — "star field" → "starfield". */
 export const toSearchSlugCandidate = (raw: string): string | null => {
   const collapsed = collapseSearchSpaces(raw);
   if (collapsed.length < MIN_SEARCH_QUERY_LENGTH) {
