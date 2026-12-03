@@ -26,7 +26,7 @@ const shouldBypassOptimizer = (
   if (unoptimized != null) {
     return unoptimized;
   }
-  return typeof src === "string" && /^https?:\/\//i.test(src);
+  return typeof src === "string" && isHttpUrl(src);
 };
 
 /**
