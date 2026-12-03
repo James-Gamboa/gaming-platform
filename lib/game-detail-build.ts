@@ -47,31 +47,28 @@ const inferModes = (
     .flatMap((t) => [t.slug, t.name])
     .join(" ")
     .toLowerCase();
+  const words = haystack.split(/[^a-z0-9_]+/);
+  const hasAny = (...terms: string[]) =>
+    terms.some((term) => haystack.includes(term));
+  // "a[s-]?b" written without a regular expression: joined, spaced or hyphenated.
+  const pair = (a: string, b: string) => [a + b, `${a} ${b}`, `${a}-${b}`];
   const modes: string[] = [];
   const add = (en: string, es: string, match: boolean) => {
     if (match) {
       modes.push(locale === "es" ? es : en);
     }
   };
-  add(
-    "Single-player",
-    "Un jugador",
-    /single[\s-]?player|singleplayer/.test(haystack),
-  );
-  add(
-    "Multiplayer",
-    "Multijugador",
-    /multi[\s-]?player|multiplayer/.test(haystack),
-  );
+  add("Single-player", "Un jugador", hasAny(...pair("single", "player")));
+  add("Multiplayer", "Multijugador", hasAny(...pair("multi", "player")));
   add(
     "Co-op",
     "Cooperativo",
-    /co[\s-]?op|cooperative|cooperativ/.test(haystack),
+    hasAny(...pair("co", "op"), "cooperative", "cooperativ"),
   );
-  add("Split screen", "Pantalla dividida", /split[\s-]?screen/.test(haystack));
-  add("MMO", "MMO", /\bmmo\b|massively/.test(haystack));
-  add("Battle Royale", "Battle Royale", /battle[\s-]?royale/.test(haystack));
-  add("Online", "Online", /\bonline\b/.test(haystack));
+  add("Split screen", "Pantalla dividida", hasAny(...pair("split", "screen")));
+  add("MMO", "MMO", words.includes("mmo") || haystack.includes("massively"));
+  add("Battle Royale", "Battle Royale", hasAny(...pair("battle", "royale")));
+  add("Online", "Online", words.includes("online"));
   return modes;
 };
 

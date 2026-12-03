@@ -14,6 +14,11 @@ export type GameCoverImageProps = Omit<ImageProps, "quality"> & {
  * On Vercel, `/_next/image` often 400/403s when the optimizer fetches those hosts,
  * which shows as a broken icon even though titles load. Serve them directly.
  */
+const isHttpUrl = (value: string): boolean => {
+  const head = value.slice(0, 8).toLowerCase();
+  return head.startsWith("http://") || head.startsWith("https://");
+};
+
 const shouldBypassOptimizer = (
   src: ImageProps["src"],
   unoptimized: boolean | undefined,
