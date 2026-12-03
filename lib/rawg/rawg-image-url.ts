@@ -10,7 +10,29 @@ const PRESET_WIDTH: Record<RawgImagePreset, number> = {
   backdrop: 1920,
 };
 
-const RESIZE_PATH = /\/media\/resize\/(\d+)\/([^/]+)\//;
+const RESIZE_PREFIX = "/media/resize/";
+
+const isDigit = (ch: string): boolean => ch >= "0" && ch <= "9";
+
+/** Finds the first `/media/resize/{digits}/{segment}/` occurrence without regular expressions. */
+const matchResizePath = (value: string): [string, string] | null => {
+  let from = value.indexOf(RESIZE_PREFIX);
+  while (from !== -1) {
+    const widthStart = from + RESIZE_PREFIX.length;
+    let widthEnd = widthStart;
+    while (widthEnd < value.length && isDigit(value[widthEnd])) {
+      widthEnd += 1;
+    }
+    if (widthEnd > widthStart && value[widthEnd] === "/") {
+      const segEnd = value.indexOf("/", widthEnd + 1);
+      if (segEnd > widthEnd + 1) {
+        return [value.slice(widthStart, widthEnd), value.slice(widthEnd + 1, segEnd)];
+      }
+    }
+    from = value.indexOf(RESIZE_PREFIX, from + 1);
+  }
+  return null;
+};
 
 /**
  * Requests a larger variant from IGDB's resize CDN when the URL uses `/resize/{w}/`.
@@ -26,20 +48,20 @@ export const upgradeRawgImageUrl = (
 
   const trimmed = url.trim();
   const target = PRESET_WIDTH[preset];
-  const match = RESIZE_PATH.exec(trimmed);
+  const match = matchResizePath(trimmed);
 
   if (!match) {
     return trimmed;
   }
 
-  const currentWidth = Number.parseInt(match[1], 10);
+  const currentWidth = Number.parseInt(match[0], 10);
   if (!Number.isFinite(currentWidth) || currentWidth >= target) {
     return trimmed;
   }
 
   return trimmed.replace(
-    `/media/resize/${match[1]}/${match[2]}/`,
-    `/media/resize/${target}/${match[2]}/`,
+    `/media/resize/${match[0]}/${match[1]}/`,
+    `/media/resize/${target}/${match[1]}/`,
   );
 };
 

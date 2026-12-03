@@ -606,7 +606,7 @@ function SidebarMenuSkeleton({
 }) {
   // Random width between 50 to 90%.
   const [width] = React.useState(() => {
-    return `${Math.floor(Math.random() * 40) + 50}%`;
+    return `${Math.floor(randomFloat() * 40) + 50}%`;
   });
 
   return (
@@ -721,3 +721,8 @@ export {
   SidebarTrigger,
   useSidebar,
 };
+
+/** Uniform float in [0, 1) backed by the Web Crypto API. */
+function randomFloat(): number {
+  return crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+}

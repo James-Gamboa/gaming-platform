@@ -5,12 +5,12 @@ import { DEFAULT_EXPLORE_DESK } from "@/lib/explore-desk";
 
 export type HomeNavHash = "top" | "trending" | "new-releases" | "editorial";
 
-export const buildHomeNavHref = (locale: Locale, hash: HomeNavHash): string => {
-  if (hash === "top") {
+export const buildHomeNavHref = (locale: Locale, section: HomeNavHash): string => {
+  if (section === "top") {
     return `/${locale}`;
   }
 
-  return `/${locale}#${hash}`;
+  return `/${locale}#${section}`;
 };
 
 const hub = (locale: Locale, segment: string) => `/${locale}/${segment}`;
