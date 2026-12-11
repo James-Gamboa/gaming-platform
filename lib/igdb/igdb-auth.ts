@@ -56,8 +56,8 @@ const refreshToken = async (
     if (!res.ok) {
       return null;
     }
-    const data = (await res.json()) as TwitchTokenResponse;
-    if (!data.access_token || !data.expires_in) {
+    const data: unknown = await res.json();
+    if (!isTwitchTokenResponse(data)) {
       return null;
     }
     cachedToken = {
@@ -68,6 +68,21 @@ const refreshToken = async (
   } catch {
     return null;
   }
+};
+
+const isTwitchTokenResponse = (value: unknown): value is TwitchTokenResponse => {
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+  const { access_token: accessToken, expires_in: expiresIn } =
+    value as Record<string, unknown>;
+  return (
+    typeof accessToken === "string" &&
+    accessToken.length > 0 &&
+    typeof expiresIn === "number" &&
+    Number.isFinite(expiresIn) &&
+    expiresIn > 0
+  );
 };
 
 const withTimeout = (
@@ -105,13 +120,27 @@ export const getIgdbAccessToken = async (
     return cachedToken.accessToken;
   }
 
-  if (!inflightRefresh) {
-    inflightRefresh = refreshToken(clientId, clientSecret).finally(() => {
-      inflightRefresh = null;
-    });
+  const startRefresh = (): Promise<string | null> => {
+    if (!inflightRefresh) {
+      inflightRefresh = refreshToken(clientId, clientSecret).finally(() => {
+        inflightRefresh = null;
+      });
+    }
+    return inflightRefresh;
+  };
+
+  const joinedExisting = inflightRefresh !== null;
+  const refresh = startRefresh();
+
+  if (options.timeoutMs !== undefined) {
+    return withTimeout(refresh, options.timeoutMs);
   }
 
-  return options.timeoutMs === undefined
-    ? inflightRefresh
-    : withTimeout(inflightRefresh, options.timeoutMs);
+  const token = await refresh;
+  // A caller that joined a refresh already in flight may have arrived just
+  // before its deadline. Give it one refresh of its own instead of failing.
+  if (token === null && joinedExisting) {
+    return startRefresh();
+  }
+  return token;
 };
