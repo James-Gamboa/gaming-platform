@@ -13,11 +13,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { GenreSelect } from "@/components/molecules/GenreSelect";
 import { useMotionSettings } from "@/components/motion/motion-context";
-import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/components/ui/native-select";
 import { ensureGsapPlugins } from "@/lib/motion/register-gsap";
 import {
   NEW_RELEASES_PRIMARY_FILTER_VALUES,
@@ -249,21 +246,16 @@ export const HomeNewReleasesFilterBar = ({
       {showGenreSelect ? (
         <label className="flex min-w-0 flex-col gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
           <span>{copy.genreLabel}</span>
-          <NativeSelect
-            aria-label={copy.genreLabel}
-            value={currentGenreId ? String(currentGenreId) : ""}
-            onChange={(e) => {
-              handleGenreChange(e.target.value);
+          <GenreSelect
+            ariaLabel={copy.genreLabel}
+            value={currentGenreId}
+            options={genres.map((g) => ({ id: g.id, label: g.name }))}
+            allLabel={copy.allGenres}
+            onChange={(genreId) => {
+              handleGenreChange(genreId === undefined ? "" : String(genreId));
             }}
-            className="w-full min-w-0"
-          >
-            <NativeSelectOption value="">{copy.allGenres}</NativeSelectOption>
-            {genres.map((g) => (
-              <NativeSelectOption key={g.id} value={String(g.id)}>
-                {g.name}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
+            className="min-w-0 normal-case tracking-normal font-normal"
+          />
         </label>
       ) : null}
     </div>

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useTransition } from "react";
 
+import { GenreSelect } from "@/components/molecules/GenreSelect";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -17,6 +18,7 @@ import { cn } from "@/lib/utils";
 export type ExploreFilterPanelCopy = {
   title: string;
   genreLabel: string;
+  allGenres: string;
   yearLabel: string;
   metacriticLabel: string;
   searchLabel: string;
@@ -128,26 +130,15 @@ export const ExploreFilterPanel = ({
           >
             {copy.genreLabel}
           </label>
-          <select
+          <GenreSelect
             id="explore-genre"
-            value={filters.genreId ?? ""}
-            onChange={(event) => {
-              const value = event.target.value;
-              navigate(
-                updateFilters(filters, {
-                  genreId: value ? Number(value) : undefined,
-                }),
-              );
+            value={filters.genreId}
+            options={copy.genreOptions}
+            allLabel={copy.allGenres}
+            onChange={(genreId) => {
+              navigate(updateFilters(filters, { genreId }));
             }}
-            className="w-full rounded-md border border-[var(--color-border)]/40 bg-black/40 px-3 py-2 text-sm text-[var(--color-text-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary)]"
-          >
-            <option value="">—</option>
-            {copy.genreOptions.map((genre) => (
-              <option key={genre.id} value={genre.id}>
-                {genre.label}
-              </option>
-            ))}
-          </select>
+          />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
