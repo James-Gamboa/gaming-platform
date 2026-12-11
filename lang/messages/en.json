@@ -1,7 +1,7 @@
 {
   "common": {
-    "appName": "Lootwire",
-    "metaSiteName": "Lootwire — The player’s wire: news, live trends & loot",
+    "appName": "Jamesplay",
+    "metaSiteName": "Jamesplay — Gaming news, live trends, releases and deals, curated by James",
     "motion": {
       "enableCinematicMotion": "Turn on cinematic motion & smooth scrolling",
       "disableCinematicMotion": "Turn off cinematic motion & smooth scrolling",
@@ -42,14 +42,14 @@
       "resultsHeading": "Results",
       "meta": {
         "title": "Search",
-        "description": "Search games, genres, developers, and series across the Lootwire catalog."
+        "description": "Search games, genres, developers, and series across the Jamesplay catalog."
       }
     }
   },
   "home": {
     "meta": {
-      "title": "Lootwire — The player’s wire: news, trends & loot",
-      "description": "Lootwire is the player’s wire — breaking gaming news, Steam headlines, IGDB charts, live Twitch trends, deals, and free games."
+      "title": "Jamesplay — Gaming news, trends, releases and deals, curated by James",
+      "description": "Jamesplay is the player’s wire, curated by James — breaking gaming news, Steam headlines, IGDB charts, live Twitch trends, deals, and free games."
     },
     "nav": {
       "home": "Home",
@@ -67,7 +67,7 @@
         "moreMenu": "More sections",
         "openMenu": "Open navigation menu",
         "closeMenu": "Close navigation menu",
-        "brandLink": "Go to Lootwire home",
+        "brandLink": "Go to Jamesplay home",
         "seeAllTrending": "See all trending games",
         "discoverMenu": "Open discover desks menu"
       }
@@ -75,11 +75,11 @@
     "hero": {
       "kicker": "News · Patches · Drops · Esports",
       "title": "The player’s wire — reviews, leaks-adjacent truth, and charts that refresh while you scroll",
-      "description": "Lootwire is a gaming discovery and news platform built for speed: Steam headlines, IGDB catalog pulses, live Twitch trends, deals, and free games.",
+      "description": "Jamesplay is a gaming discovery and news platform built for speed: Steam headlines, IGDB catalog pulses, live Twitch trends, deals, and free games.",
       "ctaPrimary": "Open the news desk",
       "ctaSecondary": "Browse new releases",
       "a11y": {
-        "ctaPrimary": "Open the Lootwire news desk",
+        "ctaPrimary": "Open the Jamesplay news desk",
         "ctaSecondary": "Go to the new releases section on the homepage",
         "heroBackdrop": "Atmospheric gaming arena photography",
         "livePicks": "Live picks from IGDB"
@@ -106,8 +106,8 @@
       }
     },
     "story": {
-      "title": "Why Lootwire exists",
-      "body": "Most “gaming sites” still read like vendor brochures. Lootwire is the opposite: a player-first feed that chases what players are actually talking about — patches, metas, surprise launches, and LAN-hall drama — with data that stays honest because it comes straight from public APIs.",
+      "title": "Why Jamesplay exists",
+      "body": "Most “gaming sites” still read like vendor brochures. Jamesplay is the opposite: a player-first feed that chases what players are actually talking about — patches, metas, surprise launches, and LAN-hall drama — with data that stays honest because it comes straight from public APIs.",
       "a11y": {
         "decor": "Decorative grid accent"
       }
@@ -201,7 +201,7 @@
       }
     },
     "deals": {
-      "title": "Loot: best deals",
+      "title": "Best deals",
       "attribution": "Deals via CheapShark",
       "a11y": {
         "section": "Best game deals right now",
@@ -223,7 +223,7 @@
     },
     "footer": {
       "linksColumnTitle": "Navigate",
-      "siteSummary": "Lootwire is the player’s wire: Steam headlines, IGDB-powered discovery desks, and live trends, tuned for scanning.",
+      "siteSummary": "Jamesplay is the player’s wire, curated by James: Steam headlines, IGDB-powered discovery desks, and live trends, tuned for scanning.",
       "sourcesColumnTitle": "Data sources",
       "sourcesBody": "News items come from Steam’s public news APIs. Game metadata, charts, and discovery rails are powered by IGDB. This site does not sell a “tip line” or phone support; it is a media-style front end on those public feeds.",
       "links": [
@@ -232,7 +232,7 @@
         { "label": "Editorial", "href": "#editorial" },
         { "label": "New releases", "href": "#new-releases" }
       ],
-      "copyright": "© 2026 Lootwire. All rights reserved.",
+      "copyright": "© 2026 Jamesplay. All rights reserved.",
       "a11y": {
         "socialNav": "Social media links",
         "sourcesRegion": "Data sources and social links",
@@ -245,11 +245,11 @@
   },
   "news": {
     "meta": {
-      "title": "Lootwire — News desk",
+      "title": "Jamesplay — News desk",
       "description": "Searchable Steam headlines, catalog discovery rails, and an editorial layout tuned for modern gaming coverage."
     },
     "pageTitle": "News desk",
-    "hubEyebrow": "Lootwire intelligence desk",
+    "hubEyebrow": "Jamesplay intelligence desk",
     "searchPlaceholder": "Search headlines…",
     "searchSubmit": "Search",
     "railTitle": "Live catalog picks",
@@ -321,7 +321,7 @@
     "meta": {
       "default": {
         "title": "Discover",
-        "description": "Browse trends, top games, and new releases — curated discovery for Lootwire."
+        "description": "Browse trends, top games, and new releases — curated discovery for Jamesplay."
       },
       "desks": {
         "trends": {
@@ -341,7 +341,7 @@
   },
   "hubCommon": {
     "missingKeyTitle": "Connect IGDB to load this grid",
-    "missingKeyBody": "Set TWITCH_CLIENT_ID and TWITCH_CLIENT_SECRET in your environment (see .env.example). Lootwire fetches catalog slices from IGDB server-side with ISR.",
+    "missingKeyBody": "Set TWITCH_CLIENT_ID and TWITCH_CLIENT_SECRET in your environment (see .env.example). Jamesplay fetches catalog slices from IGDB server-side with ISR.",
     "errorTitle": "IGDB did not respond",
     "errorBody": "The games service is temporarily unavailable. Try again in a few minutes.",
     "emptyTitle": "No games matched this desk",
@@ -370,8 +370,8 @@
   },
   "hub": {
     "reviews": {
-      "metaTitle": "Reviews — Lootwire",
-      "metaDescription": "Scorecards, critiques, and long-read reviews curated by the Lootwire team — hub launching soon.",
+      "metaTitle": "Reviews — Jamesplay",
+      "metaDescription": "Scorecards, critiques, and long-read reviews curated by the Jamesplay team — hub launching soon.",
       "title": "Reviews",
       "body": "This desk will host long-form reviews, scorecards, and seasonal rerankings. Until the CMS lands, jump into the newsroom for fresh takes or browse the homepage charts.",
       "ctaHome": "Back to home",
@@ -379,7 +379,7 @@
       "feedSubtitle": "Titles with Metacritic 70–100, ordered by critic score — a starting point for review coverage."
     },
     "trending": {
-      "metaTitle": "Trending — Lootwire",
+      "metaTitle": "Trending — Jamesplay",
       "metaDescription": "What the community is booting up right now — powered by the IGDB catalog and editorial commentary layers (coming soon).",
       "title": "Trending",
       "body": "Trending is the live pulse: new installs, viral clips, and surprise drops. This hub will soon add editorial annotations on top of catalog hype signals.",
@@ -388,7 +388,7 @@
       "feedSubtitle": "What players are saving, booting, and talking about right now."
     },
     "upcoming": {
-      "metaTitle": "Upcoming games — Lootwire",
+      "metaTitle": "Upcoming games — Jamesplay",
       "metaDescription": "Release radar for the next big launches — dates sourced from the IGDB public catalog.",
       "title": "Upcoming games",
       "body": "Track the next 90 days of launches with calendar-ready filters. Ship dates come from IGDB while the editors add context.",
@@ -397,8 +397,8 @@
       "feedSubtitle": "Upcoming catalog dates, earliest first — ideal for calendars and previews."
     },
     "esports": {
-      "metaTitle": "Esports — Lootwire",
-      "metaDescription": "Schedules, roster moves, and LAN energy — the esports vertical for Lootwire is spinning up.",
+      "metaTitle": "Esports — Jamesplay",
+      "metaDescription": "Schedules, roster moves, and LAN energy — the esports vertical for Jamesplay is spinning up.",
       "title": "Esports",
       "body": "Esports coverage will aggregate schedules, patch metas, and storyline arcs. For now, follow the news desk for major event headlines pulled from Steam feeds.",
       "ctaHome": "Back to home",
@@ -406,8 +406,8 @@
       "feedSubtitle": "Competitive multiplayer with strong community scores — build your watchlist."
     },
     "guides": {
-      "metaTitle": "Guides — Lootwire",
-      "metaDescription": "Build guides, progression routes, and seasonal tips — curated by the Lootwire team.",
+      "metaTitle": "Guides — Jamesplay",
+      "metaDescription": "Build guides, progression routes, and seasonal tips — curated by the Jamesplay team.",
       "title": "Guides",
       "body": "Guides will live here as evergreen walkthroughs with video companions. Until launch, use the homepage filters to deep-dive genres in the catalog.",
       "ctaHome": "Back to home",
@@ -415,7 +415,7 @@
       "feedSubtitle": "Role-playing catalog sorted by community rating — a natural pool for long-form guides."
     },
     "topGames": {
-      "metaTitle": "Top games — Lootwire",
+      "metaTitle": "Top games — Jamesplay",
       "metaDescription": "All-time top-rated games from the IGDB catalog — classics and modern hits.",
       "title": "Top games",
       "body": "This desk highlights the highest-rated games in the catalog (strong scores with enough votes) so you can clear your backlog with confidence.",
@@ -424,8 +424,8 @@
       "feedSubtitle": "Standout player scores across all eras — the titles worth your weekend."
     },
     "releases": {
-      "metaTitle": "Releases — Lootwire",
-      "metaDescription": "Ship lists, day-one patches, and surprise drops — the release radar for Lootwire.",
+      "metaTitle": "Releases — Jamesplay",
+      "metaDescription": "Ship lists, day-one patches, and surprise drops — the release radar for Jamesplay.",
       "title": "Releases",
       "body": "Releases centralizes everything hitting digital storefronts. Cross-link with the homepage “New releases” module for catalog filters.",
       "ctaHome": "Back to home",
@@ -433,10 +433,10 @@
       "feedSubtitle": "Freshly shipped games with the newest releases up front."
     },
     "community": {
-      "metaTitle": "Community — Lootwire",
-      "metaDescription": "Discord drops, community spotlights, and reader features for Lootwire.",
+      "metaTitle": "Community — Jamesplay",
+      "metaDescription": "Discord drops, community spotlights, and reader features for Jamesplay.",
       "title": "Community",
-      "body": "Community is where reader voice meets the Lootwire editorial filter — AMAs, highlight reels, and mod spotlights will live here soon.",
+      "body": "Community is where reader voice meets the Jamesplay editorial filter — AMAs, highlight reels, and mod spotlights will live here soon.",
       "ctaHome": "Back to home",
       "feedTitle": "Community",
       "feedSubtitle": "Indie-forward picks gaining momentum — spotlights and reader favorites land here."
@@ -534,7 +534,7 @@
       "similarCarousel": "Similar games"
     },
     "meta": {
-      "descriptionFallback": "Deep dive on {name} — screenshots, trailers, scores, and related news on Lootwire."
+      "descriptionFallback": "Deep dive on {name} — screenshots, trailers, scores, and related news on Jamesplay."
     }
   }
 }

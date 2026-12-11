@@ -6,6 +6,7 @@ export type StoredGameRef = {
   viewedAt: number;
 };
 
+// Key predates the Jamesplay name; kept so existing users keep their history.
 const RECENT_KEY = "lootwire-game-recent";
 const LEGACY_RECENT_KEY = "jamesxp-game-recent";
 const MAX_RECENT = 12;

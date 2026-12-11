@@ -1,4 +1,4 @@
 export {
-  LootwireMark as StudioLogoMark,
-  type LootwireMarkProps as StudioLogoMarkProps,
-} from "./LootwireMark";
+  JamesplayMark as StudioLogoMark,
+  type JamesplayMarkProps as StudioLogoMarkProps,
+} from "./JamesplayMark";

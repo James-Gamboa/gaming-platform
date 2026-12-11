@@ -26,10 +26,10 @@ export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
   title: {
     default: "Home",
-    template: "%s | Lootwire",
+    template: "%s | Jamesplay",
   },
   description: enMessages.home.meta.description,
-  applicationName: "Lootwire",
+  applicationName: "Jamesplay",
 };
 
 const RootLayout = async ({ children }: { children: ReactNode }) => {

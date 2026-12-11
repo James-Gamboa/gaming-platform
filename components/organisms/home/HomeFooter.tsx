@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { LootwireWordmark } from "@/components/atoms/svg/LootwireWordmark";
+import { JamesplayWordmark } from "@/components/atoms/svg/JamesplayWordmark";
 import Link from "next/link";
 
 import { SocialIconFacebook } from "@/components/atoms/svg/SocialIconFacebook";
@@ -102,7 +102,7 @@ export const HomeFooter = ({
                     {brandMark}
                   </span>
                 ) : null}
-                <LootwireWordmark
+                <JamesplayWordmark
                   label={brandName}
                   className="text-2xl sm:text-3xl"
                 />

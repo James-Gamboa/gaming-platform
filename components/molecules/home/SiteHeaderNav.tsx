@@ -1,6 +1,6 @@
 "use client";
 
-import { LootwireWordmark } from "@/components/atoms/svg/LootwireWordmark";
+import { JamesplayWordmark } from "@/components/atoms/svg/JamesplayWordmark";
 import { Suspense, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -152,7 +152,7 @@ export const SiteHeaderNav = ({
         {brandMark ? (
           <span className="flex shrink-0 items-center">{brandMark}</span>
         ) : null}
-        <LootwireWordmark label={brandLabel} className="truncate" />
+        <JamesplayWordmark label={brandLabel} className="truncate" />
       </Link>
 
       {search ? (
