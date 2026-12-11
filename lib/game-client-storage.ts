@@ -32,53 +32,50 @@ const writeJson = (key: string, value: unknown): void => {
   window.localStorage.setItem(key, JSON.stringify(value));
 };
 
-/** One-time merge of records stored under the pre-rebrand key into the current key. */
-const migrateLegacyRecent = (): void => {
-  if (typeof window === "undefined") {
-    return;
+const asRecentList = (value: unknown): StoredGameRef[] =>
+  Array.isArray(value)
+    ? value.filter(
+        (g): g is StoredGameRef =>
+          typeof g === "object" && g !== null && typeof g.id === "number",
+      )
+    : [];
+
+/**
+ * Current records merged with any left under the pre-rebrand key.
+ * Pure read: the legacy key is never written or removed, so an older tab
+ * still writing to it can't lose a visit, and records written there keep
+ * showing up here (deduped by id, newest first).
+ */
+const readMergedRecent = (): StoredGameRef[] => {
+  const current = asRecentList(readJson<unknown>(RECENT_KEY, []));
+  const legacy = asRecentList(readJson<unknown>(LEGACY_RECENT_KEY, []));
+  if (legacy.length === 0) {
+    return current;
   }
-  try {
-    const legacyRaw = window.localStorage.getItem(LEGACY_RECENT_KEY);
-    if (!legacyRaw) {
-      return;
+  const byId = new Map<number, StoredGameRef>();
+  for (const g of [...current, ...legacy]) {
+    const existing = byId.get(g.id);
+    if (!existing || (g.viewedAt ?? 0) > (existing.viewedAt ?? 0)) {
+      byId.set(g.id, g);
     }
-    const legacyParsed: unknown = JSON.parse(legacyRaw);
-    const legacy = Array.isArray(legacyParsed)
-      ? (legacyParsed as StoredGameRef[])
-      : [];
-    const current = readJson<StoredGameRef[]>(RECENT_KEY, []);
-    const seen = new Set(current.map((g) => g.id));
-    const merged = [
-      ...current,
-      ...legacy.filter((g) => {
-        if (!g || seen.has(g.id)) {
-          return false;
-        }
-        seen.add(g.id);
-        return true;
-      }),
-    ]
-      .sort((a, b) => (b.viewedAt ?? 0) - (a.viewedAt ?? 0))
-      .slice(0, MAX_RECENT);
-    writeJson(RECENT_KEY, merged);
-    window.localStorage.removeItem(LEGACY_RECENT_KEY);
-  } catch {
-    // Storage unavailable or corrupt legacy data: ignore and keep going.
   }
+  return [...byId.values()]
+    .sort((a, b) => (b.viewedAt ?? 0) - (a.viewedAt ?? 0))
+    .slice(0, MAX_RECENT);
 };
 
 export const pushRecentlyViewed = (item: StoredGameRef): StoredGameRef[] => {
-  migrateLegacyRecent();
-  const current = readJson<StoredGameRef[]>(RECENT_KEY, []);
+  const current = readMergedRecent();
   const next = [
     { ...item, viewedAt: Date.now() },
     ...current.filter((g) => g.id !== item.id),
   ].slice(0, MAX_RECENT);
-  writeJson(RECENT_KEY, next);
+  try {
+    writeJson(RECENT_KEY, next);
+  } catch {
+    // Storage full or unavailable: keep the in-memory list.
+  }
   return next;
 };
 
-export const readRecentlyViewed = (): StoredGameRef[] => {
-  migrateLegacyRecent();
-  return readJson<StoredGameRef[]>(RECENT_KEY, []);
-};
+export const readRecentlyViewed = (): StoredGameRef[] => readMergedRecent();

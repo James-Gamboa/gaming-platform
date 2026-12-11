@@ -21,6 +21,9 @@ let cachedToken: CachedToken | null = null;
 
 const TOKEN_SKEW_MS = 60_000;
 
+/** Upper bound for one OAuth refresh, shared by every waiting caller. */
+const REFRESH_DEADLINE_MS = 15_000;
+
 /** Shared in-flight refresh so concurrent callers never race on the cache. */
 let inflightRefresh: Promise<string | null> | null = null;
 
@@ -46,6 +49,9 @@ const refreshToken = async (
     const res = await fetch(url.toString(), {
       method: "POST",
       cache: "no-store",
+      // Hard ceiling for the shared refresh: a stuck request must fail and
+      // clear `inflightRefresh` so the next caller can start a fresh one.
+      signal: AbortSignal.timeout(REFRESH_DEADLINE_MS),
     });
     if (!res.ok) {
       return null;
