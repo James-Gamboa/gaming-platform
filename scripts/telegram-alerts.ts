@@ -9,7 +9,7 @@
  * Env:   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (not needed with --dry-run)
  */
 import { XMLParser } from "fast-xml-parser";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const GAMERPOWER_URL = "https://www.gamerpower.com/api/giveaways?type=game";
@@ -92,8 +92,32 @@ export function isPsPlusPost(title: string): boolean {
 
 export function pruneState(state: SentState, now = Date.now()): SentState {
   return Object.fromEntries(
-    Object.entries(state).filter(([, ts]) => now - ts < RETENTION_MS),
+    Object.entries(state).filter(
+      // Bootstrap markers (`meta:*`) are permanent: pruning one would re-run
+      // the first-run logic after a long feed outage.
+      ([key, ts]) => key.startsWith("meta:") || now - ts < RETENTION_MS,
+    ),
   );
+}
+
+/** Marker recorded once the PS Plus feed has been bootstrapped successfully. */
+export const PS_INIT_KEY = "meta:ps-initialized";
+
+/**
+ * Renews the timestamp of keys already recorded whose offers are still listed,
+ * so long-running giveaways (or ones with no end date) are never pruned and
+ * re-sent. Keys that were never recorded are left untouched.
+ */
+export function refreshStillListed(
+  state: SentState,
+  listedKeys: Iterable<string>,
+  now = Date.now(),
+): SentState {
+  const next = { ...state };
+  for (const key of listedKeys) {
+    if (next[key] !== undefined) next[key] = now;
+  }
+  return next;
 }
 
 export function escapeHtml(s: string): string {
@@ -128,8 +152,15 @@ export function planAlerts(
   state: SentState | null,
   now = Date.now(),
 ): { toSend: Alert[]; toMark: string[] } {
-  const first = state === null;
   const seen = state ?? {};
+  // PlayStation bootstraps independently of the state file: if the feed
+  // failed on the very first run, its first successful fetch still sends only
+  // the latest post instead of the whole backlog.
+  // State files written before the marker existed already hold `ps:` keys:
+  // treat them as bootstrapped so no unsent post is silently marked as seen.
+  const first =
+    seen[PS_INIT_KEY] === undefined &&
+    !Object.keys(seen).some((key) => key.startsWith("ps:"));
   const games = giveaways.filter((g) => isActiveFreeGame(g, now)).map(formatGiveaway);
   const posts = [...psPosts].sort((a, b) => b.date - a.date).map(formatPsPost);
 
@@ -161,7 +192,7 @@ async function fetchGiveaways(): Promise<Giveaway[]> {
 async function fetchPsPosts(): Promise<PsPost[]> {
   const res = await fetch(PS_FEED_URL, {
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-    headers: { "User-Agent": "Mozilla/5.0 (compatible; lootwire-alerts)" },
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; jamesplay-alerts)" },
   });
   if (!res.ok) throw new Error(`PlayStation Blog HTTP ${res.status}`);
   const xml = await res.text();
@@ -187,9 +218,12 @@ function loadState(): SentState | null {
   }
 }
 
+/** Atomic write: a crash mid-write can never leave a truncated state file. */
 function saveState(state: SentState): void {
   mkdirSync(dirname(STATE_FILE), { recursive: true });
-  writeFileSync(STATE_FILE, JSON.stringify(state, null, 2));
+  const tmp = `${STATE_FILE}.tmp`;
+  writeFileSync(tmp, JSON.stringify(state, null, 2));
+  renameSync(tmp, STATE_FILE);
 }
 
 async function telegram(
@@ -258,9 +292,17 @@ async function main(): Promise<void> {
 
   const loaded = loadState();
   const now = Date.now();
-  const state = pruneState(loaded ?? {}, now);
+  const listedKeys = [
+    ...giveaways.filter((g) => isActiveFreeGame(g, now)).map((g) => `gp:${g.id}`),
+    ...psPosts.map((p) => `ps:${p.link}`),
+  ];
+  let state = pruneState(refreshStillListed(loaded ?? {}, listedKeys, now), now);
   const { toSend, toMark } = planAlerts(giveaways, psPosts, loaded === null ? null : state, now);
   console.log(`First run: ${loaded === null}. Alerts to send: ${toSend.length}`);
+  if (ps.status === "fulfilled") {
+    // Keep the PS bootstrap marker alive only while the feed is reachable.
+    state = { ...state, [PS_INIT_KEY]: now };
+  }
 
   if (dryRun) {
     const ps4 = toSend.filter((a) => a.key.startsWith("gp:") && /PS[45]|PlayStation/i.test(a.text));
