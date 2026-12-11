@@ -1,6 +1,7 @@
 import "server-only";
 
 import { igdbRequest } from "@/lib/igdb/igdb-fetch";
+import { catalogAdultFilterDisabled } from "@/lib/rawg/catalog-content-policy";
 import { buildIgdbImageUrl } from "@/lib/igdb/igdb-image";
 import {
   mapIgdbGameToCatalogResult,
@@ -46,6 +47,13 @@ const GAME_LIST_FIELDS = [
  */
 const LISTING_GAME_TYPES = [0, 4, 8, 9, 10, 11];
 const LISTING_GAME_TYPE_CLAUSE = `(game_type = (${LISTING_GAME_TYPES.join(",")}) | game_type = null)`;
+
+/**
+ * IGDB theme id 42 is "Erotic". Excluding it in the query keeps adult titles
+ * from filling the rails before the name/tag-based post-filter runs.
+ */
+const IGDB_EROTIC_THEME_ID = 42;
+const LISTING_ADULT_THEME_CLAUSE = `(themes = null | themes != (${IGDB_EROTIC_THEME_ID}))`;
 
 const GAME_DETAIL_FIELDS = [
   GAME_LIST_FIELDS,
@@ -162,6 +170,9 @@ const buildWhereClauses = (query: RawgGamesQuery): string[] => {
      */
     clauses.push("version_parent = null");
     clauses.push(LISTING_GAME_TYPE_CLAUSE);
+    if (!catalogAdultFilterDisabled()) {
+      clauses.push(LISTING_ADULT_THEME_CLAUSE);
+    }
   }
 
   if (query.dates) {
