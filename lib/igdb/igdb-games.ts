@@ -34,7 +34,18 @@ const GAME_LIST_FIELDS = [
   "hypes",
   "follows",
   "category",
+  "game_type",
 ].join(",");
+
+/**
+ * IGDB `game_type` ids kept in discovery listings: 0 main game, 4 standalone
+ * expansion, 8 remake, 9 remaster, 10 expanded game, 11 port. Dropped: DLC (1),
+ * expansion (2), bundle (3), mod (5), episode (6), season (7), fork, pack, update.
+ * Ids follow IGDB's game_type enum (the docs expose it as a runtime endpoint).
+ * `game_type` can still be null on some entries, so null is allowed through.
+ */
+const LISTING_GAME_TYPES = [0, 4, 8, 9, 10, 11];
+const LISTING_GAME_TYPE_CLAUSE = `(game_type = (${LISTING_GAME_TYPES.join(",")}) | game_type = null)`;
 
 const GAME_DETAIL_FIELDS = [
   GAME_LIST_FIELDS,
@@ -87,6 +98,9 @@ const sortClauseForOrdering = (ordering?: string): string => {
       return "sort hypes desc;";
     case "added":
       return "sort hypes asc;";
+    /** Candidate pool for relevance ranking: most-rated first, hypes not required. */
+    case "-ratingcount":
+      return "sort total_rating_count desc;";
     case "-released":
       return "sort first_release_date desc;";
     case "released":
@@ -142,7 +156,12 @@ const buildWhereClauses = (query: RawgGamesQuery): string[] => {
 
   if (query.excludeAdditions || query.excludeParents) {
     clauses.push("cover != null");
+    /**
+     * `version_parent = null` drops editions (GOTY, deluxe). Remakes are separate
+     * entries with game_type 8, so they are kept by the allowlist below.
+     */
     clauses.push("version_parent = null");
+    clauses.push(LISTING_GAME_TYPE_CLAUSE);
   }
 
   if (query.dates) {

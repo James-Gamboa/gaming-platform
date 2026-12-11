@@ -15,6 +15,15 @@ export type RawgEsrbRatingBrief = {
   slug: string;
 };
 
+export type RawgGameSignals = {
+  hypes: number;
+  follows: number;
+  /** IGDB total_rating_count (users + critics). */
+  ratingCount: number;
+  /** IGDB aggregated_rating_count (critic coverage). */
+  criticCount: number;
+};
+
 export type RawgGameResult = {
   id: number;
   slug: string;
@@ -31,6 +40,8 @@ export type RawgGameResult = {
   esrb_rating?: RawgEsrbRatingBrief | null;
   /** Wishlist/backlog momentum on IGDB — used in hybrid ranking when present */
   added?: number;
+  /** Raw IGDB popularity signals kept for relevance ranking (id is the IGDB game id). */
+  signals?: RawgGameSignals;
   /** Community-reported average hours — used for playtime filters */
   playtime?: number;
 };

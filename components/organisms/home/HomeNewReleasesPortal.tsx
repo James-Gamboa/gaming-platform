@@ -12,6 +12,7 @@ import {
   type NewReleasesFilterValue,
 } from "@/lib/rawg/new-releases-filters";
 import { mapRawgResultsToNewReleaseCards } from "@/lib/rawg/map-new-release-cards";
+import { rankCatalogGames } from "@/lib/rawg/ranked-catalog";
 import {
   fetchRawgGames,
   fetchRawgGenres,
@@ -29,7 +30,12 @@ export type HomeNewReleasesPortalProps = {
   genreId?: number;
 };
 
-const withCoverArt = (games: RawgGameResult[]): RawgGameResult[] =>
+const NEW_RELEASES_WIDE_MAX_PAGES = 5;
+/** Minimum relevance (0..1) before a game leads the rail; relaxes below minResults. */
+const NEW_RELEASES_MIN_SCORE = 0.08;
+const NEW_RELEASES_MIN_RESULTS = 12;
+
+const withCoverArt =(games: RawgGameResult[]): RawgGameResult[] =>
   games.filter(
     (game) =>
       Boolean(game.background_image?.trim()) ||
@@ -41,7 +47,12 @@ const loadCatalogGames = async (
   genreId?: number,
 ): Promise<RawgGameResult[]> => {
   const query = buildRawgQueryForNewReleasesFilter({ filter, genreId });
-  let raw = withCoverArt(await fetchAllRawgGames(query, { maxPages: 3 }));
+  /** The recent window is fetched wide (5 x 40) so relevance ranking has a real pool. */
+  const raw = withCoverArt(
+    await fetchAllRawgGames(query, {
+      maxPages: filter === "last14" ? NEW_RELEASES_WIDE_MAX_PAGES : 3,
+    }),
+  );
 
   if (filter === "last14") {
     const inWindow = raw.filter((game) =>
@@ -51,7 +62,10 @@ const loadCatalogGames = async (
       ),
     );
     if (inWindow.length > 0) {
-      return inWindow;
+      return rankCatalogGames(inWindow, {
+        minScore: NEW_RELEASES_MIN_SCORE,
+        minResults: NEW_RELEASES_MIN_RESULTS,
+      });
     }
     /** Soften to ~90 days when the 14-day IGDB window is sparse. */
     const soft = await fetchRawgGames({
@@ -61,7 +75,10 @@ const loadCatalogGames = async (
       excludeAdditions: true,
       excludeParents: true,
     });
-    return withCoverArt(soft?.results ?? []);
+    return rankCatalogGames(withCoverArt(soft?.results ?? []), {
+      minScore: NEW_RELEASES_MIN_SCORE,
+      minResults: NEW_RELEASES_MIN_RESULTS,
+    });
   }
 
   return raw;

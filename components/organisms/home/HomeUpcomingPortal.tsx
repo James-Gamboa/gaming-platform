@@ -6,6 +6,7 @@ import {
   upcomingReleaseDatesWindow,
 } from "@/lib/rawg/catalog-query-helpers";
 import { mapRawgResultsToUpcomingCards } from "@/lib/rawg/map-upcoming-cards";
+import { rankCatalogGames } from "@/lib/rawg/ranked-catalog";
 import { fetchRawgGames } from "@/lib/rawg/rawg-fetch";
 import type { Locale } from "@/lang/locales";
 import type { RawgGameResult } from "@/types/rawg";
@@ -18,7 +19,9 @@ export type HomeUpcomingPortalProps = {
 };
 
 const UPCOMING_CARD_COUNT = 4;
-const UPCOMING_FETCH_SIZE = 24;
+/** Wide candidate pool (IGDB caps a page at 50) so anticipation ranking has choice. */
+const UPCOMING_FETCH_SIZE = 50;
+const UPCOMING_MIN_SCORE = 0.05;
 const UPCOMING_WINDOW_DAYS = 90;
 
 const withCoverArt = (games: RawgGameResult[]): RawgGameResult[] =>
@@ -74,7 +77,17 @@ export const HomeUpcomingPortal = async ({
   messages,
 }: HomeUpcomingPortalProps) => {
   const pool = await fetchUpcomingPool();
-  const results = pool.slice(0, UPCOMING_CARD_COUNT);
+  /** Most anticipated first (want-to-play + hypes), then shown by release date. */
+  const ranked = await rankCatalogGames(pool, {
+    mode: "upcoming",
+    minScore: UPCOMING_MIN_SCORE,
+    minResults: UPCOMING_CARD_COUNT,
+  });
+  const results = ranked
+    .slice(0, UPCOMING_CARD_COUNT)
+    .toSorted((a, b) =>
+      (a.released ?? "9999-12-31").localeCompare(b.released ?? "9999-12-31"),
+    );
   const fallbackCover = HOME_MEDIA.trending[0];
   const copy = messages.home.upcoming;
 

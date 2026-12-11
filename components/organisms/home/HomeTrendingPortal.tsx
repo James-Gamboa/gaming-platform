@@ -2,10 +2,12 @@ import { getDefaultTrendingGames } from "@/constants/default-trending-games";
 import { HOME_MEDIA } from "@/constants/home-media";
 import type { getMessages } from "@/lang/getMessages";
 import { mapRawgResultsToTrendingCards } from "@/lib/rawg/map-trending-cards";
+import { catalogListingExclusions } from "@/lib/rawg/catalog-query-helpers";
 import {
-  catalogListingExclusions,
-  trendingEligibleReleaseDates,
-} from "@/lib/rawg/catalog-query-helpers";
+  dedupeGamesById,
+  fetchTrendingCandidates,
+  rankCatalogGames,
+} from "@/lib/rawg/ranked-catalog";
 import { fetchRawgGames } from "@/lib/rawg/rawg-fetch";
 import type { Locale } from "@/lang/locales";
 import type { RawgGameResult } from "@/types/rawg";
@@ -18,7 +20,8 @@ export type HomeTrendingPortalProps = {
 };
 
 const TRENDING_CARD_COUNT = 4;
-const TRENDING_FETCH_SIZE = 24;
+const TRENDING_FETCH_SIZE = 40;
+const TRENDING_MIN_SCORE = 0.1;
 
 const withCoverArt = (games: RawgGameResult[]): RawgGameResult[] =>
   games.filter(
@@ -30,17 +33,16 @@ const withCoverArt = (games: RawgGameResult[]): RawgGameResult[] =>
 const fetchTrendingPool = async (): Promise<RawgGameResult[]> => {
   const exclusions = catalogListingExclusions();
 
-  const primary = await fetchRawgGames({
-    pageSize: TRENDING_FETCH_SIZE,
-    ordering: "-added",
-    dates: trendingEligibleReleaseDates(),
-    ...exclusions,
-  });
-
-  let pool = withCoverArt(primary?.results ?? []);
+  /** Hyped + most-rated candidates (hypes not required), ranked by relevance. */
+  const pool = withCoverArt(await fetchTrendingCandidates(TRENDING_FETCH_SIZE));
+  const rank = (games: RawgGameResult[]) =>
+    rankCatalogGames(games, {
+      minScore: TRENDING_MIN_SCORE,
+      minResults: TRENDING_CARD_COUNT,
+    });
 
   if (pool.length >= TRENDING_CARD_COUNT) {
-    return pool;
+    return rank(pool);
   }
 
   /** Broader momentum list if the dated window is sparse. */
@@ -50,12 +52,9 @@ const fetchTrendingPool = async (): Promise<RawgGameResult[]> => {
     ...exclusions,
   });
 
-  const byId = new Map<number, RawgGameResult>();
-  for (const game of [...pool, ...withCoverArt(fallback?.results ?? [])]) {
-    byId.set(game.id, game);
-  }
-
-  return [...byId.values()];
+  return rank(
+    dedupeGamesById([...pool, ...withCoverArt(fallback?.results ?? [])]),
+  );
 };
 
 export const HomeTrendingPortal = async ({

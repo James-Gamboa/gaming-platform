@@ -80,5 +80,8 @@ export type IgdbGame = {
   total_rating_count?: number | null;
   hypes?: number | null;
   follows?: number | null;
+  /** Deprecated by IGDB in favour of `game_type`. */
   category?: number | null;
+  /** IGDB game type id (0 main game, 8 remake, ...). */
+  game_type?: number | null;
 };
