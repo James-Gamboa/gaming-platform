@@ -1,6 +1,7 @@
 import "server-only";
 
 import { igdbRequest } from "@/lib/igdb/igdb-fetch";
+import { catalogAdultFilterDisabled } from "@/lib/rawg/catalog-content-policy";
 import { buildIgdbImageUrl } from "@/lib/igdb/igdb-image";
 import {
   mapIgdbGameToCatalogResult,
@@ -34,7 +35,25 @@ const GAME_LIST_FIELDS = [
   "hypes",
   "follows",
   "category",
+  "game_type",
 ].join(",");
+
+/**
+ * IGDB `game_type` ids kept in discovery listings: 0 main game, 4 standalone
+ * expansion, 8 remake, 9 remaster, 10 expanded game, 11 port. Dropped: DLC (1),
+ * expansion (2), bundle (3), mod (5), episode (6), season (7), fork, pack, update.
+ * Ids follow IGDB's game_type enum (the docs expose it as a runtime endpoint).
+ * `game_type` can still be null on some entries, so null is allowed through.
+ */
+const LISTING_GAME_TYPES = [0, 4, 8, 9, 10, 11];
+const LISTING_GAME_TYPE_CLAUSE = `(game_type = (${LISTING_GAME_TYPES.join(",")}) | game_type = null)`;
+
+/**
+ * IGDB theme id 42 is "Erotic". Excluding it in the query keeps adult titles
+ * from filling the rails before the name/tag-based post-filter runs.
+ */
+const IGDB_EROTIC_THEME_ID = 42;
+const LISTING_ADULT_THEME_CLAUSE = `(themes = null | themes != (${IGDB_EROTIC_THEME_ID}))`;
 
 const GAME_DETAIL_FIELDS = [
   GAME_LIST_FIELDS,
@@ -87,6 +106,9 @@ const sortClauseForOrdering = (ordering?: string): string => {
       return "sort hypes desc;";
     case "added":
       return "sort hypes asc;";
+    /** Candidate pool for relevance ranking: most-rated first, hypes not required. */
+    case "-ratingcount":
+      return "sort total_rating_count desc;";
     case "-released":
       return "sort first_release_date desc;";
     case "released":
@@ -142,7 +164,21 @@ const buildWhereClauses = (query: RawgGamesQuery): string[] => {
 
   if (query.excludeAdditions || query.excludeParents) {
     clauses.push("cover != null");
+    /**
+     * `version_parent = null` drops editions (GOTY, deluxe). Remakes are separate
+     * entries with game_type 8, so they are kept by the allowlist below.
+     */
     clauses.push("version_parent = null");
+    /**
+     * The game_type allowlist only shapes discovery listings. Name searches keep
+     * DLC/expansions reachable by title; the adult filter still applies to both.
+     */
+    if (!query.search?.trim()) {
+      clauses.push(LISTING_GAME_TYPE_CLAUSE);
+    }
+    if (!catalogAdultFilterDisabled()) {
+      clauses.push(LISTING_ADULT_THEME_CLAUSE);
+    }
   }
 
   if (query.dates) {

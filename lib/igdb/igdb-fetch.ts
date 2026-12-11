@@ -15,6 +15,13 @@ const sleep = (ms: number) =>
 const isTransientStatus = (status: number): boolean =>
   status === 408 || status === 429 || status >= 500;
 
+export type IgdbRequestOptions = {
+  /** Abort each fetch attempt after this many ms. Default: no client-side timeout. */
+  timeoutMs?: number;
+  /** Override the retry budget for transient failures. */
+  maxAttempts?: number;
+};
+
 /**
  * POST Apicalypse body to an IGDB endpoint.
  * @see https://api-docs.igdb.com/#protocol
@@ -23,13 +30,15 @@ export const igdbRequest = async <T>(
   endpoint: string,
   apicalypseBody: string,
   revalidateSeconds = IGDB_REVALIDATE_SECONDS,
+  options: IgdbRequestOptions = {},
 ): Promise<T | null> => {
   const clientId = getTwitchClientId();
   if (!clientId) {
     return null;
   }
 
-  for (let attempt = 1; attempt <= IGDB_FETCH_MAX_ATTEMPTS; attempt += 1) {
+  const maxAttempts = options.maxAttempts ?? IGDB_FETCH_MAX_ATTEMPTS;
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     const token = await getIgdbAccessToken();
     if (!token) {
       return null;
@@ -46,6 +55,9 @@ export const igdbRequest = async <T>(
         },
         body: apicalypseBody,
         next: { revalidate: revalidateSeconds },
+        ...(options.timeoutMs
+          ? { signal: AbortSignal.timeout(options.timeoutMs) }
+          : {}),
       });
 
       if (res.ok) {
@@ -54,12 +66,12 @@ export const igdbRequest = async <T>(
 
       if (
         !isTransientStatus(res.status) ||
-        attempt === IGDB_FETCH_MAX_ATTEMPTS
+        attempt === maxAttempts
       ) {
         return null;
       }
     } catch {
-      if (attempt === IGDB_FETCH_MAX_ATTEMPTS) {
+      if (attempt === maxAttempts) {
         return null;
       }
     }

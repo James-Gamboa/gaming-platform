@@ -1,10 +1,12 @@
 import { HomeHeroInteractive } from "@/components/organisms/home/HomeHeroInteractive";
 import {
-  catalogListingExclusions,
-  trendingEligibleReleaseDates,
-} from "@/lib/rawg/catalog-query-helpers";
+  fetchTrendingCandidates,
+  rankCatalogGames,
+} from "@/lib/rawg/ranked-catalog";
 import { pickGameCoverArt } from "@/lib/rawg/rawg-image-url";
-import { fetchRawgGames } from "@/lib/rawg/rawg-fetch";
+
+const HERO_TILE_COUNT = 6;
+const HERO_MIN_SCORE = 0.1;
 import type { Locale } from "@/lang/locales";
 
 export type HomeHeroProps = {
@@ -26,13 +28,12 @@ export type HomeHeroProps = {
 };
 
 export const HomeHero = async ({ locale, copy, className }: HomeHeroProps) => {
-  const payload = await fetchRawgGames({
-    pageSize: 12,
-    ordering: "-added",
-    dates: trendingEligibleReleaseDates(),
-    ...catalogListingExclusions(),
+  const candidates = await fetchTrendingCandidates(24);
+  const ranked = await rankCatalogGames(candidates, {
+    minScore: HERO_MIN_SCORE,
+    minResults: HERO_TILE_COUNT,
   });
-  const tiles = (payload?.results ?? [])
+  const tiles = ranked
     .map((game) => {
       const src = pickGameCoverArt(game, "card");
       if (!src) {
@@ -45,7 +46,7 @@ export const HomeHero = async ({ locale, copy, className }: HomeHeroProps) => {
       (x): x is { id: number; title: string; src: string; slug: string } =>
         x !== null,
     )
-    .slice(0, 6);
+    .slice(0, HERO_TILE_COUNT);
 
   return (
     <HomeHeroInteractive

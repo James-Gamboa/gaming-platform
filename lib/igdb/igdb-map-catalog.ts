@@ -233,6 +233,12 @@ export const mapIgdbGameToCatalogResult = (game: IgdbGame): RawgGameResult => {
       .map((t) => mapNamedEntity(t)),
     esrb_rating: null,
     added: game.hypes ?? game.follows ?? 0,
+    signals: {
+      hypes: game.hypes ?? 0,
+      follows: game.follows ?? 0,
+      ratingCount: game.total_rating_count ?? game.rating_count ?? 0,
+      criticCount: game.aggregated_rating_count ?? 0,
+    },
     playtime: undefined,
   };
 };
