@@ -213,22 +213,28 @@ async function telegram(
   return res.ok;
 }
 
+/** Sends one alert. Never throws: network errors and timeouts count as a failed delivery. */
 async function deliver(token: string, chatId: string, a: Alert): Promise<boolean> {
-  if (a.photo && a.text.length <= 1024) {
-    const ok = await telegram(token, "sendPhoto", {
+  try {
+    if (a.photo && a.text.length <= 1024) {
+      const ok = await telegram(token, "sendPhoto", {
+        chat_id: chatId,
+        photo: a.photo,
+        caption: a.text,
+        parse_mode: "HTML",
+      });
+      if (ok) return true;
+    }
+    return await telegram(token, "sendMessage", {
       chat_id: chatId,
-      photo: a.photo,
-      caption: a.text,
+      text: a.text,
       parse_mode: "HTML",
+      link_preview_options: { is_disabled: false },
     });
-    if (ok) return true;
+  } catch (e) {
+    console.error(`Delivery of ${a.key} failed: ${e instanceof Error ? e.message : String(e)}`);
+    return false;
   }
-  return telegram(token, "sendMessage", {
-    chat_id: chatId,
-    text: a.text,
-    parse_mode: "HTML",
-    link_preview_options: { is_disabled: false },
-  });
 }
 
 async function main(): Promise<void> {
@@ -263,21 +269,24 @@ async function main(): Promise<void> {
     return;
   }
 
+  // Items intentionally skipped (e.g. older PS Plus posts on the first run).
   for (const k of toMark) state[k] = now;
+  saveState(state);
+
+  // Only confirmed deliveries are recorded, and state is persisted after each
+  // one, so a later failure or crash never loses or fakes a delivery. Failed
+  // alerts stay unrecorded and are retried on the next run.
   let sentCount = 0;
   for (const a of toSend) {
     if (await deliver(token as string, chatId as string, a)) {
       state[a.key] = Date.now();
+      saveState(state);
       sentCount++;
     }
     await sleep(SEND_INTERVAL_MS);
   }
-  // Mark all currently seen items on first run so they are not resent later.
-  if (loaded === null) {
-    for (const g of giveaways) if (isActiveFreeGame(g, now)) state[`gp:${g.id}`] ??= now;
-  }
-  saveState(state);
   console.log(`Sent ${sentCount}/${toSend.length} alerts.`);
+  if (sentCount < toSend.length) process.exitCode = 1;
 }
 
 main().catch((e) => {
