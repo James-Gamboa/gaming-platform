@@ -5,6 +5,7 @@
  *  - GamerPower giveaways API, filtered to PC (Epic, Steam, GOG) + PS4/PS5
  *  - PlayStation Blog, Push Square and PlayStation LifeStyle RSS feeds
  *    (PS Plus monthly/catalog, PS Plus "leaving" articles, PS Store sale posts)
+ *  - psprices.com public RSS (US): free / PS Plus free / cheap well-known PS Store deals
  *
  * Usage: pnpm alerts:telegram [--dry-run]
  * Env:   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (not needed with --dry-run)
@@ -13,6 +14,23 @@ import { XMLParser } from "fast-xml-parser";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { pathToFileURL } from "node:url";
+import {
+  classifyPsnDeal,
+  dedupePsnDeals,
+  isPlayStation,
+  normalizePsnName,
+  parsePsPricesTitle,
+  psnDealKey,
+  psPricesGameId,
+  psnDealCandidates,
+  stripQuery,
+  matchSteamItem,
+  parseMetascore,
+  parseAppDetails,
+  wellKnownScore,
+  type PsnDeal,
+  type SteamSearchItem,
+} from "./psn-deals";
 
 const GAMERPOWER_FILTER_URL =
   "https://www.gamerpower.com/api/filter?platform=epic-games-store.steam.gog.ps4.ps5&type=game";
@@ -25,6 +43,22 @@ const SEND_INTERVAL_MS = 1_100;
 const CAPTION_LIMIT = 1024;
 const MAX_NAMES = 10;
 const FEED_UA = "Mozilla/5.0 (compatible; jamesplay-alerts)";
+const BROWSER_UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
+const PSN_FEEDS = [
+  "https://psprices.com/region-us/rss/discounts/?platform=PS5",
+  "https://psprices.com/region-us/rss/discounts/?platform=PS4",
+  "https://psprices.com/region-us/rss/discounts/",
+] as const;
+/** Max cheap-deal alerts per run; the rest wait for a later run. */
+const PSN_DEAL_CAP = 5;
+const STEAM_MAX_LOOKUPS = 25;
+const STEAM_LOOKUP_INTERVAL_MS = 250;
+const STEAM_TIMEOUT_MS = 10_000;
+
+/** Outcome of a Steam lookup: known (metascore ok), unknown (no match / low score), failed (retry later). */
+export type PsnVerdict = "known" | "unknown" | "failed";
+export const PSN_INIT_KEY = "meta:psn-deals-initialized";
 
 // ---------- Types ----------
 
@@ -285,6 +319,77 @@ export function formatLeavingPost(p: FeedPost): Alert {
   return { key: postKey("leaving", p.link), text, photo: p.image, articleUrl: p.link };
 }
 
+const fmtPrice = (n: number) => `$${n}`;
+const fmtPlatforms = (d: PsnDeal) => d.platforms.filter((p) => /^PS[45]$/i.test(p)).join("/");
+
+export function formatPsnDeal(d: PsnDeal): Alert | null {
+  const kind = classifyPsnDeal(d);
+  if (!kind) return null;
+  const name = escapeHtml(d.name);
+  const plat = escapeHtml(fmtPlatforms(d));
+  const link = escapeHtml(d.link);
+  let lines: string[];
+  if (kind === "free") {
+    lines = [`🎁 Gratis en PlayStation: <b>${name}</b> (${plat})`];
+    if (d.oldPrice !== undefined) lines.push(`Antes ${fmtPrice(d.oldPrice)}`);
+  } else if (kind === "plus-free") {
+    lines = [`🎮 Gratis con PS Plus: <b>${name}</b> (${plat})`, `Precio normal ${fmtPrice(d.newPrice)}`];
+  } else {
+    const old = d.oldPrice as number;
+    const pct = d.discountPct ?? Math.round((1 - d.newPrice / old) * 100);
+    lines = [
+      `💸 Oferta PSN: <b>${name}</b> a ${fmtPrice(d.newPrice)} (antes ${fmtPrice(old)}, -${pct}%) — ${plat}`,
+    ];
+    if (d.plusPrice !== undefined) lines.push(`Con PS Plus: ${fmtPrice(d.plusPrice)}`);
+  }
+  lines.push(link);
+  return { key: psnDealKey(kind, d), text: lines.join("\n"), photo: d.image };
+}
+
+/** Keys of every currently listed PSN offer, so still-listed ones are never pruned. */
+export function psnListedKeys(deals: readonly PsnDeal[]): string[] {
+  return deals.flatMap((d) => {
+    const kind = classifyPsnDeal(d);
+    return kind ? [psnDealKey(kind, d)] : [];
+  });
+}
+
+/**
+ * Free and PS Plus-free items always go out. Cheap deals are capped per run
+ * (highest base price first); leftovers stay unmarked for a later run, except
+ * on the first run, where they are marked as seen instead of flooding the chat.
+ */
+export function planPsnAlerts(
+  deals: readonly PsnDeal[],
+  seen: SentState,
+  verdicts: ReadonlyMap<string, PsnVerdict> = new Map(),
+): { toSend: Alert[]; toMark: string[] } {
+  const first = seen[PSN_INIT_KEY] === undefined;
+  const toSend: Alert[] = [];
+  const toMark: string[] = [];
+  const known: { alert: Alert; oldPrice: number }[] = [];
+  for (const d of deals) {
+    const kind = classifyPsnDeal(d);
+    const alert = kind ? formatPsnDeal(d) : null;
+    if (!kind || !alert || seen[alert.key] !== undefined) continue;
+    if (kind !== "deal") {
+      toSend.push(alert);
+      continue;
+    }
+    const verdict = verdicts.get(alert.key);
+    if (verdict === "known") known.push({ alert, oldPrice: d.oldPrice as number });
+    else if (verdict === "unknown") toMark.push(alert.key); // not well-known: never re-check
+    else if (verdict === undefined && first) toMark.push(alert.key); // never looked up on bootstrap
+    // "failed": unmarked, retried next run
+  }
+  known.sort((a, b) => b.oldPrice - a.oldPrice);
+  known.forEach(({ alert }, i) => {
+    if (i < PSN_DEAL_CAP) toSend.push(alert);
+    else if (first) toMark.push(alert.key);
+  });
+  return { toSend, toMark };
+}
+
 const POST_FORMATTERS: Record<PostKind, (p: FeedPost) => Alert> = {
   psplus: formatPsPost,
   leaving: formatLeavingPost,
@@ -297,6 +402,8 @@ export function planAlerts(
   posts: ClassifiedPost[],
   state: SentState | null,
   now = Date.now(),
+  psnDeals: readonly PsnDeal[] = [],
+  psnVerdicts: ReadonlyMap<string, PsnVerdict> = new Map(),
 ): { toSend: Alert[]; toMark: string[] } {
   const seen = state ?? {};
   const toSend: Alert[] = [];
@@ -324,6 +431,9 @@ export function planAlerts(
         else toSend.push(a);
       });
   }
+  const psn = planPsnAlerts(psnDeals, seen, psnVerdicts);
+  toSend.push(...psn.toSend);
+  toMark.push(...psn.toMark);
   return { toSend, toMark };
 }
 
@@ -394,6 +504,93 @@ async function fetchFeed(src: FeedSource): Promise<ClassifiedPost[]> {
     if (kind) out.push({ kind, post });
   }
   return out;
+}
+
+/** One psprices RSS feed -> PlayStation deals (non-PS platforms and unparseable titles dropped). */
+export function parsePsnFeed(xml: string): PsnDeal[] {
+  const parsed = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@_" }).parse(xml);
+  const out: PsnDeal[] = [];
+  for (const i of asArray(parsed?.rss?.channel?.item) as XmlNode[]) {
+    const t = parsePsPricesTitle(decodeEntities(text(i.title)).trim());
+    const rawLink = text(i.link).trim();
+    const gameId = psPricesGameId(rawLink);
+    if (!t || !gameId || !isPlayStation(t.platforms)) continue;
+    out.push({ ...t, gameId, link: stripQuery(rawLink), image: itemImage(i, text(i.description)) });
+  }
+  return out;
+}
+
+async function fetchPsnFeed(url: string): Promise<PsnDeal[]> {
+  const res = await fetch(url, {
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    headers: { "User-Agent": BROWSER_UA },
+  });
+  if (!res.ok) throw new Error(`psprices HTTP ${res.status}`);
+  return parsePsnFeed(await res.text());
+}
+
+async function steamSearch(term: string): Promise<SteamSearchItem[]> {
+  const url = `https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(term)}&l=english&cc=US`;
+  const res = await fetch(url, {
+    signal: AbortSignal.timeout(STEAM_TIMEOUT_MS),
+    headers: { "User-Agent": BROWSER_UA },
+  });
+  if (!res.ok) throw new Error(`Steam HTTP ${res.status}`);
+  const data = (await res.json()) as { items?: unknown };
+  return Array.isArray(data.items) ? (data.items as SteamSearchItem[]) : [];
+}
+
+async function steamAppDetails(appId: number): Promise<unknown> {
+  const url = `https://store.steampowered.com/api/appdetails?appids=${appId}&filters=basic,metacritic,recommendations`;
+  const res = await fetch(url, {
+    signal: AbortSignal.timeout(STEAM_TIMEOUT_MS),
+    headers: { "User-Agent": BROWSER_UA },
+  });
+  if (!res.ok) throw new Error(`Steam appdetails HTTP ${res.status}`);
+  return res.json();
+}
+
+/**
+ * Looks up unseen cheap-deal candidates (highest base price first). Every HTTP
+ * request (search or appdetails) counts against the same budget, pacing and
+ * timeout. Failed or unaffordable lookups are "failed": unmarked, retried later.
+ */
+async function resolvePsnVerdicts(
+  deals: readonly PsnDeal[],
+  seen: SentState,
+): Promise<{ verdicts: Map<string, PsnVerdict>; lookups: number }> {
+  const verdicts = new Map<string, PsnVerdict>();
+  let lookups = 0;
+  const spend = async (): Promise<boolean> => {
+    if (lookups >= STEAM_MAX_LOOKUPS) return false;
+    if (lookups > 0) await sleep(STEAM_LOOKUP_INTERVAL_MS);
+    lookups++;
+    return true;
+  };
+  for (const { deal, key } of psnDealCandidates(deals, seen)) {
+    if (!(await spend())) break;
+    try {
+      const items = await steamSearch(normalizePsnName(deal.name));
+      const match = matchSteamItem(deal.name, items);
+      const metascore = parseMetascore(match?.metascore);
+      let reason = wellKnownScore({ metascore });
+      if (!reason && match?.id !== undefined) {
+        if (!(await spend())) {
+          verdicts.set(key, "failed");
+          console.log(`Steam lookup: ${deal.name} -> budget exhausted before appdetails check`);
+          continue;
+        }
+        const details = parseAppDetails(await steamAppDetails(match.id), match.id);
+        reason = wellKnownScore({ metascore: details.metascore ?? metascore, ...details });
+      }
+      verdicts.set(key, reason ? "known" : "unknown");
+      console.log(`Steam lookup: ${deal.name} -> ${reason ?? (match ? "not well-known" : "no Steam match")}`);
+    } catch (e) {
+      verdicts.set(key, "failed");
+      console.error(`Steam lookup failed for ${deal.name}: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+  return { verdicts, lookups };
 }
 
 /** Best effort: reads og:image for alerts with no cover. Never throws. */
@@ -484,7 +681,13 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  const [gp, ...feeds] = await Promise.allSettled([fetchGiveaways(), ...FEEDS.map(fetchFeed)]);
+  const [gp, ...rest] = await Promise.allSettled([
+    fetchGiveaways(),
+    ...FEEDS.map(fetchFeed),
+    ...PSN_FEEDS.map(fetchPsnFeed),
+  ]);
+  const feeds = rest.slice(0, FEEDS.length);
+  const psnResults = rest.slice(FEEDS.length) as PromiseSettledResult<PsnDeal[]>[];
   const giveaways = gp.status === "fulfilled" ? (gp.value as Giveaway[]) : [];
   if (gp.status === "rejected") console.error(`GamerPower source failed: ${gp.reason}`);
   const posts: ClassifiedPost[] = [];
@@ -501,6 +704,10 @@ async function main(): Promise<void> {
       summary.push(`${src.name}=FAILED`);
     }
   });
+  const psnOk = psnResults.some((r) => r.status === "fulfilled");
+  const psnDeals = dedupePsnDeals(psnResults.flatMap((r) => (r.status === "fulfilled" ? r.value : [])));
+  for (const r of psnResults) if (r.status === "rejected") console.error(`psprices source failed: ${r.reason}`);
+  summary.push(`psprices=${psnOk ? psnDeals.length + " PS items" : "FAILED"}`);
   console.log(`Sources: ${summary.join(", ")}`);
 
   const loaded = loadState();
@@ -508,12 +715,16 @@ async function main(): Promise<void> {
   const listedKeys = [
     ...giveaways.filter((g) => isActiveFreeGame(g, now)).map((g) => `gp:${g.id}`),
     ...posts.map((c) => postKey(c.kind, c.post.link)),
+    ...psnListedKeys(psnDeals),
   ];
   let state = pruneState(refreshStillListed(loaded ?? {}, listedKeys, now), now);
-  const { toSend, toMark } = planAlerts(giveaways, posts, loaded === null ? null : state, now);
+  const { verdicts, lookups } = await resolvePsnVerdicts(psnDeals, state);
+  console.log(`Steam lookups: ${lookups}`);
+  const { toSend, toMark } = planAlerts(giveaways, posts, loaded === null ? null : state, now, psnDeals, verdicts);
   console.log(`First run: ${loaded === null}. Alerts to send: ${toSend.length}`);
   // Keep each bootstrap marker alive only while a feed serving that kind is reachable.
   for (const k of okKinds) state = { ...state, [INIT_KEYS[k]]: now };
+  if (psnOk) state = { ...state, [PSN_INIT_KEY]: now };
 
   await resolveCovers(toSend);
 
@@ -525,6 +736,10 @@ async function main(): Promise<void> {
         (["psplus", "leaving", "sale"] as const)
           .map((k) => `${toSend.filter((a) => a.key.startsWith(KEY_PREFIX[k])).length} ${k}`)
           .join(", "),
+    );
+    const psn = (p: string) => toSend.filter((a) => a.key.startsWith(p)).length;
+    console.log(
+      `PSN: free ${psn("psn-free:")}, plus-free ${psn("psn-plus-free:")}, cheap sent ${psn("psn-deal:")}, cheap marked ${toMark.filter((k) => k.startsWith("psn-deal:")).length}`,
     );
     for (const a of toSend) console.log(`\n--- ${a.key}${a.photo ? " [photo: " + a.photo + "]" : " [no photo]"}\n${a.text}`);
     return;
