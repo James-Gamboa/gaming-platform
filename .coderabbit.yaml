@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: es-ES
+early_access: false
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: true
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - master
+  path_filters:
+    - "!pnpm-lock.yaml"
+    - "!tsconfig.tsbuildinfo"
+    - "!next-env.d.ts"
+    - "!public/**/*.png"
+    - "!public/**/*.webp"
+    - "!odd/**"
+  path_instructions:
+    - path: "app/**"
+      instructions: >-
+        Next.js App Router. Check correct server/client component boundaries,
+        metadata usage, caching/revalidation of external fetches, and that
+        locale routing under app/[locale] stays consistent for en and es.
+    - path: "lib/**"
+      instructions: >-
+        External API clients (IGDB, Steam, Twitch, CheapShark, Epic). Verify
+        secrets are only read server-side, failures degrade gracefully
+        (return empty data instead of throwing into pages), responses are
+        validated, and fetches use sensible revalidate/timeouts.
+    - path: "components/**"
+      instructions: >-
+        Atomic design (atoms/molecules/organisms/templates) and
+        container-presentational pattern. Flag accessibility issues,
+        hardcoded colors instead of design tokens, and unnecessary client
+        components.
+    - path: "lang/messages/**"
+      instructions: >-
+        en.json and es.json must have the same keys. Spanish copy should be
+        neutral and professional.
+  tools:
+    eslint:
+      enabled: true
+    gitleaks:
+      enabled: true
+    semgrep:
+      enabled: true
+    markdownlint:
+      enabled: true
+chat:
+  auto_reply: true
