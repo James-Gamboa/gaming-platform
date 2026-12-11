@@ -1,9 +1,10 @@
 /**
- * Telegram alerts for FREE games only.
+ * Telegram alerts: free games, PlayStation Plus news and PlayStation Store sales.
  *
  * Sources:
- *  - GamerPower giveaways API (free-to-keep full games)
- *  - PlayStation Blog RSS (PS Plus monthly / Game Catalog announcements)
+ *  - GamerPower giveaways API, filtered to PC (Epic, Steam, GOG) + PS4/PS5
+ *  - PlayStation Blog, Push Square and PlayStation LifeStyle RSS feeds
+ *    (PS Plus monthly/catalog, PS Plus "leaving" articles, PS Store sale posts)
  *
  * Usage: pnpm alerts:telegram [--dry-run]
  * Env:   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (not needed with --dry-run)
@@ -11,13 +12,19 @@
 import { XMLParser } from "fast-xml-parser";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
+import { pathToFileURL } from "node:url";
 
-const GAMERPOWER_URL = "https://www.gamerpower.com/api/giveaways?type=game";
-const PS_FEED_URL = "https://blog.playstation.com/feed/";
+const GAMERPOWER_FILTER_URL =
+  "https://www.gamerpower.com/api/filter?platform=epic-games-store.steam.gog.ps4.ps5&type=game";
+const GAMERPOWER_ALL_URL = "https://www.gamerpower.com/api/giveaways?type=game";
 const STATE_FILE = ".alerts-state/sent.json";
 const RETENTION_MS = 60 * 24 * 60 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 20_000;
+const OG_TIMEOUT_MS = 8_000;
 const SEND_INTERVAL_MS = 1_100;
+const CAPTION_LIMIT = 1024;
+const MAX_NAMES = 10;
+const FEED_UA = "Mozilla/5.0 (compatible; jamesplay-alerts)";
 
 // ---------- Types ----------
 
@@ -34,10 +41,19 @@ export interface Giveaway {
   gamerpower_url?: string;
 }
 
-export interface PsPost {
+export type PostKind = "psplus" | "leaving" | "sale";
+
+export interface FeedPost {
   title: string;
   link: string;
   date: number;
+  image?: string;
+  names?: string[];
+}
+
+export interface ClassifiedPost {
+  kind: PostKind;
+  post: FeedPost;
 }
 
 export type SentState = Record<string, number>;
@@ -46,28 +62,46 @@ export interface Alert {
   key: string;
   text: string;
   photo?: string;
+  /** Article to read an og:image from when no photo is known. */
+  articleUrl?: string;
 }
 
+export interface FeedSource {
+  name: string;
+  url: string;
+  kinds: readonly PostKind[];
+}
+
+export const FEEDS: readonly FeedSource[] = [
+  { name: "PlayStation Blog", url: "https://blog.playstation.com/feed/", kinds: ["psplus", "leaving", "sale"] },
+  { name: "Push Square", url: "https://www.pushsquare.com/feeds/latest", kinds: ["leaving", "sale"] },
+  { name: "PlayStation LifeStyle", url: "https://www.playstationlifestyle.net/feed/", kinds: ["leaving", "sale"] },
+];
+
 // ---------- Pure logic ----------
+
+/**
+ * Platform labels as GamerPower returns them. PlayStation is documented as
+ * "Playstation 4" / "Playstation 5"; the short "PS4"/"PS5" forms are accepted too.
+ */
+const WANTED_PLATFORMS =
+  /^(epic games store|steam|gog|ps4|ps5|play\s?station\s?[45])$/i;
+
+/** True when the giveaway is on PC (Epic, Steam, GOG) or PlayStation (PS4/PS5). */
+export function isWantedPlatform(platforms?: string): boolean {
+  return (platforms ?? "")
+    .split(",")
+    .map((p) => p.trim())
+    .some((p) => WANTED_PLATFORMS.test(p));
+}
 
 export function isActiveFreeGame(g: Giveaway, now = Date.now()): boolean {
   if (g.type !== "Game") return false;
   if (g.status && g.status.toLowerCase() !== "active") return false;
-  if (isMobileOnly(g.platforms)) return false;
+  if (!isWantedPlatform(g.platforms)) return false;
   const end = parseEndDate(g.end_date);
   if (end !== null && end < now) return false;
   return true;
-}
-
-const MOBILE_PLATFORMS = /^(android|ios)$/i;
-
-/** True when every listed platform is a phone store (no PC or console). */
-export function isMobileOnly(platforms?: string): boolean {
-  const list = (platforms ?? "")
-    .split(",")
-    .map((p) => p.trim())
-    .filter(Boolean);
-  return list.length > 0 && list.every((p) => MOBILE_PLATFORMS.test(p));
 }
 
 /** "Will Glow the Wisp (itchio) Giveaway" -> "Will Glow the Wisp". */
@@ -90,6 +124,27 @@ export function isPsPlusPost(title: string): boolean {
   return /playstation plus|ps plus|game catalog/i.test(title);
 }
 
+const LEAVING_RE =
+  /leav(e|ing)\s+(ps plus|playstation plus)|last chance.*(ps plus|playstation plus)|(ps plus|playstation plus).*leav(e|ing)/i;
+const SALE_RE =
+  /(playstation store|ps store|psn).*(sale|deals?|discount)|(sale|deals?|discount).*(playstation store|ps store|psn)|playstation.*\bdeals\b|days of play|black friday|holiday sale|big games big deals|extended play|double discounts|essential picks/i;
+
+export function isLeavingPsPlusPost(title: string): boolean {
+  return LEAVING_RE.test(title);
+}
+
+export function isPsStoreSalePost(title: string): boolean {
+  return SALE_RE.test(title) && !isLeavingPsPlusPost(title) && !isPsPlusPost(title);
+}
+
+/** One kind per post: leaving wins over monthly PS Plus, which wins over sales. */
+export function classifyPost(title: string, allowed: readonly PostKind[]): PostKind | null {
+  if (isLeavingPsPlusPost(title)) return allowed.includes("leaving") ? "leaving" : null;
+  if (isPsPlusPost(title)) return allowed.includes("psplus") ? "psplus" : null;
+  if (isPsStoreSalePost(title)) return allowed.includes("sale") ? "sale" : null;
+  return null;
+}
+
 export function pruneState(state: SentState, now = Date.now()): SentState {
   return Object.fromEntries(
     Object.entries(state).filter(
@@ -100,8 +155,22 @@ export function pruneState(state: SentState, now = Date.now()): SentState {
   );
 }
 
-/** Marker recorded once the PS Plus feed has been bootstrapped successfully. */
+/** Markers recorded once each feed-based alert type has been bootstrapped. */
 export const PS_INIT_KEY = "meta:ps-initialized";
+export const LEAVING_INIT_KEY = "meta:ps-leaving-initialized";
+export const SALE_INIT_KEY = "meta:ps-sale-initialized";
+
+export const INIT_KEYS: Record<PostKind, string> = {
+  psplus: PS_INIT_KEY,
+  leaving: LEAVING_INIT_KEY,
+  sale: SALE_INIT_KEY,
+};
+
+const KEY_PREFIX: Record<PostKind, string> = { psplus: "ps:", leaving: "leave:", sale: "sale:" };
+
+export function postKey(kind: PostKind, link: string): string {
+  return KEY_PREFIX[kind] + link;
+}
 
 /**
  * Renews the timestamp of keys already recorded whose offers are still listed,
@@ -124,6 +193,55 @@ export function escapeHtml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+
+export function decodeEntities(s: string): string {
+  return s
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m);
+}
+
+/** First <img src> of an HTML fragment (absolute http(s) URLs only). */
+export function firstImgSrc(html: string): string | undefined {
+  const m = html.match(/<img\b[^>]*?\bsrc\s*=\s*["'](https?:\/\/[^"']+)["']/i);
+  return m ? decodeEntities(m[1]) : undefined;
+}
+
+/** og:image from an article page (attribute order independent). */
+export function extractOgImage(html: string): string | undefined {
+  for (const tag of html.match(/<meta\b[^>]*>/gi) ?? []) {
+    if (!/property\s*=\s*["']og:image(:secure_url)?["']/i.test(tag)) continue;
+    const m = tag.match(/content\s*=\s*["']([^"']+)["']/i);
+    if (m && /^https?:\/\//i.test(m[1])) return decodeEntities(m[1]);
+  }
+  return undefined;
+}
+
+const stripTags = (h: string) => decodeEntities(h.replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
+const PLATFORM_SUFFIX = /\s*\((?:PS[45]|PlayStation [45])[^)]*\)\s*$/i;
+
+/**
+ * Game names from an article body: a list (<li>) of two or more entries, or
+ * paragraph/line items shaped like "Game Name (PS5)". Empty when unsure.
+ */
+export function extractGameNames(html: string, max = MAX_NAMES): string[] {
+  const clean = (raw: string) => stripTags(raw).replace(PLATFORM_SUFFIX, "").trim();
+  const ok = (n: string) => n.length >= 2 && n.length <= 80 && !/https?:|@/.test(n);
+  const dedupe = (xs: string[]) => [...new Set(xs)];
+
+  const lis = [...html.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map((m) => clean(m[1])).filter(ok);
+  if (lis.length >= 2) return dedupe(lis).slice(0, max);
+
+  const lines = html
+    .split(/<br\s*\/?>|<\/p>|\n/i)
+    .map((l) => stripTags(l))
+    .filter((l) => /^[^()]{2,80}\s*\((?:PS[45]|PlayStation [45])[^)]*\)$/i.test(l))
+    .map((l) => l.replace(PLATFORM_SUFFIX, "").trim())
+    .filter(ok);
+  return lines.length >= 2 ? dedupe(lines).slice(0, max) : [];
+}
+
 export function formatGiveaway(g: Giveaway): Alert {
   const link = g.open_giveaway_url || g.gamerpower_url || "";
   const lines = [
@@ -136,44 +254,76 @@ export function formatGiveaway(g: Giveaway): Alert {
   return { key: `gp:${g.id}`, text: lines.join("\n"), photo: g.image || undefined };
 }
 
-export function formatPsPost(p: PsPost): Alert {
+export function formatPsPost(p: FeedPost): Alert {
   const text = [
     `🎮 PlayStation Plus: <b>${escapeHtml(p.title)}</b>`,
     "Incluido con la suscripción PS Plus",
     escapeHtml(p.link),
   ].join("\n");
-  return { key: `ps:${p.link}`, text };
+  return { key: postKey("psplus", p.link), text, photo: p.image, articleUrl: p.link };
 }
+
+export function formatSalePost(p: FeedPost): Alert {
+  const text = [`🏷️ Ofertas PlayStation Store: <b>${escapeHtml(p.title)}</b>`, escapeHtml(p.link)].join("\n");
+  return { key: postKey("sale", p.link), text, photo: p.image, articleUrl: p.link };
+}
+
+/** Leaving alert; the name list is trimmed so the caption stays within Telegram's limit. */
+export function formatLeavingPost(p: FeedPost): Alert {
+  const names = (p.names ?? []).slice(0, MAX_NAMES);
+  const build = (n: string[]) =>
+    [
+      `⏳ Se van de PS Plus: <b>${escapeHtml(p.title)}</b>`,
+      ...n.map((x) => `• ${escapeHtml(x)}`),
+      escapeHtml(p.link),
+    ].join("\n");
+  let text = build(names);
+  while (text.length > CAPTION_LIMIT && names.length > 0) {
+    names.pop();
+    text = build(names);
+  }
+  return { key: postKey("leaving", p.link), text, photo: p.image, articleUrl: p.link };
+}
+
+const POST_FORMATTERS: Record<PostKind, (p: FeedPost) => Alert> = {
+  psplus: formatPsPost,
+  leaving: formatLeavingPost,
+  sale: formatSalePost,
+};
 
 /** Decide which alerts to send and which keys to mark as seen. */
 export function planAlerts(
   giveaways: Giveaway[],
-  psPosts: PsPost[],
+  posts: ClassifiedPost[],
   state: SentState | null,
   now = Date.now(),
 ): { toSend: Alert[]; toMark: string[] } {
   const seen = state ?? {};
-  // PlayStation bootstraps independently of the state file: if the feed
-  // failed on the very first run, its first successful fetch still sends only
-  // the latest post instead of the whole backlog.
-  // State files written before the marker existed already hold `ps:` keys:
-  // treat them as bootstrapped so no unsent post is silently marked as seen.
-  const first =
-    seen[PS_INIT_KEY] === undefined &&
-    !Object.keys(seen).some((key) => key.startsWith("ps:"));
-  const games = giveaways.filter((g) => isActiveFreeGame(g, now)).map(formatGiveaway);
-  const posts = [...psPosts].sort((a, b) => b.date - a.date).map(formatPsPost);
-
   const toSend: Alert[] = [];
   const toMark: string[] = [];
-  for (const a of games) {
+  for (const a of giveaways.filter((g) => isActiveFreeGame(g, now)).map(formatGiveaway)) {
     if (seen[a.key] === undefined) toSend.push(a);
   }
-  posts.forEach((a, i) => {
-    if (seen[a.key] !== undefined) return;
-    if (first && i > 0) toMark.push(a.key); // first run: only the latest post
-    else toSend.push(a);
-  });
+  // Each feed-based kind bootstraps independently of the state file: its first
+  // successful fetch sends only the latest post instead of the whole backlog.
+  for (const kind of ["psplus", "leaving", "sale"] as const) {
+    // State saved before the PS Plus marker existed already holds `ps:` keys:
+    // treat it as bootstrapped so no unsent newer post is marked as seen.
+    const legacyPsPlus =
+      kind === "psplus" &&
+      Object.keys(seen).some((key) => key.startsWith(KEY_PREFIX.psplus));
+    const first = seen[INIT_KEYS[kind]] === undefined && !legacyPsPlus;
+    const byLink = new Map<string, FeedPost>();
+    for (const c of posts) if (c.kind === kind && !byLink.has(c.post.link)) byLink.set(c.post.link, c.post);
+    [...byLink.values()]
+      .sort((a, b) => b.date - a.date)
+      .map(POST_FORMATTERS[kind])
+      .forEach((a, i) => {
+        if (seen[a.key] !== undefined) return;
+        if (first && i > 0) toMark.push(a.key); // first run: only the latest post
+        else toSend.push(a);
+      });
+  }
   return { toSend, toMark };
 }
 
@@ -181,31 +331,85 @@ export function planAlerts(
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function fetchGiveaways(): Promise<Giveaway[]> {
-  const res = await fetch(GAMERPOWER_URL, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+async function fetchGiveawayList(url: string): Promise<Giveaway[]> {
+  const res = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
   if (!res.ok) throw new Error(`GamerPower HTTP ${res.status}`);
   const data: unknown = await res.json();
   if (!Array.isArray(data)) throw new Error("GamerPower: unexpected response shape");
   return data as Giveaway[];
 }
 
-async function fetchPsPosts(): Promise<PsPost[]> {
-  const res = await fetch(PS_FEED_URL, {
-    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-    headers: { "User-Agent": "Mozilla/5.0 (compatible; jamesplay-alerts)" },
-  });
-  if (!res.ok) throw new Error(`PlayStation Blog HTTP ${res.status}`);
-  const xml = await res.text();
-  const parsed = new XMLParser({ ignoreAttributes: true }).parse(xml);
-  const raw = parsed?.rss?.channel?.item;
-  const items: Array<Record<string, unknown>> = Array.isArray(raw) ? raw : raw ? [raw] : [];
+/** Platform-filtered endpoint first; falls back to the full list (filtered locally). */
+async function fetchGiveaways(): Promise<Giveaway[]> {
+  try {
+    return await fetchGiveawayList(GAMERPOWER_FILTER_URL);
+  } catch (e) {
+    console.error(`GamerPower filter endpoint failed (${e instanceof Error ? e.message : String(e)}); using full list`);
+    return fetchGiveawayList(GAMERPOWER_ALL_URL);
+  }
+}
+
+type XmlNode = Record<string, unknown>;
+const asArray = (v: unknown): unknown[] => (Array.isArray(v) ? v : v === undefined ? [] : [v]);
+const text = (v: unknown): string =>
+  typeof v === "string" ? v : typeof v === "number" ? String(v) : v && typeof v === "object" ? text((v as XmlNode)["#text"]) : "";
+
+/** Cover from media:content / media:thumbnail / enclosure, else the first <img> of the body. */
+function itemImage(i: XmlNode, body: string): string | undefined {
+  for (const field of ["media:content", "media:thumbnail", "enclosure"]) {
+    for (const node of asArray(i[field])) {
+      const url = node && typeof node === "object" ? (node as XmlNode)["@_url"] : undefined;
+      if (typeof url === "string" && /^https?:\/\//i.test(url)) return url;
+    }
+  }
+  return firstImgSrc(body);
+}
+
+export function parseFeed(xml: string): FeedPost[] {
+  const parsed = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@_" }).parse(xml);
+  const items = asArray(parsed?.rss?.channel?.item) as XmlNode[];
   return items
-    .map((i) => ({
-      title: String(i.title ?? "").trim(),
-      link: String(i.link ?? "").trim(),
-      date: Date.parse(String(i.pubDate ?? "")) || 0,
-    }))
-    .filter((p) => p.title && p.link && isPsPlusPost(p.title));
+    .map((i) => {
+      const body = text(i["content:encoded"]) || text(i.description);
+      return {
+        title: decodeEntities(text(i.title)).trim(),
+        link: text(i.link).trim(),
+        date: Date.parse(text(i.pubDate)) || 0,
+        image: itemImage(i, body),
+        names: extractGameNames(body),
+      };
+    })
+    .filter((p) => p.title && p.link);
+}
+
+async function fetchFeed(src: FeedSource): Promise<ClassifiedPost[]> {
+  const res = await fetch(src.url, {
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    headers: { "User-Agent": FEED_UA },
+  });
+  if (!res.ok) throw new Error(`${src.name} HTTP ${res.status}`);
+  const out: ClassifiedPost[] = [];
+  for (const post of parseFeed(await res.text())) {
+    const kind = classifyPost(post.title, src.kinds);
+    if (kind) out.push({ kind, post });
+  }
+  return out;
+}
+
+/** Best effort: reads og:image for alerts with no cover. Never throws. */
+async function resolveCovers(alerts: Alert[]): Promise<void> {
+  for (const a of alerts) {
+    if (a.photo || !a.articleUrl) continue;
+    try {
+      const res = await fetch(a.articleUrl, {
+        signal: AbortSignal.timeout(OG_TIMEOUT_MS),
+        headers: { "User-Agent": FEED_UA },
+      });
+      if (res.ok) a.photo = extractOgImage(await res.text());
+    } catch {
+      // No cover: the alert is sent as plain text.
+    }
+  }
 }
 
 function loadState(): SentState | null {
@@ -280,38 +484,53 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  const [gp, ps] = await Promise.allSettled([fetchGiveaways(), fetchPsPosts()]);
+  const [gp, ...feeds] = await Promise.allSettled([fetchGiveaways(), ...FEEDS.map(fetchFeed)]);
+  const giveaways = gp.status === "fulfilled" ? (gp.value as Giveaway[]) : [];
   if (gp.status === "rejected") console.error(`GamerPower source failed: ${gp.reason}`);
-  if (ps.status === "rejected") console.error(`PlayStation Blog source failed: ${ps.reason}`);
-  const giveaways = gp.status === "fulfilled" ? gp.value : [];
-  const psPosts = ps.status === "fulfilled" ? ps.value : [];
-  console.log(
-    `Sources: GamerPower=${gp.status === "fulfilled" ? giveaways.length + " items" : "FAILED"}, ` +
-      `PS Blog=${ps.status === "fulfilled" ? psPosts.length + " PS Plus posts" : "FAILED"}`,
-  );
+  const posts: ClassifiedPost[] = [];
+  const okKinds = new Set<PostKind>();
+  const summary = [`GamerPower=${gp.status === "fulfilled" ? giveaways.length + " items" : "FAILED"}`];
+  feeds.forEach((f, idx) => {
+    const src = FEEDS[idx];
+    if (f.status === "fulfilled") {
+      posts.push(...(f.value as ClassifiedPost[]));
+      src.kinds.forEach((k) => okKinds.add(k));
+      summary.push(`${src.name}=${(f.value as ClassifiedPost[]).length} matching posts`);
+    } else {
+      console.error(`${src.name} source failed: ${f.reason}`);
+      summary.push(`${src.name}=FAILED`);
+    }
+  });
+  console.log(`Sources: ${summary.join(", ")}`);
 
   const loaded = loadState();
   const now = Date.now();
   const listedKeys = [
     ...giveaways.filter((g) => isActiveFreeGame(g, now)).map((g) => `gp:${g.id}`),
-    ...psPosts.map((p) => `ps:${p.link}`),
+    ...posts.map((c) => postKey(c.kind, c.post.link)),
   ];
   let state = pruneState(refreshStillListed(loaded ?? {}, listedKeys, now), now);
-  const { toSend, toMark } = planAlerts(giveaways, psPosts, loaded === null ? null : state, now);
+  const { toSend, toMark } = planAlerts(giveaways, posts, loaded === null ? null : state, now);
   console.log(`First run: ${loaded === null}. Alerts to send: ${toSend.length}`);
-  if (ps.status === "fulfilled") {
-    // Keep the PS bootstrap marker alive only while the feed is reachable.
-    state = { ...state, [PS_INIT_KEY]: now };
-  }
+  // Keep each bootstrap marker alive only while a feed serving that kind is reachable.
+  for (const k of okKinds) state = { ...state, [INIT_KEYS[k]]: now };
+
+  await resolveCovers(toSend);
 
   if (dryRun) {
-    const ps4 = toSend.filter((a) => a.key.startsWith("gp:") && /PS[45]|PlayStation/i.test(a.text));
-    console.log(`Dry run: ${toSend.filter((a) => a.key.startsWith("gp:")).length} free games (${ps4.length} PlayStation), ${toSend.filter((a) => a.key.startsWith("ps:")).length} PS Plus posts`);
-    for (const a of toSend) console.log(`\n--- ${a.key}${a.photo ? " [photo]" : ""}\n${a.text}`);
+    const games = toSend.filter((a) => a.key.startsWith("gp:"));
+    const count = (re: RegExp) => games.filter((a) => re.test(a.text)).length;
+    console.log(
+      `Dry run: ${games.length} free games (Epic ${count(/Epic/i)}, Steam ${count(/Steam/i)}, GOG ${count(/GOG/i)}, PlayStation ${count(/PS[45]/i)}), ` +
+        (["psplus", "leaving", "sale"] as const)
+          .map((k) => `${toSend.filter((a) => a.key.startsWith(KEY_PREFIX[k])).length} ${k}`)
+          .join(", "),
+    );
+    for (const a of toSend) console.log(`\n--- ${a.key}${a.photo ? " [photo: " + a.photo + "]" : " [no photo]"}\n${a.text}`);
     return;
   }
 
-  // Items intentionally skipped (e.g. older PS Plus posts on the first run).
+  // Items intentionally skipped (e.g. older posts on the first run).
   for (const k of toMark) state[k] = now;
   saveState(state);
 
@@ -331,7 +550,9 @@ async function main(): Promise<void> {
   if (sentCount < toSend.length) process.exitCode = 1;
 }
 
-main().catch((e) => {
-  console.error(`Fatal: ${e instanceof Error ? e.message : String(e)}`);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((e) => {
+    console.error(`Fatal: ${e instanceof Error ? e.message : String(e)}`);
+    process.exit(1);
+  });
+}
