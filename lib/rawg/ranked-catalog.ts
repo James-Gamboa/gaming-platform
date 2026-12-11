@@ -75,9 +75,18 @@ export const fetchTrendingCandidates = async (
     dates: trendingEligibleReleaseDates(),
     ...catalogListingExclusions(),
   };
+  // The hype-ordered query is the baseline the rails always waited for. The
+  // extra rating-count query only adds candidates, so its wait is bounded:
+  // if it is slow, render with the hyped candidates instead of blocking.
   const [hyped, rated] = await Promise.all([
     fetchRawgGames({ ...base, ordering: "-added" }),
-    fetchRawgGames({ ...base, ordering: "-ratingcount" }),
+    withDeadline(
+      fetchRawgGames({ ...base, ordering: "-ratingcount" }),
+      EXTRA_CANDIDATES_DEADLINE_MS,
+    ),
   ]);
   return dedupeGamesById([...(hyped?.results ?? []), ...(rated?.results ?? [])]);
 };
+
+/** Upper bound for the supplementary rating-count candidates query. */
+const EXTRA_CANDIDATES_DEADLINE_MS = 4_000;
