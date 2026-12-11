@@ -44,3 +44,6 @@ scripts/**/tmp-*
 
 # Cursor
 .cursor/rules/no-git-attribution.mdc
+
+# Telegram alerts dedupe state
+.alerts-state/
