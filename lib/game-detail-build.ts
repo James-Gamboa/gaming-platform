@@ -80,6 +80,8 @@ export type GameDetailPageData = GameDetailExperienceProps & {
   releaseYear: string;
   modeLabels: string[];
   playtimeEstimates: PlaytimeEstimates;
+  /** Live Steam concurrent players; resolved in the page, null when unknown. */
+  steamCurrentPlayers?: number | null;
 };
 
 const overviewSectionsIncludeSpanish = (

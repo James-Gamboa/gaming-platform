@@ -38,7 +38,7 @@ export const HomeTrendingCard = ({
           className="transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </div>
-      <h3 className="line-clamp-2 px-0.5 font-[family-name:var(--font-family-alt)] text-lg font-semibold leading-snug text-[var(--color-text-primary)]">
+      <h3 className="line-clamp-2 px-0.5 font-[family-name:var(--font-family-display)] text-lg font-semibold leading-snug text-[var(--color-text-primary)]">
         {title}
       </h3>
     </Link>

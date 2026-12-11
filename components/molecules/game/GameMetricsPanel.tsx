@@ -43,7 +43,7 @@ const toneColor = (tone: "positive" | "mixed" | "low"): string => {
     return "var(--color-brand-primary)";
   }
   if (tone === "mixed") {
-    return "var(--color-palette-orange-450)";
+    return "var(--color-brand-highlight-end)";
   }
   return "var(--color-palette-neutral-500)";
 };
@@ -200,7 +200,7 @@ export const GameMetricsPanel = ({
             <p className="text-xs font-medium uppercase tracking-wider text-[var(--color-text-muted)] transition group-hover:text-[var(--color-text-inverse)]">
               {card.label}
             </p>
-            <p className="mt-2 font-[family-name:var(--font-family-alt)] text-3xl font-bold leading-none text-[var(--color-text-primary)] transition group-hover:text-[var(--color-text-inverse)]">
+            <p className="mt-2 font-[family-name:var(--font-family-display)] text-3xl font-bold leading-none text-[var(--color-text-primary)] transition group-hover:text-[var(--color-text-inverse)]">
               {card.value}
             </p>
             {card.hint ? (
@@ -219,7 +219,7 @@ export const GameMetricsPanel = ({
           </p>
           <ChartContainer
             config={chartConfig}
-            className="aspect-auto h-56 w-full [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-[rgba(250,144,33,0.08)]"
+            className="aspect-auto h-56 w-full [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-[color-mix(in_srgb,var(--color-brand-primary)_8%,transparent)]"
             initialDimension={{ width: 640, height: 224 }}
           >
             <BarChart data={chartData} margin={{ left: 4, right: 8, top: 8 }}>
@@ -238,7 +238,7 @@ export const GameMetricsPanel = ({
                 tick={{ fill: "var(--color-text-muted)", fontSize: 11 }}
               />
               <ChartTooltip
-                cursor={{ fill: "rgba(250, 144, 33, 0.08)" }}
+                cursor={{ fill: "color-mix(in srgb, var(--color-brand-primary) 8%, transparent)" }}
                 content={({ active, payload }) => (
                   <RatingsTooltipBody
                     active={active}

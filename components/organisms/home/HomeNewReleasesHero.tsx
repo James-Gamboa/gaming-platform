@@ -108,7 +108,7 @@ export const HomeNewReleasesHero = ({
 
       <h2
         ref={titleRef}
-        className="font-[family-name:var(--font-family-alt)] text-[clamp(2rem,5vw,3.35rem)] font-extrabold leading-[0.98] tracking-[-0.03em]"
+        className="font-[family-name:var(--font-family-display)] text-[clamp(2rem,5vw,3.35rem)] font-extrabold leading-[0.98] tracking-[-0.03em]"
       >
         <span className="bg-gradient-to-br from-[var(--color-text-primary)] via-[var(--color-text-primary)] to-[var(--color-brand-highlight-end)] bg-clip-text text-transparent">
           {copy.title}

@@ -65,7 +65,7 @@ export const GameHeroActions = ({
         onClick={handleScrollTrailer}
         className={cn(
           buttonVariants({ variant: "default", size: "lg" }),
-          "h-11 rounded-full border-0 bg-[var(--color-brand-primary)] px-6 text-[var(--color-text-primary)] hover:bg-[var(--color-brand-accent)]",
+          "h-11 rounded-full border-0 bg-[var(--color-brand-primary)] px-6 text-[var(--color-text-inverse)] hover:bg-[var(--color-brand-accent)]",
         )}
       >
         {copy.watchTrailer}

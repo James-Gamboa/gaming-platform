@@ -31,7 +31,7 @@ export const generateMetadata = async ({
   const { locale: raw } = await params;
   const locale = parseLocaleParam(raw);
   if (!locale) {
-    return { title: "JamesXP" };
+    return { title: "Lootwire" };
   }
   const messages = await getMessages(locale);
   const sp = (await searchParams) ?? {};

@@ -1,42 +1,43 @@
 :root {
   /* ─── Raw palette (Figma literals) ─── */
-  --color-palette-black: #000000;
+  --color-palette-black: #0a0b0d;
   --color-palette-white: #ffffff;
-  --color-palette-warm-900: #1c140f;
-  --color-palette-warm-800: #4a2800;
+  --color-palette-ink-900: #121418;
+  --color-palette-ink-800: #1a1d23;
   --color-palette-neutral-400: #c4c4c4;
   --color-palette-neutral-500: #898989;
   --color-palette-neutral-600: #d2d2d2;
-  --color-palette-footer: #070707;
-  --color-palette-orange-500: #fa9021;
-  --color-palette-orange-480: #fa8305;
-  --color-palette-orange-450: #fb9e3c;
-  --color-palette-orange-420: #e87d0e;
-  --color-palette-orange-400: #dc7000;
+  --color-palette-footer: #07080a;
+  --color-palette-lime-500: #c8ff2e;
+  --color-palette-lime-450: #b3eb12;
+  --color-palette-lime-400: #8fc400;
+  --color-palette-coral-500: #ff5a36;
   --color-palette-cyan-400: #3dd6c6;
   --color-palette-cyan-500: #2ab8a8;
-  --color-palette-indigo-900: #0a0e1a;
-  --color-palette-indigo-800: #12182b;
+  --color-palette-indigo-900: #0a0b0d;
+  --color-palette-indigo-800: #121418;
 
   /* ─── Semantic: text ─── */
   --color-text-primary: var(--color-palette-white);
   --color-text-muted: var(--color-palette-neutral-500);
-  --color-text-accent: var(--color-palette-orange-420);
+  --color-text-accent: var(--color-palette-lime-500);
   --color-text-inverse: var(--color-palette-black);
+  --color-text-on-brand: var(--color-palette-black);
 
   /* ─── Semantic: brand ─── */
-  --color-brand-primary: var(--color-palette-orange-500);
-  --color-brand-accent: var(--color-palette-orange-420);
-  --color-brand-deep: var(--color-palette-orange-400);
-  --color-brand-highlight-start: var(--color-palette-orange-480);
-  --color-brand-highlight-end: var(--color-palette-orange-450);
+  --color-brand-primary: var(--color-palette-lime-500);
+  --color-brand-accent: var(--color-palette-lime-450);
+  --color-signal: var(--color-palette-coral-500);
+  --color-brand-deep: var(--color-palette-lime-400);
+  --color-brand-highlight-start: var(--color-palette-lime-500);
+  --color-brand-highlight-end: var(--color-palette-lime-450);
   --color-data-accent: var(--color-palette-cyan-400);
   --color-data-accent-muted: var(--color-palette-cyan-500);
 
   /* ─── Semantic: surfaces ─── */
   --color-background-surface: var(--color-palette-black);
-  --color-background-surface-warm: var(--color-palette-warm-800);
-  --color-surface-elevated: var(--color-palette-warm-900);
+  --color-background-surface-warm: var(--color-palette-ink-800);
+  --color-surface-elevated: var(--color-palette-ink-900);
   --color-surface-footer: var(--color-palette-footer);
   --color-surface-glass: rgba(255, 255, 255, 0.11);
   --color-surface-placeholder: var(--color-palette-neutral-400);
@@ -45,22 +46,22 @@
   --gradient-page: linear-gradient(
     180deg,
     var(--color-palette-black) 0%,
-    var(--color-palette-warm-800) 100%
+    var(--color-palette-ink-900) 100%
   );
   --gradient-cta: linear-gradient(
     113deg,
-    var(--color-palette-orange-480) 0%,
-    var(--color-palette-orange-450) 100%
+    var(--color-palette-lime-500) 0%,
+    var(--color-palette-lime-450) 100%
   );
   --gradient-section-fade: linear-gradient(
     152deg,
-    rgb(9, 3, 0) 0%,
-    rgba(9, 3, 0, 0) 100%
+    rgb(10, 11, 13) 0%,
+    rgba(10, 11, 13, 0) 100%
   );
   --gradient-hero-cinematic:
     radial-gradient(
       120% 80% at 70% 0%,
-      rgba(250, 144, 33, 0.22) 0%,
+      rgba(200, 255, 46, 0.2) 0%,
       transparent 55%
     ),
     radial-gradient(
@@ -88,7 +89,7 @@
   /* ─── Overlays & accents ─── */
   --color-overlay-dark-strong: rgba(0, 0, 0, 0.65);
   --color-overlay-dark-medium: rgba(0, 0, 0, 0.54);
-  --color-brand-soft: rgba(220, 112, 0, 0.35);
+  --color-brand-soft: rgba(143, 196, 0, 0.35);
 
   /* ─── Borders ─── */
   --color-border: var(--color-palette-neutral-600);
@@ -106,10 +107,11 @@
 
   /* ─── Typography: families ─── */
   --font-family-sans:
-    "DM Sans", "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --font-family-alt: "Rubik", ui-sans-serif, system-ui, sans-serif;
+    var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-family-display:
-    "Syne", "Poppins", ui-sans-serif, system-ui, sans-serif;
+    var(--font-display), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-family-mono:
+    var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* ─── Typography: weights ─── */
   --font-weight-light: 300;
@@ -152,5 +154,5 @@
   --radius-editorial: 1.25rem;
   --radius-pill: 9999px;
   --shadow-elevated: 0 24px 48px -12px rgba(0, 0, 0, 0.55);
-  --shadow-glow-brand: 0 0 40px rgba(250, 144, 33, 0.15);
+  --shadow-glow-brand: 0 0 40px rgba(200, 255, 46, 0.15);
 }

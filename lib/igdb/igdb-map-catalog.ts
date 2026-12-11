@@ -85,6 +85,21 @@ const pickOfficialWebsite = (
   return websites.find((site) => site.url?.trim())?.url?.trim() ?? null;
 };
 
+const STEAM_APP_URL = /^https?:\/\/store\.steampowered\.com\/app\/(\d+)/i;
+
+/** Steam app id from an IGDB website entry such as store.steampowered.com/app/730. */
+const pickSteamAppId = (
+  websites: IgdbWebsite[] | null | undefined,
+): number | null => {
+  for (const site of websites ?? []) {
+    const match = site.url?.trim().match(STEAM_APP_URL);
+    if (match) {
+      return Number.parseInt(match[1], 10);
+    }
+  }
+  return null;
+};
+
 const ESRB_ORGANIZATION = 1;
 
 const esrbLabelFromCategory = (
@@ -295,6 +310,7 @@ export const mapIgdbGameToDetail = (game: IgdbGame): RawgGameDetail => {
     background_image_additional:
       artwork ?? base.short_screenshots?.[0]?.image ?? null,
     website: pickOfficialWebsite(game.websites),
+    steam_app_id: pickSteamAppId(game.websites),
     rating: base.rating,
     rating_top: 5,
     ratings: [],

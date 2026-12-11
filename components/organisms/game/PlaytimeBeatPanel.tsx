@@ -109,7 +109,7 @@ export const PlaytimeBeatPanel = ({
       <section
         aria-labelledby="playtime-beat-heading"
         className={cn(
-          "rounded-[var(--radius-editorial)] border border-[var(--color-border)]/30 bg-[var(--gradient-section-atmosphere)] p-6 sm:p-8",
+          "rounded-[var(--radius-editorial)] border border-[var(--color-border)]/30 bg-[image:var(--gradient-section-atmosphere)] p-6 sm:p-8",
           className,
         )}
       >
@@ -140,7 +140,7 @@ export const PlaytimeBeatPanel = ({
     <section
       aria-labelledby="playtime-beat-heading"
       className={cn(
-        "relative overflow-hidden rounded-[var(--radius-editorial)] border border-[var(--color-border)]/30 bg-[var(--gradient-section-atmosphere)] p-6 shadow-[var(--shadow-glow-brand)] sm:p-8",
+        "relative overflow-hidden rounded-[var(--radius-editorial)] border border-[var(--color-border)]/30 bg-[image:var(--gradient-section-atmosphere)] p-6 shadow-[var(--shadow-glow-brand)] sm:p-8",
         className,
       )}
     >
@@ -180,7 +180,7 @@ export const PlaytimeBeatPanel = ({
                 <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
                   {row.label}
                 </p>
-                <p className="font-[family-name:var(--font-family-display)] text-2xl font-bold tabular-nums text-[var(--color-text-primary)]">
+                <p className="font-[family-name:var(--font-family-mono)] text-2xl font-bold tabular-nums text-[var(--color-text-primary)]">
                   {formatPlaytimeHours(row.hours, locale)}
                 </p>
               </div>
@@ -189,7 +189,7 @@ export const PlaytimeBeatPanel = ({
                 role="presentation"
               >
                 <div
-                  className="h-full rounded-full bg-[var(--gradient-score-glow)] transition-[width] duration-500"
+                  className="h-full rounded-full bg-[image:var(--gradient-score-glow)] transition-[width] duration-500"
                   style={{ width: `${row.pct}%` }}
                 />
               </div>

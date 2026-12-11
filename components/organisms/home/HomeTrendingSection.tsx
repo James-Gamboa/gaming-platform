@@ -35,7 +35,7 @@ export const HomeTrendingSection = ({
     >
       <HomeStage>
         <div className="flex w-full flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-          <h2 className="w-full font-[family-name:var(--font-family-alt)] text-[1.75rem] font-bold leading-[187.5%] text-[var(--color-text-primary)] sm:text-[31px] sm:leading-[187.5%]">
+          <h2 className="w-full font-[family-name:var(--font-family-display)] text-[1.75rem] font-bold leading-[187.5%] text-[var(--color-text-primary)] sm:text-[31px] sm:leading-[187.5%]">
             {copy.title}
           </h2>
           <HomeSeeAllLink

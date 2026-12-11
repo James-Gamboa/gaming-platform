@@ -37,6 +37,8 @@ export type GameDetailCopy = {
     metacritic: string;
     userScore: string;
     releaseYear: string;
+    /** Contains `{count}`. */
+    steamPlayersNow: string;
     featuredTrailer: string;
     playTrailer: string;
     trailerUnavailable: string;

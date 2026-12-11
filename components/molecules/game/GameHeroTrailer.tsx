@@ -118,7 +118,7 @@ export const GameHeroTrailer = ({
               "opacity-100 group-hover:bg-black/45",
             )}
           >
-            <span className="flex size-16 items-center justify-center rounded-full bg-[var(--color-brand-primary)] text-[var(--color-text-primary)] shadow-lg transition group-hover:scale-105">
+            <span className="flex size-16 items-center justify-center rounded-full bg-[var(--color-brand-primary)] text-[var(--color-text-inverse)] shadow-lg transition group-hover:scale-105">
               <Play className="ml-1 size-7 fill-current" aria-hidden />
             </span>
           </button>

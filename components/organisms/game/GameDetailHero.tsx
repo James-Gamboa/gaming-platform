@@ -33,6 +33,8 @@ export type GameDetailHeroProps = Pick<
 > & {
   releaseYear: string;
   primaryTrailer: RawgMovieItem | null;
+  /** Live Steam concurrent players; the line is hidden when null. */
+  steamPlayers?: number | null;
 };
 
 export const GameDetailHero = ({
@@ -44,6 +46,7 @@ export const GameDetailHero = ({
   releasedLabel,
   releaseYear,
   primaryTrailer,
+  steamPlayers = null,
   copy,
 }: GameDetailHeroProps) => {
   const gameRef: StoredGameRef = {
@@ -84,7 +87,7 @@ export const GameDetailHero = ({
         aria-hidden
       />
       <section
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(250,144,33,0.18),transparent_55%)]"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,color-mix(in_srgb,var(--color-brand-primary)_18%,transparent),transparent_55%)]"
         aria-hidden
       />
 
@@ -137,7 +140,7 @@ export const GameDetailHero = ({
                 </Badge>
               ))}
             </section>
-            <h1 className="max-w-4xl text-balance font-[family-name:var(--font-family-sans)] text-4xl font-bold leading-[1.05] tracking-tight text-[var(--color-text-primary)] sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-4xl text-balance font-[family-name:var(--font-family-display)] text-4xl font-bold leading-[1.05] tracking-tight text-[var(--color-text-primary)] sm:text-5xl lg:text-6xl">
               {game.name}
             </h1>
             <section className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[var(--color-text-primary)]/85 sm:text-base">
@@ -163,6 +166,18 @@ export const GameDetailHero = ({
                 </span>
               ) : null}
             </section>
+            {steamPlayers !== null ? (
+              <p className="flex items-center gap-2 font-[family-name:var(--font-family-mono)] text-sm text-[var(--color-text-primary)]/90">
+                <span
+                  aria-hidden
+                  className="size-2 shrink-0 rounded-full bg-[var(--color-signal)]"
+                />
+                {copy.hero.steamPlayersNow.replace(
+                  "{count}",
+                  new Intl.NumberFormat(locale).format(steamPlayers),
+                )}
+              </p>
+            ) : null}
             <section className="flex flex-wrap gap-2">
               {platformNames.slice(0, 6).map((platform) => (
                 <Badge

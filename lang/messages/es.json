@@ -1,7 +1,7 @@
 {
   "common": {
-    "appName": "JamesXP",
-    "metaSiteName": "JamesXP — Noticias y tendencias gaming",
+    "appName": "Lootwire",
+    "metaSiteName": "Lootwire — El cable del jugador: noticias, tendencias y botín",
     "motion": {
       "enableCinematicMotion": "Activar movimiento cinemático y desplazamiento suave",
       "disableCinematicMotion": "Desactivar movimiento cinemático y desplazamiento suave",
@@ -42,7 +42,7 @@
       "resultsHeading": "Resultados",
       "meta": {
         "title": "Búsqueda",
-        "description": "Busca juegos, géneros, desarrolladoras y sagas en el catálogo JamesXP."
+        "description": "Busca juegos, géneros, desarrolladoras y sagas en el catálogo Lootwire."
       }
     }
   },
@@ -50,7 +50,7 @@
     "pages": {
       "home": {
         "title": "Inicio",
-        "description": "JamesXP — noticias gaming independientes, cables Steam, gráficos IGDB y energía competitiva."
+        "description": "Lootwire — el cable del jugador: noticias gaming, titulares de Steam, gráficos de IGDB y tendencias en vivo."
       },
       "news": {
         "title": "Noticias",
@@ -60,8 +60,8 @@
   },
   "home": {
     "meta": {
-      "title": "JamesXP — Noticias, tendencias y lanzamientos gaming",
-      "description": "JamesXP es la mesa independiente de James: titulares, cables Steam, gráficos IGDB y energía competitiva sin discurso de agencia."
+      "title": "Lootwire — El cable del jugador: noticias, tendencias y botín",
+      "description": "Lootwire es el cable del jugador: noticias gaming de última hora, titulares de Steam, gráficos de IGDB y tendencias en vivo de Twitch, ofertas y juegos gratis."
     },
     "nav": {
       "home": "Inicio",
@@ -79,7 +79,7 @@
         "moreMenu": "Más secciones",
         "openMenu": "Abrir menú de navegación",
         "closeMenu": "Cerrar menú de navegación",
-        "brandLink": "Ir al inicio de JamesXP",
+        "brandLink": "Ir al inicio de Lootwire",
         "seeAllTrending": "Ver todos los juegos en tendencia",
         "discoverMenu": "Abrir menú de escritorios Descubrir"
       }
@@ -87,11 +87,11 @@
     "hero": {
       "kicker": "Noticias · Parches · Drops · Esports",
       "title": "El cable del jugador — análisis, verdad sin humo y gráficos que se refrescan mientras lees",
-      "description": "JamesXP es un newsroom en solitario pensado para velocidad: titulares Steam, latidos del catálogo IGDB y un layout que se siente más IGN que un deck comercial.",
+      "description": "Lootwire es una plataforma de descubrimiento y noticias gaming pensada para la velocidad: titulares de Steam, pulso del catálogo IGDB, tendencias en vivo de Twitch, ofertas y juegos gratis.",
       "ctaPrimary": "Abrir la sala de noticias",
       "ctaSecondary": "Ver nuevos lanzamientos",
       "a11y": {
-        "ctaPrimary": "Abrir la sala de noticias de JamesXP",
+        "ctaPrimary": "Abrir la sala de noticias de Lootwire",
         "ctaSecondary": "Ir a la sección de nuevos lanzamientos en el inicio",
         "heroBackdrop": "Fotografía atmosférica de arena gaming",
         "livePicks": "Selección en vivo desde IGDB"
@@ -118,8 +118,8 @@
       }
     },
     "story": {
-      "title": "Por qué existe JamesXP",
-      "body": "Muchos \"sitios gaming\" siguen sonando a brochure. JamesXP es lo contrario: un feed liderado por un creador que persigue lo que la gente comenta de verdad — parches, metas, lanzamientos sorpresa y drama de LAN — con datos honestos porque vienen de APIs públicas.",
+      "title": "Por qué existe Lootwire",
+      "body": "Muchos \"sitios gaming\" siguen sonando a brochure. Lootwire es lo contrario: un feed pensado para jugadores que persigue lo que la gente comenta de verdad — parches, metas, lanzamientos sorpresa y drama de LAN — con datos honestos porque vienen de APIs públicas.",
       "a11y": {
         "decor": "Acento decorativo en cuadrícula"
       }
@@ -190,6 +190,36 @@
         "loading": "Cargando nuevos lanzamientos"
       }
     },
+    "liveTwitch": {
+      "title": "En vivo en Twitch",
+      "attribution": "Datos: Twitch",
+      "viewersTemplate": "{count} espectadores",
+      "cardImage": "Portada de {name}",
+      "a11y": {
+        "section": "Juegos más vistos en Twitch ahora mismo"
+      }
+    },
+    "freeGames": {
+      "title": "Gratis esta semana",
+      "attribution": "Epic Games Store",
+      "freeNow": "Gratis ahora",
+      "nextWeek": "Próxima semana",
+      "freeUntilTemplate": "Gratis hasta el {date}",
+      "freeFromTemplate": "Gratis desde el {date}",
+      "cardImage": "Imagen promocional de {title}",
+      "a11y": {
+        "section": "Juegos gratis en la Epic Games Store",
+        "opensInNewTab": "se abre en una pestaña nueva"
+      }
+    },
+    "deals": {
+      "title": "Botín: mejores ofertas",
+      "attribution": "Ofertas vía CheapShark",
+      "a11y": {
+        "section": "Mejores ofertas de juegos ahora mismo",
+        "opensInNewTab": "se abre en una pestaña nueva"
+      }
+    },
     "gamingNews": {
       "title": "Últimas noticias",
       "subtitle": "Parches, anuncios y novedades de Steam, en un vistazo.",
@@ -205,7 +235,7 @@
     },
     "footer": {
       "linksColumnTitle": "Navegación",
-      "siteSummary": "JamesXP es una mesa de noticias gaming independiente: titulares Steam, escritorios de descubrimiento con IGDB y un layout pensado para escanear — sin relleno de agencia.",
+      "siteSummary": "Lootwire es el cable del jugador: titulares de Steam, secciones de descubrimiento con IGDB y tendencias en vivo, pensado para leer de un vistazo.",
       "sourcesColumnTitle": "Fuentes de datos",
       "sourcesBody": "Las noticias provienen de las APIs públicas de noticias de Steam. Metadatos de juegos, gráficos y carriles de descubrimiento usan IGDB. Este sitio no ofrece “línea de tips” ni teléfono de soporte; es un front tipo medio sobre esos feeds públicos.",
       "links": [
@@ -214,7 +244,7 @@
         { "label": "Editorial", "href": "#editorial" },
         { "label": "Nuevos lanzamientos", "href": "#new-releases" }
       ],
-      "copyright": "© 2026 JamesXP. Todos los derechos reservados.",
+      "copyright": "© 2026 Lootwire. Todos los derechos reservados.",
       "a11y": {
         "socialNav": "Enlaces a redes sociales",
         "sourcesRegion": "Fuentes de datos y redes sociales",
@@ -227,11 +257,11 @@
   },
   "news": {
     "meta": {
-      "title": "JamesXP — Sala de noticias",
+      "title": "Lootwire — Sala de noticias",
       "description": "Titulares Steam buscables, descubrimiento del catálogo y layout editorial para cobertura gaming moderna."
     },
     "pageTitle": "Sala de noticias",
-    "hubEyebrow": "Mesa de inteligencia JamesXP",
+    "hubEyebrow": "Mesa de inteligencia Lootwire",
     "searchPlaceholder": "Buscar titulares…",
     "searchSubmit": "Buscar",
     "railTitle": "Selección del catálogo en vivo",
@@ -303,7 +333,7 @@
     "meta": {
       "default": {
         "title": "Descubrir",
-        "description": "Explora tendencias, top juegos y nuevos lanzamientos — descubrimiento curado en JamesXP."
+        "description": "Explora tendencias, top juegos y nuevos lanzamientos — descubrimiento curado en Lootwire."
       },
       "desks": {
         "trends": {
@@ -323,7 +353,7 @@
   },
   "hubCommon": {
     "missingKeyTitle": "Conecta IGDB para cargar esta parrilla",
-    "missingKeyBody": "Define TWITCH_CLIENT_ID y TWITCH_CLIENT_SECRET en tu entorno (ver .env.example). JamesXP obtiene el catálogo desde IGDB en servidor con ISR.",
+    "missingKeyBody": "Define TWITCH_CLIENT_ID y TWITCH_CLIENT_SECRET en tu entorno (ver .env.example). Lootwire obtiene el catálogo desde IGDB en servidor con ISR.",
     "errorTitle": "IGDB no respondió",
     "errorBody": "El servicio de juegos no está disponible temporalmente. Vuelve a intentarlo en unos minutos.",
     "emptyTitle": "Ningún juego coincide con este hub",
@@ -352,8 +382,8 @@
   },
   "hub": {
     "reviews": {
-      "metaTitle": "Análisis — JamesXP",
-      "metaDescription": "Críticas, puntuaciones y largos de James — hub en construcción.",
+      "metaTitle": "Análisis — Lootwire",
+      "metaDescription": "Críticas, puntuaciones y análisis extensos del equipo de Lootwire — sección en construcción.",
       "title": "Análisis",
       "body": "Aquí vivirán las críticas extensas, tarjetas de puntuación y rerankings estacionales. Mientras llega el CMS, entra en la sala de noticias o revisa los gráficos del inicio.",
       "ctaHome": "Volver al inicio",
@@ -361,26 +391,26 @@
       "feedSubtitle": "Títulos con Metacritic 70–100, ordenados por nota de críticos — punto de partida para cobertura de análisis."
     },
     "trending": {
-      "metaTitle": "Tendencias — JamesXP",
-      "metaDescription": "Lo que la comunidad arranca ahora — impulsado por el catálogo IGDB y pronto capas de comentario de James.",
+      "metaTitle": "Tendencias — Lootwire",
+      "metaDescription": "Lo que la comunidad arranca ahora — impulsado por el catálogo IGDB y pronto capas de comentario editorial.",
       "title": "Tendencias",
-      "body": "Tendencias es el pulso en vivo: instalaciones nuevas, clips virales y drops sorpresa. Pronto añadiremos anotaciones de James sobre el hype del catálogo.",
+      "body": "Tendencias es el pulso en vivo: instalaciones nuevas, clips virales y drops sorpresa. Pronto añadiremos anotaciones editoriales sobre el hype del catálogo.",
       "ctaHome": "Volver al inicio",
       "feedTitle": "Tendencias",
       "feedSubtitle": "Lo que la gente guarda, arranca y comenta ahora mismo."
     },
     "upcoming": {
-      "metaTitle": "Próximos juegos — JamesXP",
+      "metaTitle": "Próximos juegos — Lootwire",
       "metaDescription": "Radar de lanzamientos — fechas desde el catálogo público de IGDB.",
       "title": "Próximos juegos",
-      "body": "Sigue los próximos 90 días con filtros listos para calendario. Las fechas de estreno vienen de IGDB mientras James añade contexto editorial.",
+      "body": "Sigue los próximos 90 días con filtros listos para calendario. Las fechas de estreno vienen de IGDB mientras el equipo editorial añade contexto.",
       "ctaHome": "Volver al inicio",
       "feedTitle": "Radar de lanzamientos",
       "feedSubtitle": "Fechas futuras del catálogo, salidas más próximas primero — ideal para adelantos."
     },
     "esports": {
-      "metaTitle": "Esports — JamesXP",
-      "metaDescription": "Calendarios, fichajes y energía LAN — el vertical esports de JamesXP está en marcha.",
+      "metaTitle": "Esports — Lootwire",
+      "metaDescription": "Calendarios, fichajes y energía LAN — el vertical esports de Lootwire está en marcha.",
       "title": "Esports",
       "body": "La cobertura esports reunirá calendarios, metas de parche y arcos narrativos. Por ahora sigue la sala de noticias para titulares de grandes eventos vía Steam.",
       "ctaHome": "Volver al inicio",
@@ -388,8 +418,8 @@
       "feedSubtitle": "Multijugador competitivo con buenas notas de comunidad — arma tu watchlist."
     },
     "guides": {
-      "metaTitle": "Guías — JamesXP",
-      "metaDescription": "Builds, rutas de progreso y tips de temporada — curadas por James.",
+      "metaTitle": "Guías — Lootwire",
+      "metaDescription": "Builds, rutas de progreso y tips de temporada — curadas por el equipo de Lootwire.",
       "title": "Guías",
       "body": "Las guías vivirán aquí como walkthroughs evergreen con vídeo complementario. Hasta el lanzamiento, usa los filtros del inicio para explorar géneros del catálogo.",
       "ctaHome": "Volver al inicio",
@@ -397,7 +427,7 @@
       "feedSubtitle": "Catálogo de rol ordenado por nota de comunidad — buen caldo para guías largas."
     },
     "topGames": {
-      "metaTitle": "Top juegos — JamesXP",
+      "metaTitle": "Top juegos — Lootwire",
       "metaDescription": "Los mejor valorados del catálogo IGDB — clásicos y modernos por puntuación.",
       "title": "Top juegos",
       "body": "Este escritorio destaca los juegos mejor puntuados del catálogo (notas altas con suficiente volumen) y los ordena para descubrir títulos que merecen el fin de semana.",
@@ -406,8 +436,8 @@
       "feedSubtitle": "Puntuaciones destacadas de todos los tiempos — títulos que merecen el fin de semana."
     },
     "releases": {
-      "metaTitle": "Lanzamientos — JamesXP",
-      "metaDescription": "Listas de salida, parches day-one y drops sorpresa — el radar de lanzamientos de JamesXP.",
+      "metaTitle": "Lanzamientos — Lootwire",
+      "metaDescription": "Listas de salida, parches day-one y drops sorpresa — el radar de lanzamientos de Lootwire.",
       "title": "Lanzamientos",
       "body": "Lanzamientos centraliza todo lo que golpea tiendas digitales. Cruza con el módulo \"Nuevos lanzamientos\" del inicio para filtrar el catálogo.",
       "ctaHome": "Volver al inicio",
@@ -415,10 +445,10 @@
       "feedSubtitle": "Estrenos recién salidos, con lo más nuevo arriba."
     },
     "community": {
-      "metaTitle": "Comunidad — JamesXP",
-      "metaDescription": "Drops de Discord, spotlights y voces lectoras para JamesXP.",
+      "metaTitle": "Comunidad — Lootwire",
+      "metaDescription": "Drops de Discord, spotlights y voces lectoras para Lootwire.",
       "title": "Comunidad",
-      "body": "Comunidad es donde la voz lectora se cruza con el filtro editorial de James — AMAs, highlight reels y mods llegarán pronto.",
+      "body": "Comunidad es donde la voz lectora se cruza con el filtro editorial de Lootwire — AMAs, highlight reels y mods llegarán pronto.",
       "ctaHome": "Volver al inicio",
       "feedTitle": "Comunidad",
       "feedSubtitle": "Picks indie con impulso — spotlights y favoritos de lectores."
@@ -438,6 +468,7 @@
       "metacritic": "Metacritic",
       "userScore": "Comunidad",
       "releaseYear": "Lanzamiento",
+      "steamPlayersNow": "{count} jugando ahora en Steam",
       "featuredTrailer": "Tráiler destacado",
       "playTrailer": "Reproducir tráiler",
       "trailerUnavailable": "Aún no hay tráiler para este título. Revisa capturas y noticias abajo."
@@ -515,7 +546,7 @@
       "similarCarousel": "Juegos similares"
     },
     "meta": {
-      "descriptionFallback": "Ficha de {name} — capturas, tráilers, puntuaciones y noticias en JamesXP."
+      "descriptionFallback": "Ficha de {name} — capturas, tráilers, puntuaciones y noticias en Lootwire."
     }
   }
 }

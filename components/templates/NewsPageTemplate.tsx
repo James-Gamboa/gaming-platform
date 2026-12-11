@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { GameCoverImage } from "@/components/atoms/game/GameCoverImage";
-import { JamesXpMark } from "@/components/atoms/svg/JamesXpMark";
+import { LootwireMark } from "@/components/atoms/svg/LootwireMark";
 import { HomeStage } from "@/components/atoms/home/HomeStage";
 import { MiniImageCarousel } from "@/components/molecules/media/MiniImageCarousel";
 import { HomeFooter } from "@/components/organisms/home/HomeFooter";
@@ -68,7 +68,7 @@ export const NewsPageTemplate = ({
   totalPages,
 }: NewsPageTemplateProps) => {
   const { news, common, home } = messages;
-  const brandMark = <JamesXpMark />;
+  const brandMark = <LootwireMark />;
   const base = buildNewsPath(locale);
 
   const featuredImages = featured
@@ -125,9 +125,9 @@ export const NewsPageTemplate = ({
     <div className="min-h-screen w-full overflow-x-clip bg-[var(--color-background-surface)] text-[var(--color-text-primary)]">
       <HomeHeader locale={locale} messages={messages} brandMark={brandMark} />
       <main className="w-full">
-        <section className="relative w-full overflow-hidden border-b border-[var(--color-border)]/30 bg-[var(--gradient-hero-cinematic)] py-14 sm:py-20">
+        <section className="relative w-full overflow-hidden border-b border-[var(--color-border)]/30 bg-[image:var(--gradient-hero-cinematic)] py-14 sm:py-20">
           <div
-            className="pointer-events-none absolute inset-0 bg-[var(--gradient-section-fade)] opacity-50"
+            className="pointer-events-none absolute inset-0 bg-[image:var(--gradient-section-fade)] opacity-50"
             aria-hidden
           />
           <HomeStage className="relative">
@@ -158,7 +158,7 @@ export const NewsPageTemplate = ({
                 />
                 <Button
                   type="submit"
-                  className="h-11 shrink-0 bg-[var(--color-brand-primary)] text-[var(--color-text-primary)]"
+                  className="h-11 shrink-0 bg-[var(--color-brand-primary)] text-[var(--color-text-inverse)]"
                 >
                   {news.searchSubmit}
                 </Button>
@@ -178,7 +178,7 @@ export const NewsPageTemplate = ({
             className="w-full py-12 sm:py-16"
           >
             <HomeStage>
-              <article className="grid gap-8 overflow-hidden rounded-[var(--radius-editorial)] border border-[var(--color-border)]/40 bg-[var(--gradient-section-atmosphere)] shadow-[var(--shadow-elevated)] lg:grid-cols-[1.15fr_0.85fr]">
+              <article className="grid gap-8 overflow-hidden rounded-[var(--radius-editorial)] border border-[var(--color-border)]/40 bg-[image:var(--gradient-section-atmosphere)] shadow-[var(--shadow-elevated)] lg:grid-cols-[1.15fr_0.85fr]">
                 <div className="relative min-h-[280px] w-full overflow-hidden bg-[var(--color-background-surface)]">
                   <div className="relative z-20 min-h-[280px] w-full">
                     <MiniImageCarousel
@@ -215,7 +215,7 @@ export const NewsPageTemplate = ({
                     href={featured.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-auto inline-flex w-fit items-center justify-center rounded-full bg-[var(--gradient-cta)] px-6 py-3 text-sm font-semibold text-[var(--color-text-primary)] shadow-[var(--shadow-card)] transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text-primary)]"
+                    className="mt-auto inline-flex w-fit items-center justify-center rounded-full bg-[image:var(--gradient-cta)] px-6 py-3 text-sm font-semibold text-[var(--color-text-inverse)] shadow-[var(--shadow-card)] transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text-primary)]"
                   >
                     {news.featuredRead}
                   </Link>

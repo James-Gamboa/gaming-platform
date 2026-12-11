@@ -134,7 +134,7 @@ export const HomeNewReleaseCard = ({
         className="pointer-events-none absolute inset-0 z-[2] opacity-0 transition-opacity duration-500 group-hover/nr-card:opacity-100 group-focus-within/nr-card:opacity-100"
         style={{
           background:
-            "radial-gradient(520px circle at var(--nr-glow-x, 50%) var(--nr-glow-y, 40%), rgba(250, 144, 33, 0.22), transparent 58%)",
+            "radial-gradient(520px circle at var(--nr-glow-x, 50%) var(--nr-glow-y, 40%), color-mix(in srgb, var(--color-brand-primary) 22%, transparent), transparent 58%)",
         }}
       />
 
@@ -203,7 +203,7 @@ export const HomeNewReleaseCard = ({
 
           <h3
             className={cn(
-              "font-[family-name:var(--font-family-alt)] font-bold leading-[1.05] tracking-[-0.02em] text-[var(--color-text-primary)]",
+              "font-[family-name:var(--font-family-display)] font-bold leading-[1.05] tracking-[-0.02em] text-[var(--color-text-primary)]",
               isFeatured
                 ? "text-2xl sm:text-3xl lg:text-[1.65rem] xl:text-3xl"
                 : "text-base sm:text-lg lg:text-[0.95rem] lg:leading-snug xl:text-lg",
@@ -256,7 +256,7 @@ export const HomeNewReleaseCard = ({
               <MagneticNudge strength={8}>
                 <span
                   className={cn(
-                    "inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--gradient-cta)] font-semibold text-[var(--color-text-primary)] shadow-[0_8px_24px_rgba(250,144,33,0.25)]",
+                    "inline-flex shrink-0 items-center gap-1 rounded-full bg-[image:var(--gradient-cta)] font-semibold text-[var(--color-text-inverse)] shadow-[0_8px_24px_color-mix(in_srgb,var(--color-brand-primary)_25%,transparent)]",
                     isFeatured
                       ? "px-3 py-1.5 text-xs"
                       : "px-2.5 py-1 text-[0.65rem]",
