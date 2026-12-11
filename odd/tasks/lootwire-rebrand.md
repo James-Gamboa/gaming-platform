@@ -41,8 +41,12 @@ Rebrand JamesXP into **Lootwire** — a gaming wire for news, live trends, and l
   - Live zod probes passed for CheapShark (12/12), Epic (12/12) and Steam players (appid 730).
   - Twitch is implemented but not live-tested, because there is no local `.env`.
   - Nothing is checked in a browser yet.
-- [ ] T4 Portfolio entry update (separate repo/PR).
-- [ ] T5 Open PRs and check CodeRabbit.
+- [x] T4 Portfolio entry update: portfolio-james#37.
+  - Pending: replace the jamesxp.webp screenshot after deploy.
+- [x] T5 Open PRs and check CodeRabbit.
+  - gaming-platform#3 is the rebrand PR.
+  - Test PR #2 (planted bug) got a CodeRabbit review in Spanish that flagged both planted defects, so CodeRabbit is confirmed active.
+  - Opened `.coderabbit.yaml` PRs in 22 portfolio repos.
 
 ## Acceptance criteria
 - No "JamesXP" string remains in the app (`rg -i jamesxp` is empty, except git history).
