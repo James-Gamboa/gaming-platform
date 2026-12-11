@@ -53,7 +53,7 @@ export const fetchTwitchTopGames = async (
   limit = 12,
 ): Promise<TwitchTopGame[]> => {
   const clientId = getTwitchClientId();
-  const token = await getIgdbAccessToken();
+  const token = await getIgdbAccessToken({ timeoutMs: 6000 });
   if (!clientId || !token) {
     return [];
   }
