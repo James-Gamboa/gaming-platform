@@ -48,7 +48,7 @@ export const HomeUpcomingCard = ({
           </p>
         </div>
       </div>
-      <h3 className="line-clamp-2 px-0.5 font-[family-name:var(--font-family-alt)] text-lg font-semibold leading-snug text-[var(--color-text-primary)]">
+      <h3 className="line-clamp-2 px-0.5 font-[family-name:var(--font-family-display)] text-lg font-semibold leading-snug text-[var(--color-text-primary)]">
         {title}
       </h3>
     </Link>

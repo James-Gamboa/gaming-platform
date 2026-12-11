@@ -30,7 +30,8 @@ const config = {
       },
       fontFamily: {
         sans: ["var(--font-family-sans)"],
-        alt: ["var(--font-family-alt)"],
+        display: ["var(--font-family-display)"],
+        mono: ["var(--font-family-mono)"],
       },
       fontSize: {
         xs: ["var(--font-size-xs)", { lineHeight: "var(--line-height-tight)" }],

@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import { JamesXpMark } from "@/components/atoms/svg/JamesXpMark";
+import { LootwireMark } from "@/components/atoms/svg/LootwireMark";
 import { HomeFooter } from "@/components/organisms/home/HomeFooter";
 import { HomeHeader } from "@/components/organisms/home/HomeHeader";
 import { SearchPageExperience } from "@/components/organisms/search/SearchPageExperience";
@@ -22,7 +22,7 @@ export const SearchPageTemplate = ({
   initialPayload,
 }: SearchPageTemplateProps) => {
   const { home, common } = messages;
-  const brandMark = <JamesXpMark />;
+  const brandMark = <LootwireMark />;
 
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-[var(--color-background-surface)] text-[var(--color-text-primary)]">

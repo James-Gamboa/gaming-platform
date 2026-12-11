@@ -147,7 +147,7 @@ export const GameCardMetrics = ({
           <p className="text-[0.65rem] font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
             {copy.metacritic}
           </p>
-          <p className="mt-1 font-[family-name:var(--font-family-display)] text-3xl font-bold tabular-nums text-[var(--color-brand-primary)]">
+          <p className="mt-1 font-[family-name:var(--font-family-mono)] text-3xl font-bold tabular-nums text-[var(--color-brand-primary)]">
             {metadata.metacritic}
           </p>
         </div>
@@ -243,7 +243,7 @@ export const GameCardMetrics = ({
             <dt className="font-medium text-[var(--color-text-muted)]">
               {copy.metacritic}
             </dt>
-            <dd className="font-[family-name:var(--font-family-display)] text-xl font-bold tabular-nums text-[var(--color-brand-primary)]">
+            <dd className="font-[family-name:var(--font-family-mono)] text-xl font-bold tabular-nums text-[var(--color-brand-primary)]">
               {metadata.metacritic}
             </dd>
           </>

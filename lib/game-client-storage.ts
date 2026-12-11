@@ -6,7 +6,7 @@ export type StoredGameRef = {
   viewedAt: number;
 };
 
-const RECENT_KEY = "jamesxp-game-recent";
+const RECENT_KEY = "lootwire-game-recent";
 const MAX_RECENT = 12;
 
 const readJson = <T>(key: string, fallback: T): T => {

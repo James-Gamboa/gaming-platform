@@ -180,7 +180,7 @@ export const PlaytimeBeatPanel = ({
                 <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
                   {row.label}
                 </p>
-                <p className="font-[family-name:var(--font-family-display)] text-2xl font-bold tabular-nums text-[var(--color-text-primary)]">
+                <p className="font-[family-name:var(--font-family-mono)] text-2xl font-bold tabular-nums text-[var(--color-text-primary)]">
                   {formatPlaytimeHours(row.hours, locale)}
                 </p>
               </div>

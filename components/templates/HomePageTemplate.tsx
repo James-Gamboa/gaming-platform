@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import { JamesXpMark } from "@/components/atoms/svg/JamesXpMark";
+import { LootwireMark } from "@/components/atoms/svg/LootwireMark";
 import { HomeFooter } from "@/components/organisms/home/HomeFooter";
 import { HomeGamingNewsPortal } from "@/components/organisms/home/HomeGamingNewsPortal";
 import { HomeHeader } from "@/components/organisms/home/HomeHeader";
@@ -28,7 +28,7 @@ export const HomePageTemplate = ({
   releasesGenreId,
 }: HomePageTemplateProps) => {
   const { home, common } = messages;
-  const brandMark = <JamesXpMark />;
+  const brandMark = <LootwireMark />;
 
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-[var(--color-background-surface)] text-[var(--color-text-primary)]">

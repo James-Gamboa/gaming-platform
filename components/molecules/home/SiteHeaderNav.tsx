@@ -1,5 +1,6 @@
 "use client";
 
+import { LootwireWordmark } from "@/components/atoms/svg/LootwireWordmark";
 import { Suspense, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -151,9 +152,7 @@ export const SiteHeaderNav = ({
         {brandMark ? (
           <span className="flex shrink-0 items-center">{brandMark}</span>
         ) : null}
-        <span className="truncate font-[family-name:var(--font-family-sans)] text-lg font-extrabold leading-tight tracking-tight sm:text-[1.45rem]">
-          {brandLabel}
-        </span>
+        <LootwireWordmark label={brandLabel} className="truncate" />
       </Link>
 
       {search ? (
@@ -230,7 +229,7 @@ export const SiteHeaderNav = ({
               aria-label={a11y.contactCta ?? contactLabel}
               className={cn(
                 buttonVariants({ variant: "default", size: "lg" }),
-                "h-10 shrink-0 rounded-md border-0 bg-[var(--color-brand-primary)] px-4 text-[13px] font-normal text-[var(--color-text-primary)] shadow-none hover:bg-[var(--color-brand-accent)] focus-visible:ring-[var(--color-text-primary)] xl:px-6",
+                "h-10 shrink-0 rounded-md border-0 bg-[var(--color-brand-primary)] px-4 text-[13px] font-normal text-[var(--color-text-inverse)] shadow-none hover:bg-[var(--color-brand-accent)] focus-visible:ring-[var(--color-text-primary)] xl:px-6",
               )}
             >
               {contactLabel}
@@ -313,7 +312,7 @@ export const SiteHeaderNav = ({
                   aria-label={a11y.contactCta ?? contactLabel}
                   className={cn(
                     buttonVariants({ variant: "default", size: "default" }),
-                    "mt-2 justify-center rounded-md border-0 bg-[var(--color-brand-primary)] text-[13px] text-[var(--color-text-primary)] hover:bg-[var(--color-brand-accent)]",
+                    "mt-2 justify-center rounded-md border-0 bg-[var(--color-brand-primary)] text-[13px] text-[var(--color-text-inverse)] hover:bg-[var(--color-brand-accent)]",
                   )}
                 >
                   {contactLabel}

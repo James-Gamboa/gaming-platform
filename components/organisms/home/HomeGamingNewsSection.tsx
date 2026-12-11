@@ -71,7 +71,7 @@ export const HomeGamingNewsSection = ({
         >
           <h2
             className={cn(
-              "font-[family-name:var(--font-family-alt)] font-bold leading-tight text-[var(--color-text-primary)]",
+              "font-[family-name:var(--font-family-display)] font-bold leading-tight text-[var(--color-text-primary)]",
               isFooterTone
                 ? "text-xl sm:text-2xl"
                 : "text-[1.75rem] sm:text-[1.9375rem]",

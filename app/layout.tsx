@@ -7,35 +7,29 @@ import {
   LOCALE_REQUEST_HEADER,
   parseLocaleParam,
 } from "@/lang/locales";
-import { JAMES_XP_LOGO_PATH } from "@/constants/brand-logo";
 import { getSiteUrl } from "@/lib/site-url";
 import enMessages from "@/lang/messages/en.json";
 
 import "../styles/globals.css";
-import { Geist } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { cn } from "@/lib/utils";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-display",
+});
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
   title: {
     default: "Home",
-    template: "%s | JamesXP",
+    template: "%s | Lootwire",
   },
   description: enMessages.home.meta.description,
-  applicationName: "JamesXP",
-  icons: {
-    icon: [
-      { url: JAMES_XP_LOGO_PATH, type: "image/png", sizes: "512x512" },
-      { url: JAMES_XP_LOGO_PATH, type: "image/png", sizes: "192x192" },
-    ],
-    apple: [
-      { url: JAMES_XP_LOGO_PATH, type: "image/png", sizes: "180x180" },
-      { url: JAMES_XP_LOGO_PATH, type: "image/png", sizes: "512x512" },
-    ],
-  },
+  applicationName: "Lootwire",
 };
 
 const RootLayout = async ({ children }: { children: ReactNode }) => {
@@ -46,7 +40,12 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
   return (
     <html
       lang={htmlLang}
-      className={cn("font-sans", geist.variable)}
+      className={cn(
+        "font-sans",
+        geist.variable,
+        bricolage.variable,
+        geistMono.variable,
+      )}
       suppressHydrationWarning
     >
       <body suppressHydrationWarning>

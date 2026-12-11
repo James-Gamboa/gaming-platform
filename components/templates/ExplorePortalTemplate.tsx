@@ -1,4 +1,4 @@
-import { JamesXpMark } from "@/components/atoms/svg/JamesXpMark";
+import { LootwireMark } from "@/components/atoms/svg/LootwireMark";
 import { HomeStage } from "@/components/atoms/home/HomeStage";
 import { ExploreDiscoveryShell } from "@/components/organisms/explore/ExploreDiscoveryShell";
 import { HomeFooter } from "@/components/organisms/home/HomeFooter";
@@ -22,7 +22,7 @@ export const ExplorePortalTemplate = ({
   filters,
 }: ExplorePortalTemplateProps) => {
   const { home, common, explore } = messages;
-  const brandMark = <JamesXpMark />;
+  const brandMark = <LootwireMark />;
   const deskMeta = explore.desks[desk];
 
   return (

@@ -84,7 +84,7 @@ export const GameDetailHero = ({
         aria-hidden
       />
       <section
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(250,144,33,0.18),transparent_55%)]"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(200,255,46,0.18),transparent_55%)]"
         aria-hidden
       />
 
@@ -137,7 +137,7 @@ export const GameDetailHero = ({
                 </Badge>
               ))}
             </section>
-            <h1 className="max-w-4xl text-balance font-[family-name:var(--font-family-sans)] text-4xl font-bold leading-[1.05] tracking-tight text-[var(--color-text-primary)] sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-4xl text-balance font-[family-name:var(--font-family-display)] text-4xl font-bold leading-[1.05] tracking-tight text-[var(--color-text-primary)] sm:text-5xl lg:text-6xl">
               {game.name}
             </h1>
             <section className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[var(--color-text-primary)]/85 sm:text-base">

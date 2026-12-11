@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { GameCoverImage } from "@/components/atoms/game/GameCoverImage";
-import { JamesXpMark } from "@/components/atoms/svg/JamesXpMark";
+import { LootwireMark } from "@/components/atoms/svg/LootwireMark";
 import { HomeStage } from "@/components/atoms/home/HomeStage";
 import { MiniImageCarousel } from "@/components/molecules/media/MiniImageCarousel";
 import { HomeFooter } from "@/components/organisms/home/HomeFooter";
@@ -68,7 +68,7 @@ export const NewsPageTemplate = ({
   totalPages,
 }: NewsPageTemplateProps) => {
   const { news, common, home } = messages;
-  const brandMark = <JamesXpMark />;
+  const brandMark = <LootwireMark />;
   const base = buildNewsPath(locale);
 
   const featuredImages = featured
@@ -158,7 +158,7 @@ export const NewsPageTemplate = ({
                 />
                 <Button
                   type="submit"
-                  className="h-11 shrink-0 bg-[var(--color-brand-primary)] text-[var(--color-text-primary)]"
+                  className="h-11 shrink-0 bg-[var(--color-brand-primary)] text-[var(--color-text-inverse)]"
                 >
                   {news.searchSubmit}
                 </Button>
@@ -215,7 +215,7 @@ export const NewsPageTemplate = ({
                     href={featured.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-auto inline-flex w-fit items-center justify-center rounded-full bg-[var(--gradient-cta)] px-6 py-3 text-sm font-semibold text-[var(--color-text-primary)] shadow-[var(--shadow-card)] transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text-primary)]"
+                    className="mt-auto inline-flex w-fit items-center justify-center rounded-full bg-[var(--gradient-cta)] px-6 py-3 text-sm font-semibold text-[var(--color-text-inverse)] shadow-[var(--shadow-card)] transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text-primary)]"
                   >
                     {news.featuredRead}
                   </Link>

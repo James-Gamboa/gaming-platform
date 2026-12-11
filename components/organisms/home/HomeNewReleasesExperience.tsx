@@ -127,7 +127,7 @@ export const HomeNewReleasesExperience = ({
       <div
         ref={blobOrangeRef}
         aria-hidden
-        className="pointer-events-none absolute -top-24 left-[8%] size-[min(42vw,28rem)] rounded-full bg-[radial-gradient(circle,rgba(250,144,33,0.22)_0%,transparent_68%)] blur-3xl"
+        className="pointer-events-none absolute -top-24 left-[8%] size-[min(42vw,28rem)] rounded-full bg-[radial-gradient(circle,rgba(200,255,46,0.22)_0%,transparent_68%)] blur-3xl"
       />
       <div
         ref={blobBlueRef}

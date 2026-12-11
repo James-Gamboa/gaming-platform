@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { LootwireWordmark } from "@/components/atoms/svg/LootwireWordmark";
 import Link from "next/link";
 
 import { SocialIconFacebook } from "@/components/atoms/svg/SocialIconFacebook";
@@ -101,9 +102,10 @@ export const HomeFooter = ({
                     {brandMark}
                   </span>
                 ) : null}
-                <p className="text-2xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
-                  {brandName}
-                </p>
+                <LootwireWordmark
+                  label={brandName}
+                  className="text-2xl sm:text-3xl"
+                />
               </div>
               <p className="text-base leading-relaxed text-[var(--color-text-primary)]">
                 {copy.siteSummary}

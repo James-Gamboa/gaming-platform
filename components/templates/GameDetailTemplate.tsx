@@ -1,4 +1,4 @@
-import { JamesXpMark } from "@/components/atoms/svg/JamesXpMark";
+import { LootwireMark } from "@/components/atoms/svg/LootwireMark";
 import { HomeStage } from "@/components/atoms/home/HomeStage";
 import { GameMetricsPanel } from "@/components/molecules/game/GameMetricsPanel";
 import { HomeFooter } from "@/components/organisms/home/HomeFooter";
@@ -21,7 +21,7 @@ export const GameDetailTemplate = ({
   data,
   messages,
 }: GameDetailTemplateProps) => {
-  const brandMark = <JamesXpMark />;
+  const brandMark = <LootwireMark />;
   const primaryTrailer = data.bundle.movies[0] ?? null;
 
   return (

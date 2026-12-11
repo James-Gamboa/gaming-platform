@@ -1,6 +1,6 @@
-# Design — JamesXP Gaming Discovery
+# Design — Lootwire
 
-Locked design system for the Metacritic × HowLongToBeat–inspired evolution.
+Lootwire — the player’s wire: news, live trends, and loot. A gaming discovery and news platform (IGDB catalog, Steam news, soon live Twitch trends, deals, and free games).
 Every page reads this file before visual changes. Extend here; do not reinvent per route.
 
 ## Genre
@@ -18,19 +18,25 @@ Every page reads this file before visual changes. Extend here; do not reinvent p
 
 Sections must **not** share identical grid density, alignment, or card chrome. Alternate: full-bleed, split diptych, stat strip, hanging index numbers.
 
-## Theme (cinematic catalog)
+## Identity
 
-- Paper / surface: near-black warm (`--color-background-surface`, `--color-surface-elevated`)
-- Ink: high-contrast white primary text, muted neutral secondary
-- Accent: warm orange brand (Metacritic-adjacent energy) + cool cyan for data viz (`--color-data-accent`)
+- **Name:** Lootwire (wordmark is lowercase "lootwire", "wire" in the loot accent)
+- **Positioning:** the player's wire — news, live trends, and loot
+- **Logo:** inline SVG glyph (`LootwireMark`) — a faceted loot gem with two signal arcs; icon at `app/icon.svg`
+
+## Theme (ink + loot)
+
+- Ink: background `#0a0b0d`, surface `#121418`, raised `#1a1d23`
+- Loot accent: electric lime `#c8ff2e` (hover `#b3eb12`, deep `#8fc400`); text on lime is always ink `#0a0b0d`
+- Signal accent: hot coral `#ff5a36` (`--color-signal`); cyan `#3dd6c6` for data viz (`--color-data-accent`)
 - Rules: hairline borders at 25–35% opacity
 - Atmosphere: layered gradients (`--gradient-hero-cinematic`, `--gradient-section-atmosphere`)
 
 ## Typography
 
-- **Display:** Syne — heroes, desk titles, score numerals
-- **UI / body:** DM Sans — paragraphs, nav, filters, cards
-- **Data:** tabular nums on metrics and duration charts
+- **Display:** Bricolage Grotesque (`--font-display`) — headings, desk titles, wordmark
+- **UI / body:** Geist (`--font-sans`) — paragraphs, nav, filters, cards
+- **Data:** Geist Mono (`--font-mono`) with tabular nums — scores, stats, durations
 
 ## Motion
 

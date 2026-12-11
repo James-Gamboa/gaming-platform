@@ -33,13 +33,13 @@ export const generateMetadata = async ({
   const { locale: rawLocale, slug } = await params;
   const locale = parseLocaleParam(rawLocale);
   if (!locale) {
-    return { title: "JamesXP" };
+    return { title: "Lootwire" };
   }
 
   const messages = await getMessages(locale);
   const data = await buildGameDetailPageData(slug, locale, messages, []);
   if (!data) {
-    return { title: "JamesXP" };
+    return { title: "Lootwire" };
   }
 
   const description =
@@ -52,7 +52,7 @@ export const generateMetadata = async ({
   return buildRouteMetadata({
     locale,
     path,
-    title: `${data.game.name} — JamesXP`,
+    title: `${data.game.name} — Lootwire`,
     description,
     ogImagePath: ogImage,
   });

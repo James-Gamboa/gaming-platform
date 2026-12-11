@@ -50,10 +50,10 @@ export const buildRouteMetadata = ({
       title,
       description,
       url: canonical,
-      siteName: "JamesXP",
+      siteName: "Lootwire",
       locale: ogLocale(locale),
       type: "website",
-      images: [{ url: ogImage, alt: "JamesXP" }],
+      images: [{ url: ogImage, alt: "Lootwire" }],
     },
     twitter: {
       card: "summary_large_image",

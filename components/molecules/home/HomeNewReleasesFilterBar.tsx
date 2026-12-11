@@ -190,7 +190,7 @@ export const HomeNewReleasesFilterBar = ({
           <span
             ref={indicatorRef}
             aria-hidden
-            className="pointer-events-none absolute top-0 left-0 z-0 h-full min-w-[7rem] rounded-full border border-[var(--color-brand-primary)]/30 bg-[var(--color-brand-primary)]/12 shadow-[0_0_28px_rgba(250,144,33,0.18)]"
+            className="pointer-events-none absolute top-0 left-0 z-0 h-full min-w-[7rem] rounded-full border border-[var(--color-brand-primary)]/30 bg-[var(--color-brand-primary)]/12 shadow-[0_0_28px_rgba(200,255,46,0.18)]"
             style={{ width: 120 }}
           />
         ) : null}
@@ -212,7 +212,7 @@ export const HomeNewReleasesFilterBar = ({
                   ? cn(
                       "w-full rounded-xl px-3 py-2.5 text-left text-sm",
                       isActive
-                        ? "border border-[var(--color-brand-primary)]/35 bg-[var(--color-brand-primary)]/12 text-[var(--color-text-primary)] shadow-[0_0_20px_rgba(250,144,33,0.12)]"
+                        ? "border border-[var(--color-brand-primary)]/35 bg-[var(--color-brand-primary)]/12 text-[var(--color-text-primary)] shadow-[0_0_20px_rgba(200,255,46,0.12)]"
                         : "border border-transparent text-[var(--color-text-muted)] hover:border-white/10 hover:bg-white/5 hover:text-[var(--color-text-primary)]",
                     )
                   : cn(

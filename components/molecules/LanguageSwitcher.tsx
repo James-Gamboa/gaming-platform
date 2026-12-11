@@ -69,7 +69,7 @@ export const LanguageSwitcher = ({
     cn(
       linkBaseClassName,
       isActive
-        ? "bg-[var(--color-brand-primary)] text-[var(--color-text-primary)] focus:ring-[var(--color-brand-primary)]"
+        ? "bg-[var(--color-brand-primary)] text-[var(--color-text-inverse)] focus:ring-[var(--color-brand-primary)]"
         : "bg-transparent text-[var(--color-text-primary)] hover:bg-[var(--color-surface-glass)] focus:ring-[var(--color-text-primary)]",
     );
 

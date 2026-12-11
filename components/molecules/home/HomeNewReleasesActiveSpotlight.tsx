@@ -85,16 +85,16 @@ export const HomeNewReleasesActiveSpotlight = ({
       if (!motionEnabled || !shouldAnimate) {
         gsap.set(targets, { autoAlpha: 1, x: 0, filter: "blur(0px)" });
         gsap.set(shellRef.current, {
-          boxShadow: "0 0 0 0 rgba(250,144,33,0)",
+          boxShadow: "0 0 0 0 rgba(200,255,46,0)",
         });
         return;
       }
 
       gsap.fromTo(
         shellRef.current,
-        { boxShadow: "0 0 0 0 rgba(250,144,33,0)" },
+        { boxShadow: "0 0 0 0 rgba(200,255,46,0)" },
         {
-          boxShadow: "0 0 32px 2px rgba(250,144,33,0.22)",
+          boxShadow: "0 0 32px 2px rgba(200,255,46,0.22)",
           duration: 0.55,
           ease: "power2.out",
         },
@@ -135,7 +135,7 @@ export const HomeNewReleasesActiveSpotlight = ({
       return;
     }
     gsap.to(shellRef.current, {
-      boxShadow: "0 0 0 0 rgba(250,144,33,0)",
+      boxShadow: "0 0 0 0 rgba(200,255,46,0)",
       duration: 0.85,
       delay: 0.35,
       ease: "power2.inOut",
@@ -195,7 +195,7 @@ export const HomeNewReleasesActiveSpotlight = ({
           <h3
             id={`nr-spotlight-title-${game.id}`}
             className={cn(
-              "font-[family-name:var(--font-family-sans)] font-bold leading-tight text-[var(--color-text-primary)]",
+              "font-[family-name:var(--font-family-display)] font-bold leading-tight text-[var(--color-text-primary)]",
               isEmbedded ? "text-lg sm:text-xl" : "text-xl sm:text-2xl",
             )}
           >

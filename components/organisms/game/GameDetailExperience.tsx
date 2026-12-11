@@ -134,7 +134,7 @@ export const GameDetailExperience = ({
         >
           {hasOverviewContent ? (
             <article
-              className="w-full max-w-none rounded-2xl border border-[var(--color-border)]/50 bg-[var(--color-palette-warm-900)] p-6 shadow-[var(--shadow-card)] sm:p-8"
+              className="w-full max-w-none rounded-2xl border border-[var(--color-border)]/50 bg-[var(--color-surface-elevated)] p-6 shadow-[var(--shadow-card)] sm:p-8"
               aria-labelledby="game-overview-title"
             >
               <h2
@@ -150,7 +150,7 @@ export const GameDetailExperience = ({
               ) : null}
               {overviewMachineTranslated ? (
                 <p
-                  className="mb-6 max-w-none border-l-4 border-[var(--color-palette-orange-420)] pl-4 text-sm leading-relaxed text-[var(--color-text-primary)]/90"
+                  className="mb-6 max-w-none border-l-4 border-[var(--color-brand-accent)] pl-4 text-sm leading-relaxed text-[var(--color-text-primary)]/90"
                   role="status"
                 >
                   {copy.sections.overviewMachineTranslatedHint}
