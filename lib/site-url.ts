@@ -1,6 +1,6 @@
 /**
  * Canonical site origin for metadata (OG, Twitter, alternates).
- * Set `NEXT_PUBLIC_SITE_URL` in production (e.g. https://lootwire.gg).
+ * Set `NEXT_PUBLIC_SITE_URL` in production (e.g. https://jamesplay.gg).
  */
 export const getSiteUrl = (): URL => {
   const raw =

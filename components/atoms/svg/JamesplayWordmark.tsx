@@ -1,16 +1,16 @@
 import { cn } from "@/lib/utils";
 
-export type LootwireWordmarkProps = {
+export type JamesplayWordmarkProps = {
   className?: string;
   /** Accessible name; the visible text is the lowercase wordmark. */
   label?: string;
 };
 
-/** Lowercase "lootwire" wordmark in the display font, with "wire" in the loot accent. */
-export const LootwireWordmark = ({
+/** Lowercase "jamesplay" wordmark in the display font, with "play" in the brand accent. */
+export const JamesplayWordmark = ({
   className,
-  label = "Lootwire",
-}: LootwireWordmarkProps) => {
+  label = "Jamesplay",
+}: JamesplayWordmarkProps) => {
   return (
     <span
       role="img"
@@ -20,9 +20,9 @@ export const LootwireWordmark = ({
         className,
       )}
     >
-      <span aria-hidden="true">loot</span>
+      <span aria-hidden="true">james</span>
       <span aria-hidden="true" className="text-[var(--color-brand-primary)]">
-        wire
+        play
       </span>
     </span>
   );

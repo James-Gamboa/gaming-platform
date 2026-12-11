@@ -3,8 +3,8 @@ import type { MetadataRoute } from "next";
 import enMessages from "@/lang/messages/en.json";
 
 const manifest = (): MetadataRoute.Manifest => ({
-  name: "Lootwire",
-  short_name: "Lootwire",
+  name: "Jamesplay",
+  short_name: "Jamesplay",
   description: enMessages.home.meta.description,
   start_url: "/",
   display: "standalone",

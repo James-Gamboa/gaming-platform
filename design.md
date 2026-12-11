@@ -1,6 +1,6 @@
-# Design — Lootwire
+# Design — Jamesplay
 
-Lootwire — the player’s wire: news, live trends, and loot. A gaming discovery and news platform (IGDB catalog, Steam news, soon live Twitch trends, deals, and free games).
+Jamesplay — gaming news, live trends, releases and deals, curated by James. A gaming discovery and news platform (IGDB catalog, Steam news, soon live Twitch trends, deals, and free games).
 Every page reads this file before visual changes. Extend here; do not reinvent per route.
 
 ## Genre
@@ -20,14 +20,14 @@ Sections must **not** share identical grid density, alignment, or card chrome. A
 
 ## Identity
 
-- **Name:** Lootwire (wordmark is lowercase "lootwire", "wire" in the loot accent)
-- **Positioning:** the player's wire — news, live trends, and loot
-- **Logo:** inline SVG glyph (`LootwireMark`) — a faceted loot gem with two signal arcs; icon at `app/icon.svg`
+- **Name:** Jamesplay (wordmark is lowercase "jamesplay", "play" in the lime accent)
+- **Positioning:** gaming news, live trends, releases and deals, curated by James (keeps the "player's wire" tone)
+- **Logo:** inline SVG glyph (`JamesplayMark`) — a bold "J" whose hook cradles a rounded play triangle, with a coral accent dot; icon at `app/icon.svg`
 
-## Theme (ink + loot)
+## Theme (ink + lime)
 
 - Ink: background `#0a0b0d`, surface `#121418`, raised `#1a1d23`
-- Loot accent: electric lime `#c8ff2e` (hover `#b3eb12`, deep `#8fc400`); text on lime is always ink `#0a0b0d`
+- Lime accent: electric lime `#c8ff2e` (hover `#b3eb12`, deep `#8fc400`); text on lime is always ink `#0a0b0d`
 - Signal accent: hot coral `#ff5a36` (`--color-signal`); cyan `#3dd6c6` for data viz (`--color-data-accent`)
 - Rules: hairline borders at 25–35% opacity
 - Atmosphere: layered gradients (`--gradient-hero-cinematic`, `--gradient-section-atmosphere`)

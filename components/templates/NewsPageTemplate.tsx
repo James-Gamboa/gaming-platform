@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { GameCoverImage } from "@/components/atoms/game/GameCoverImage";
-import { LootwireMark } from "@/components/atoms/svg/LootwireMark";
+import { JamesplayMark } from "@/components/atoms/svg/JamesplayMark";
 import { HomeStage } from "@/components/atoms/home/HomeStage";
 import { MiniImageCarousel } from "@/components/molecules/media/MiniImageCarousel";
 import { HomeFooter } from "@/components/organisms/home/HomeFooter";
@@ -68,7 +68,7 @@ export const NewsPageTemplate = ({
   totalPages,
 }: NewsPageTemplateProps) => {
   const { news, common, home } = messages;
-  const brandMark = <LootwireMark />;
+  const brandMark = <JamesplayMark />;
   const base = buildNewsPath(locale);
 
   const featuredImages = featured

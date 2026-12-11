@@ -1,8 +1,8 @@
 import "server-only";
 
-/** Identifies Lootwire to third-party APIs (CheapShark rejects generic agents). */
+/** Identifies Jamesplay to third-party APIs (CheapShark rejects generic agents). */
 // nosemgrep: ajinabraham.njsscan.generic.hardcoded_secrets.node_username -- public client identifier, not a credential
-export const LOOTWIRE_USER_AGENT = "Lootwire/1.0 (gaming news site)";
+export const JAMESPLAY_USER_AGENT = "Jamesplay/1.0 (gaming news site)";
 
 const DEFAULT_TIMEOUT_MS = 6000;
 
@@ -26,7 +26,7 @@ export const fetchJson = async (
     const response = await fetch(url, {
       headers: {
         Accept: "application/json",
-        "User-Agent": LOOTWIRE_USER_AGENT,
+        "User-Agent": JAMESPLAY_USER_AGENT,
         ...headers,
       },
       next: { revalidate },
