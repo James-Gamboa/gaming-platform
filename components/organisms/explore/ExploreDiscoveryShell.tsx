@@ -37,6 +37,7 @@ export const ExploreDiscoveryShell = async ({
   const filterCopy = {
     title: explore.filters.title,
     genreLabel: explore.filters.genreLabel,
+    allGenres: explore.filters.allGenres,
     yearLabel: explore.filters.yearLabel,
     metacriticLabel: explore.filters.metacriticLabel,
     searchLabel: explore.filters.searchLabel,

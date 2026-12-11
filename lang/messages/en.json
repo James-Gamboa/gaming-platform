@@ -282,6 +282,7 @@
       "title": "Narrow results",
       "sortAria": "Sort by",
       "genreLabel": "Genre",
+      "allGenres": "All genres",
       "playtimeLabel": "Time to beat",
       "yearLabel": "Release year",
       "metacriticLabel": "Minimum critic score",
