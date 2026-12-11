@@ -29,9 +29,9 @@ export const ExplorePortalTemplate = ({
     <div className="min-h-screen w-full overflow-x-clip bg-[var(--color-background-surface)] text-[var(--color-text-primary)]">
       <HomeHeader locale={locale} messages={messages} brandMark={brandMark} />
       <main className="w-full">
-        <section className="relative overflow-hidden border-b border-[var(--color-border)]/25 bg-[var(--gradient-hero-cinematic)] py-14 sm:py-20">
+        <section className="relative overflow-hidden border-b border-[var(--color-border)]/25 bg-[image:var(--gradient-hero-cinematic)] py-14 sm:py-20">
           <div
-            className="pointer-events-none absolute inset-0 bg-[var(--gradient-section-fade)] opacity-60"
+            className="pointer-events-none absolute inset-0 bg-[image:var(--gradient-section-fade)] opacity-60"
             aria-hidden
           />
           <HomeStage className="relative">

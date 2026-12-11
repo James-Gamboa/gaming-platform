@@ -61,7 +61,7 @@
   "home": {
     "meta": {
       "title": "Lootwire — El cable del jugador: noticias, tendencias y botín",
-      "description": "Lootwire es el cable del jugador: noticias gaming de última hora, titulares de Steam, gráficos de IGDB y tendencias en vivo, con ofertas y juegos gratis en camino."
+      "description": "Lootwire es el cable del jugador: noticias gaming de última hora, titulares de Steam, gráficos de IGDB y tendencias en vivo de Twitch, ofertas y juegos gratis."
     },
     "nav": {
       "home": "Inicio",
@@ -87,7 +87,7 @@
     "hero": {
       "kicker": "Noticias · Parches · Drops · Esports",
       "title": "El cable del jugador — análisis, verdad sin humo y gráficos que se refrescan mientras lees",
-      "description": "Lootwire es una plataforma de descubrimiento y noticias gaming pensada para la velocidad: titulares de Steam, pulso del catálogo IGDB y, pronto, tendencias en vivo de Twitch, ofertas y juegos gratis.",
+      "description": "Lootwire es una plataforma de descubrimiento y noticias gaming pensada para la velocidad: titulares de Steam, pulso del catálogo IGDB, tendencias en vivo de Twitch, ofertas y juegos gratis.",
       "ctaPrimary": "Abrir la sala de noticias",
       "ctaSecondary": "Ver nuevos lanzamientos",
       "a11y": {

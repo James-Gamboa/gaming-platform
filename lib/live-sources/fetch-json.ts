@@ -1,6 +1,7 @@
 import "server-only";
 
 /** Identifies Lootwire to third-party APIs (CheapShark rejects generic agents). */
+// nosemgrep: ajinabraham.njsscan.generic.hardcoded_secrets.node_username -- public client identifier, not a credential
 export const LOOTWIRE_USER_AGENT = "Lootwire/1.0 (gaming news site)";
 
 const DEFAULT_TIMEOUT_MS = 6000;

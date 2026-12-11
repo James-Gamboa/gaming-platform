@@ -65,7 +65,7 @@ export const PlatformSearchResultRow = ({
             sizes="56px"
           />
         ) : (
-          <span className="flex size-full items-center justify-center bg-[var(--gradient-section-atmosphere)]">
+          <span className="flex size-full items-center justify-center bg-[image:var(--gradient-section-atmosphere)]">
             <ResultTypeIcon type={result.type} />
           </span>
         )}

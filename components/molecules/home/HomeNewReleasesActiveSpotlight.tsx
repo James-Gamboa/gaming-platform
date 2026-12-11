@@ -85,16 +85,16 @@ export const HomeNewReleasesActiveSpotlight = ({
       if (!motionEnabled || !shouldAnimate) {
         gsap.set(targets, { autoAlpha: 1, x: 0, filter: "blur(0px)" });
         gsap.set(shellRef.current, {
-          boxShadow: "0 0 0 0 rgba(200,255,46,0)",
+          boxShadow: "0 0 0 0 color-mix(in srgb, var(--color-brand-primary) 0%, transparent)",
         });
         return;
       }
 
       gsap.fromTo(
         shellRef.current,
-        { boxShadow: "0 0 0 0 rgba(200,255,46,0)" },
+        { boxShadow: "0 0 0 0 color-mix(in srgb, var(--color-brand-primary) 0%, transparent)" },
         {
-          boxShadow: "0 0 32px 2px rgba(200,255,46,0.22)",
+          boxShadow: "0 0 32px 2px color-mix(in srgb, var(--color-brand-primary) 22%, transparent)",
           duration: 0.55,
           ease: "power2.out",
         },
@@ -135,7 +135,7 @@ export const HomeNewReleasesActiveSpotlight = ({
       return;
     }
     gsap.to(shellRef.current, {
-      boxShadow: "0 0 0 0 rgba(200,255,46,0)",
+      boxShadow: "0 0 0 0 color-mix(in srgb, var(--color-brand-primary) 0%, transparent)",
       duration: 0.85,
       delay: 0.35,
       ease: "power2.inOut",

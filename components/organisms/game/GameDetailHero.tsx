@@ -87,7 +87,7 @@ export const GameDetailHero = ({
         aria-hidden
       />
       <section
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(200,255,46,0.18),transparent_55%)]"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,color-mix(in_srgb,var(--color-brand-primary)_18%,transparent),transparent_55%)]"
         aria-hidden
       />
 

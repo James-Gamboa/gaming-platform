@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 import { locales } from "@/lang/locales";
 import { getSiteUrl } from "@/lib/site-url";
 
-const ROUTES = ["", "/explore", "/news", "/search"] as const;
+const ROUTES = ["", "/explore?desk=trends", "/news", "/search"] as const;
 
 const sitemap = (): MetadataRoute.Sitemap => {
   const origin = getSiteUrl().origin;

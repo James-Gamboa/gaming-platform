@@ -31,7 +31,7 @@ export const HomeDiscoveryRail = ({
     <section
       aria-labelledby="home-discovery-rail-heading"
       className={cn(
-        "border-y border-[var(--color-border)]/20 bg-[var(--gradient-section-atmosphere)] py-[var(--spacing-section-y)] sm:py-[var(--spacing-section-y-lg)]",
+        "border-y border-[var(--color-border)]/20 bg-[image:var(--gradient-section-atmosphere)] py-[var(--spacing-section-y)] sm:py-[var(--spacing-section-y-lg)]",
         className,
       )}
     >

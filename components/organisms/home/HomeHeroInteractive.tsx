@@ -209,7 +209,7 @@ export const HomeHeroInteractive = ({
                 <Link
                   href={buildNewsPath(locale)}
                   aria-label={copy.a11y.ctaPrimary}
-                  className="motion-magnetic-target inline-flex min-h-12 min-w-[180px] items-center justify-center rounded-full bg-[var(--gradient-cta)] px-7 text-sm font-semibold text-[var(--color-text-inverse)] shadow-[var(--shadow-card)] transition-transform duration-200 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text-primary)] sm:text-base"
+                  className="motion-magnetic-target inline-flex min-h-12 min-w-[180px] items-center justify-center rounded-full bg-[image:var(--gradient-cta)] px-7 text-sm font-semibold text-[var(--color-text-inverse)] shadow-[var(--shadow-card)] transition-transform duration-200 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text-primary)] sm:text-base"
                 >
                   {copy.ctaPrimary}
                 </Link>

@@ -32,7 +32,7 @@ export const HomeDealCard = ({
     target="_blank"
     rel="noopener noreferrer sponsored"
     className={cn(
-      "group flex w-full flex-col overflow-hidden rounded-[var(--radius-editorial)] border border-white/10 bg-[var(--color-surface-elevated)] shadow-[var(--shadow-card)]",
+      "group flex w-full flex-col overflow-hidden rounded-[var(--radius-editorial)] border border-[var(--color-border)]/40 bg-[var(--color-surface-elevated)] shadow-[var(--shadow-card)]",
       interactiveCardLinkClassName,
       className,
     )}

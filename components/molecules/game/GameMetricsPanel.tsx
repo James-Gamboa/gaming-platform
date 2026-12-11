@@ -219,7 +219,7 @@ export const GameMetricsPanel = ({
           </p>
           <ChartContainer
             config={chartConfig}
-            className="aspect-auto h-56 w-full [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-[rgba(200,255,46,0.08)]"
+            className="aspect-auto h-56 w-full [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-[color-mix(in_srgb,var(--color-brand-primary)_8%,transparent)]"
             initialDimension={{ width: 640, height: 224 }}
           >
             <BarChart data={chartData} margin={{ left: 4, right: 8, top: 8 }}>
@@ -238,7 +238,7 @@ export const GameMetricsPanel = ({
                 tick={{ fill: "var(--color-text-muted)", fontSize: 11 }}
               />
               <ChartTooltip
-                cursor={{ fill: "rgba(200,255,46, 0.08)" }}
+                cursor={{ fill: "color-mix(in srgb, var(--color-brand-primary) 8%, transparent)" }}
                 content={({ active, payload }) => (
                   <RatingsTooltipBody
                     active={active}

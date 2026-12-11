@@ -49,7 +49,7 @@
   "home": {
     "meta": {
       "title": "Lootwire — The player’s wire: news, trends & loot",
-      "description": "Lootwire is the player’s wire — breaking gaming news, Steam headlines, IGDB charts, and live trends, with deals and free games on the way."
+      "description": "Lootwire is the player’s wire — breaking gaming news, Steam headlines, IGDB charts, live Twitch trends, deals, and free games."
     },
     "nav": {
       "home": "Home",
@@ -75,7 +75,7 @@
     "hero": {
       "kicker": "News · Patches · Drops · Esports",
       "title": "The player’s wire — reviews, leaks-adjacent truth, and charts that refresh while you scroll",
-      "description": "Lootwire is a gaming discovery and news platform built for speed: Steam headlines, IGDB catalog pulses, and soon live Twitch trends, deals, and free games.",
+      "description": "Lootwire is a gaming discovery and news platform built for speed: Steam headlines, IGDB catalog pulses, live Twitch trends, deals, and free games.",
       "ctaPrimary": "Open the news desk",
       "ctaSecondary": "Browse new releases",
       "a11y": {

@@ -46,6 +46,7 @@ export const getIgdbAccessToken = async (): Promise<string | null> => {
     const res = await fetch(url.toString(), {
       method: "POST",
       cache: "no-store",
+      signal: AbortSignal.timeout(6000),
     });
     if (!res.ok) {
       cachedToken = null;
