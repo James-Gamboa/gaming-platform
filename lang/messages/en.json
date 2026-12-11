@@ -178,6 +178,36 @@
         "loading": "Loading new releases"
       }
     },
+    "liveTwitch": {
+      "title": "Live on Twitch",
+      "attribution": "Data: Twitch",
+      "viewersTemplate": "{count} watching",
+      "cardImage": "{name} box art",
+      "a11y": {
+        "section": "Most watched games on Twitch right now"
+      }
+    },
+    "freeGames": {
+      "title": "Free this week",
+      "attribution": "Epic Games Store",
+      "freeNow": "Free now",
+      "nextWeek": "Next week",
+      "freeUntilTemplate": "Free until {date}",
+      "freeFromTemplate": "Free from {date}",
+      "cardImage": "{title} key art",
+      "a11y": {
+        "section": "Free games on the Epic Games Store",
+        "opensInNewTab": "opens in a new tab"
+      }
+    },
+    "deals": {
+      "title": "Loot: best deals",
+      "attribution": "Deals via CheapShark",
+      "a11y": {
+        "section": "Best game deals right now",
+        "opensInNewTab": "opens in a new tab"
+      }
+    },
     "gamingNews": {
       "title": "Latest news",
       "subtitle": "Steam patches, announcements, and updates at a glance.",
@@ -426,6 +456,7 @@
       "metacritic": "Metacritic",
       "userScore": "Community",
       "releaseYear": "Released",
+      "steamPlayersNow": "{count} playing now on Steam",
       "featuredTrailer": "Featured trailer",
       "playTrailer": "Play trailer",
       "trailerUnavailable": "No trailer is available for this title yet. Check screenshots and news below."

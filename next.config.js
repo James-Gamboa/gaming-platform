@@ -48,6 +48,26 @@ const nextConfig = {
         hostname: "images.unsplash.com",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "static-cdn.jtvnw.net",
+        pathname: "/ttv-boxart/**",
+      },
+      {
+        protocol: "https",
+        hostname: "www.cheapshark.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "cdn1.epicgames.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "cdn2.unrealengine.com",
+        pathname: "/**",
+      },
       ...steamImageHosts.map((hostname) => ({
         protocol: "https",
         hostname,

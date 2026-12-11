@@ -51,6 +51,8 @@ export type RawgGameDetail = {
   background_image: string | null;
   background_image_additional: string | null;
   website: string | null;
+  /** Steam app id parsed from IGDB website links, when the game is on Steam. */
+  steam_app_id?: number | null;
   rating: number;
   rating_top: number;
   ratings: RawgRatingBreakdown[];

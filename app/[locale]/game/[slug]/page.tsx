@@ -6,6 +6,7 @@ import { getMessages } from "@/lang/getMessages";
 import { parseLocaleParam } from "@/lang/locales";
 import { buildGameDetailPageData } from "@/lib/game-detail-build";
 import { buildRouteMetadata } from "@/lib/metadata/build-route-metadata";
+import { fetchSteamCurrentPlayers } from "@/lib/live-sources/steam-current-players";
 import {
   DEFAULT_STEAM_NEWS_APP_IDS,
   fetchMergedSteamAppNewsArticles,
@@ -76,11 +77,14 @@ const GamePage = async ({ params }: GamePageProps) => {
   }
 
   const relatedNews = filterRelatedNews(news, data.game.name);
+  const steamCurrentPlayers = await fetchSteamCurrentPlayers(
+    data.game.steam_app_id,
+  );
 
   return (
     <GameDetailTemplate
       locale={locale}
-      data={{ ...data, relatedNews }}
+      data={{ ...data, relatedNews, steamCurrentPlayers }}
       messages={messages}
     />
   );

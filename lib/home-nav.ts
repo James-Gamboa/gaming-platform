@@ -17,6 +17,9 @@ const hub = (locale: Locale, segment: string) => `/${locale}/${segment}`;
 
 export const buildNewsPath = (locale: Locale) => hub(locale, "news");
 
+export const buildSearchPath = (locale: Locale, query: string) =>
+  `/${locale}/search?q=${encodeURIComponent(query)}`;
+
 export const buildExplorePath = (
   locale: Locale,
   desk: ExploreDesk = DEFAULT_EXPLORE_DESK,

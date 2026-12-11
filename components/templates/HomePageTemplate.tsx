@@ -5,6 +5,7 @@ import { HomeFooter } from "@/components/organisms/home/HomeFooter";
 import { HomeGamingNewsPortal } from "@/components/organisms/home/HomeGamingNewsPortal";
 import { HomeHeader } from "@/components/organisms/home/HomeHeader";
 import { HomeHero } from "@/components/organisms/home/HomeHero";
+import { HomeLiveSourcesPortal } from "@/components/organisms/home/HomeLiveSourcesPortal";
 import { HomeNewReleasesPortal } from "@/components/organisms/home/HomeNewReleasesPortal";
 import { HomeNewReleasesSectionSkeleton } from "@/components/organisms/home/HomeNewReleasesSectionSkeleton";
 import { HomeNewsSectionSkeleton } from "@/components/organisms/home/HomeNewsSectionSkeleton";
@@ -59,6 +60,9 @@ export const HomePageTemplate = ({
           }
         >
           <HomeUpcomingPortal locale={locale} messages={messages} />
+        </Suspense>
+        <Suspense fallback={null}>
+          <HomeLiveSourcesPortal locale={locale} messages={messages} />
         </Suspense>
         <Suspense
           fallback={

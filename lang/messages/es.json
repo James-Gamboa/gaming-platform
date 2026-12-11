@@ -190,6 +190,36 @@
         "loading": "Cargando nuevos lanzamientos"
       }
     },
+    "liveTwitch": {
+      "title": "En vivo en Twitch",
+      "attribution": "Datos: Twitch",
+      "viewersTemplate": "{count} espectadores",
+      "cardImage": "Portada de {name}",
+      "a11y": {
+        "section": "Juegos más vistos en Twitch ahora mismo"
+      }
+    },
+    "freeGames": {
+      "title": "Gratis esta semana",
+      "attribution": "Epic Games Store",
+      "freeNow": "Gratis ahora",
+      "nextWeek": "Próxima semana",
+      "freeUntilTemplate": "Gratis hasta el {date}",
+      "freeFromTemplate": "Gratis desde el {date}",
+      "cardImage": "Imagen promocional de {title}",
+      "a11y": {
+        "section": "Juegos gratis en la Epic Games Store",
+        "opensInNewTab": "se abre en una pestaña nueva"
+      }
+    },
+    "deals": {
+      "title": "Botín: mejores ofertas",
+      "attribution": "Ofertas vía CheapShark",
+      "a11y": {
+        "section": "Mejores ofertas de juegos ahora mismo",
+        "opensInNewTab": "se abre en una pestaña nueva"
+      }
+    },
     "gamingNews": {
       "title": "Últimas noticias",
       "subtitle": "Parches, anuncios y novedades de Steam, en un vistazo.",
@@ -438,6 +468,7 @@
       "metacritic": "Metacritic",
       "userScore": "Comunidad",
       "releaseYear": "Lanzamiento",
+      "steamPlayersNow": "{count} jugando ahora en Steam",
       "featuredTrailer": "Tráiler destacado",
       "playTrailer": "Reproducir tráiler",
       "trailerUnavailable": "Aún no hay tráiler para este título. Revisa capturas y noticias abajo."

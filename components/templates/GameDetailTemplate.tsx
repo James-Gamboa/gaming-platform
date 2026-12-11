@@ -37,6 +37,7 @@ export const GameDetailTemplate = ({
           releasedLabel={data.releasedLabel}
           releaseYear={data.releaseYear}
           primaryTrailer={primaryTrailer}
+          steamPlayers={data.steamCurrentPlayers ?? null}
           copy={data.copy}
         />
 

@@ -33,6 +33,8 @@ export type GameDetailHeroProps = Pick<
 > & {
   releaseYear: string;
   primaryTrailer: RawgMovieItem | null;
+  /** Live Steam concurrent players; the line is hidden when null. */
+  steamPlayers?: number | null;
 };
 
 export const GameDetailHero = ({
@@ -44,6 +46,7 @@ export const GameDetailHero = ({
   releasedLabel,
   releaseYear,
   primaryTrailer,
+  steamPlayers = null,
   copy,
 }: GameDetailHeroProps) => {
   const gameRef: StoredGameRef = {
@@ -163,6 +166,18 @@ export const GameDetailHero = ({
                 </span>
               ) : null}
             </section>
+            {steamPlayers !== null ? (
+              <p className="flex items-center gap-2 font-[family-name:var(--font-family-mono)] text-sm text-[var(--color-text-primary)]/90">
+                <span
+                  aria-hidden
+                  className="size-2 shrink-0 rounded-full bg-[var(--color-signal)]"
+                />
+                {copy.hero.steamPlayersNow.replace(
+                  "{count}",
+                  new Intl.NumberFormat(locale).format(steamPlayers),
+                )}
+              </p>
+            ) : null}
             <section className="flex flex-wrap gap-2">
               {platformNames.slice(0, 6).map((platform) => (
                 <Badge
