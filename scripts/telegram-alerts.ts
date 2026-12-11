@@ -152,7 +152,11 @@ export function planAlerts(
   // PlayStation bootstraps independently of the state file: if the feed
   // failed on the very first run, its first successful fetch still sends only
   // the latest post instead of the whole backlog.
-  const first = seen[PS_INIT_KEY] === undefined;
+  // State files written before the marker existed already hold `ps:` keys:
+  // treat them as bootstrapped so no unsent post is silently marked as seen.
+  const first =
+    seen[PS_INIT_KEY] === undefined &&
+    !Object.keys(seen).some((key) => key.startsWith("ps:"));
   const games = giveaways.filter((g) => isActiveFreeGame(g, now)).map(formatGiveaway);
   const posts = [...psPosts].sort((a, b) => b.date - a.date).map(formatPsPost);
 
