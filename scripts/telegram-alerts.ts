@@ -92,7 +92,11 @@ export function isPsPlusPost(title: string): boolean {
 
 export function pruneState(state: SentState, now = Date.now()): SentState {
   return Object.fromEntries(
-    Object.entries(state).filter(([, ts]) => now - ts < RETENTION_MS),
+    Object.entries(state).filter(
+      // Bootstrap markers (`meta:*`) are permanent: pruning one would re-run
+      // the first-run logic after a long feed outage.
+      ([key, ts]) => key.startsWith("meta:") || now - ts < RETENTION_MS,
+    ),
   );
 }
 
