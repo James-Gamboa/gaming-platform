@@ -36,7 +36,11 @@ Rebrand JamesXP into **Lootwire** — a gaming wire for news, live trends, and l
   - Removed HomeServiceTile and home-project-tile.
   - Kept `project-*.png`: it is still used as placeholder cover art.
   - Build emits /manifest.webmanifest, /robots.txt and /sitemap.xml.
-- [ ] T3 New sources: Twitch top games, Steam player counts on game detail, CheapShark deals, Epic free games (lib plus home sections).
+- [x] T3 New sources: Twitch top games, Steam player counts on game detail, CheapShark deals, Epic free games (lib plus home sections).
+  - Evidence: typecheck and build pass.
+  - Live zod probes passed for CheapShark (12/12), Epic (12/12) and Steam players (appid 730).
+  - Twitch is implemented but not live-tested, because there is no local `.env`.
+  - Nothing is checked in a browser yet.
 - [ ] T4 Portfolio entry update (separate repo/PR).
 - [ ] T5 Open PRs and check CodeRabbit.
 
