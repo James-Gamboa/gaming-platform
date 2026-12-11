@@ -81,7 +81,7 @@ export const fetchTrendingCandidates = async (
   const [hyped, rated] = await Promise.all([
     fetchRawgGames({ ...base, ordering: "-added" }),
     withDeadline(
-      fetchRawgGames({ ...base, ordering: "-ratingcount" }).catch(() => null),
+      fetchRawgGames({ ...base, ordering: "-ratingcount" }),
       EXTRA_CANDIDATES_DEADLINE_MS,
     ),
   ]);
@@ -89,20 +89,4 @@ export const fetchTrendingCandidates = async (
 };
 
 /** Upper bound for the supplementary rating-count candidates query. */
-const EXTRA_CANDIDATES_DEADLINE_MS = 4000;
-
-/** Resolves with `null` if `promise` has not settled within `ms`. */
-const withDeadline = <T>(promise: Promise<T | null>, ms: number): Promise<T | null> =>
-  new Promise((resolve) => {
-    const timer = setTimeout(() => resolve(null), ms);
-    promise.then(
-      (value) => {
-        clearTimeout(timer);
-        resolve(value);
-      },
-      () => {
-        clearTimeout(timer);
-        resolve(null);
-      },
-    );
-  });
+const EXTRA_CANDIDATES_DEADLINE_MS = 4_000;
