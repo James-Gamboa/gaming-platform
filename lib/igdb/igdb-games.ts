@@ -169,7 +169,13 @@ const buildWhereClauses = (query: RawgGamesQuery): string[] => {
      * entries with game_type 8, so they are kept by the allowlist below.
      */
     clauses.push("version_parent = null");
-    clauses.push(LISTING_GAME_TYPE_CLAUSE);
+    /**
+     * The game_type allowlist only shapes discovery listings. Name searches keep
+     * DLC/expansions reachable by title; the adult filter still applies to both.
+     */
+    if (!query.search?.trim()) {
+      clauses.push(LISTING_GAME_TYPE_CLAUSE);
+    }
     if (!catalogAdultFilterDisabled()) {
       clauses.push(LISTING_ADULT_THEME_CLAUSE);
     }

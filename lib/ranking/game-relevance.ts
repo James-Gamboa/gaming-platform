@@ -1,3 +1,4 @@
+import type { PopScoreCoverage } from "@/lib/ranking/popscore-aggregate";
 import type { RawgGameResult } from "@/types/rawg";
 
 /**
@@ -71,17 +72,20 @@ export type RankByRelevanceOptions = {
  */
 export const rankByRelevance = (
   games: readonly RawgGameResult[],
-  popMap: ReadonlyMap<number, number>,
+  pop: PopScoreCoverage | undefined,
   options: RankByRelevanceOptions,
 ): RawgGameResult[] => {
-  const hasPop = popMap.size > 0;
   const scored = games
     .map((game, index) => ({
       game,
       index,
+      /**
+       * Covered ids without a row have a known 0. Unknown ids (failed chunk, timeout,
+       * no PopScore at all) use the renormalised field-only weights.
+       */
       score: relevanceScore(
         game,
-        hasPop ? (popMap.get(game.id) ?? 0) : undefined,
+        pop?.coveredIds.has(game.id) ? (pop.scores.get(game.id) ?? 0) : undefined,
       ),
     }))
     .sort((a, b) => b.score - a.score || a.index - b.index);

@@ -1,25 +1,13 @@
 import "server-only";
 
 import { igdbRequest } from "@/lib/igdb/igdb-fetch";
+import {
+  accumulatePopScoreRows,
+  type PopScoreCoverage,
+  type PopScoreMode,
+} from "@/lib/ranking/popscore-aggregate";
 
-/**
- * IGDB PopScore primitives. popularity_type ids: 1 = IGDB visits, 2 = want to play,
- * 3 = playing.
- * @see https://api-docs.igdb.com/#popularity-primitive
- */
-type PopularityPrimitiveRow = {
-  game_id?: number;
-  popularity_type?: number;
-  value?: number;
-};
-
-export type PopScoreMode = "released" | "upcoming";
-
-/** Weight per popularity_type. Unreleased games lean on "want to play". */
-const WEIGHTS: Record<PopScoreMode, Record<number, number>> = {
-  released: { 1: 1, 2: 1, 3: 2 },
-  upcoming: { 1: 1, 2: 3, 3: 0 },
-};
+export type { PopScoreCoverage, PopScoreMode };
 
 /**
  * Each game yields up to 3 rows and a request returns at most 500 rows,
@@ -27,36 +15,39 @@ const WEIGHTS: Record<PopScoreMode, Record<number, number>> = {
  */
 const IDS_PER_CHUNK = 150;
 const POPSCORE_REVALIDATE_SECONDS = 900;
+/** Per-request budget: PopScore is an enhancement and must not stall the rails. */
+const POPSCORE_REQUEST_TIMEOUT_MS = 3_000;
 
-const fetchChunk = async (
-  ids: number[],
-): Promise<PopularityPrimitiveRow[]> => {
+/** Rows of one chunk, or `null` when the chunk failed (as opposed to being empty). */
+const fetchChunk = async (ids: number[]): Promise<unknown[] | null> => {
   const body = `fields game_id,popularity_type,value; where game_id = (${ids.join(",")}) & popularity_type = (1,2,3); limit 500;`;
   try {
-    return (
-      (await igdbRequest<PopularityPrimitiveRow[]>(
-        "popularity_primitives",
-        body,
-        POPSCORE_REVALIDATE_SECONDS,
-      )) ?? []
+    const rows = await igdbRequest<unknown>(
+      "popularity_primitives",
+      body,
+      POPSCORE_REVALIDATE_SECONDS,
+      { timeoutMs: POPSCORE_REQUEST_TIMEOUT_MS, maxAttempts: 1 },
     );
+    return Array.isArray(rows) ? rows : null;
   } catch {
-    return [];
+    return null;
   }
 };
 
 /**
- * Weighted PopScore per IGDB game id. Any failure yields an empty map, so ranking
- * falls back to the IGDB fields alone.
+ * Weighted PopScore per IGDB game id, plus which ids were actually covered by a
+ * successful chunk. Ids in failed chunks are not covered, so ranking can score them
+ * on the IGDB fields alone instead of treating them as unpopular.
  */
 export const fetchIgdbPopScores = async (
   gameIds: readonly number[],
   mode: PopScoreMode = "released",
-): Promise<Map<number, number>> => {
+): Promise<PopScoreCoverage> => {
   const scores = new Map<number, number>();
+  const coveredIds = new Set<number>();
   const ids = [...new Set(gameIds)].filter((id) => Number.isFinite(id) && id > 0);
   if (ids.length === 0) {
-    return scores;
+    return { scores, coveredIds };
   }
 
   const chunks: number[][] = [];
@@ -64,22 +55,15 @@ export const fetchIgdbPopScores = async (
     chunks.push(ids.slice(i, i + IDS_PER_CHUNK));
   }
 
-  const rows = (await Promise.all(chunks.map(fetchChunk))).flat();
-  const weights = WEIGHTS[mode];
-  for (const row of rows) {
-    if (
-      typeof row.game_id !== "number" ||
-      typeof row.popularity_type !== "number" ||
-      typeof row.value !== "number" ||
-      !Number.isFinite(row.value)
-    ) {
-      continue;
+  const results = await Promise.all(chunks.map(fetchChunk));
+  results.forEach((rows, index) => {
+    if (rows === null) {
+      return;
     }
-    const weight = weights[row.popularity_type] ?? 0;
-    if (weight <= 0) {
-      continue;
+    for (const id of chunks[index]) {
+      coveredIds.add(id);
     }
-    scores.set(row.game_id, (scores.get(row.game_id) ?? 0) + weight * row.value);
-  }
-  return scores;
+    accumulatePopScoreRows(scores, rows, mode);
+  });
+  return { scores, coveredIds };
 };

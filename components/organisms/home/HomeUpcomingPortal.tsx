@@ -31,7 +31,22 @@ const withCoverArt = (games: RawgGameResult[]): RawgGameResult[] =>
       (game.short_screenshots?.length ?? 0) > 0,
   );
 
-const fetchUpcomingPool = async (): Promise<RawgGameResult[]> => {
+const byReleaseDate = (a: RawgGameResult, b: RawgGameResult): number =>
+  (a.released ?? "9999-12-31").localeCompare(b.released ?? "9999-12-31");
+
+const rankUpcoming = (pool: RawgGameResult[]): Promise<RawgGameResult[]> =>
+  /** Most anticipated first (want-to-play + hypes). */
+  rankCatalogGames(pool, {
+    mode: "upcoming",
+    minScore: UPCOMING_MIN_SCORE,
+    minResults: UPCOMING_CARD_COUNT,
+  });
+
+/**
+ * Near-term releases (90 days) always take priority. The broader 2-year pool only
+ * fills slots the primary pool cannot, so far-future games never displace them.
+ */
+const pickUpcoming = async (): Promise<RawgGameResult[]> => {
   const exclusions = catalogListingExclusions();
 
   const primary = await fetchRawgGames({
@@ -41,9 +56,12 @@ const fetchUpcomingPool = async (): Promise<RawgGameResult[]> => {
     ...exclusions,
   });
 
-  let pool = withCoverArt(primary?.results ?? []);
-  if (pool.length >= UPCOMING_CARD_COUNT) {
-    return pool;
+  const picked = (await rankUpcoming(withCoverArt(primary?.results ?? []))).slice(
+    0,
+    UPCOMING_CARD_COUNT,
+  );
+  if (picked.length >= UPCOMING_CARD_COUNT) {
+    return picked;
   }
 
   /** Broader upcoming list if the 90-day window is sparse. */
@@ -60,34 +78,24 @@ const fetchUpcomingPool = async (): Promise<RawgGameResult[]> => {
     ...exclusions,
   });
 
-  const byId = new Map<number, RawgGameResult>();
-  for (const game of [...pool, ...withCoverArt(fallback?.results ?? [])]) {
-    byId.set(game.id, game);
-  }
+  const pickedIds = new Set(picked.map((game) => game.id));
+  const extra = (
+    await rankUpcoming(
+      withCoverArt(fallback?.results ?? []).filter(
+        (game) => !pickedIds.has(game.id),
+      ),
+    )
+  ).slice(0, UPCOMING_CARD_COUNT - picked.length);
 
-  return [...byId.values()].toSorted((a, b) => {
-    const aDate = a.released ?? "9999-12-31";
-    const bDate = b.released ?? "9999-12-31";
-    return aDate.localeCompare(bDate);
-  });
+  return [...picked, ...extra];
 };
 
 export const HomeUpcomingPortal = async ({
   locale,
   messages,
 }: HomeUpcomingPortalProps) => {
-  const pool = await fetchUpcomingPool();
-  /** Most anticipated first (want-to-play + hypes), then shown by release date. */
-  const ranked = await rankCatalogGames(pool, {
-    mode: "upcoming",
-    minScore: UPCOMING_MIN_SCORE,
-    minResults: UPCOMING_CARD_COUNT,
-  });
-  const results = ranked
-    .slice(0, UPCOMING_CARD_COUNT)
-    .toSorted((a, b) =>
-      (a.released ?? "9999-12-31").localeCompare(b.released ?? "9999-12-31"),
-    );
+  /** Shown by release date. */
+  const results = (await pickUpcoming()).toSorted(byReleaseDate);
   const fallbackCover = HOME_MEDIA.trending[0];
   const copy = messages.home.upcoming;
 
