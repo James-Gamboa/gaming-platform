@@ -2,7 +2,8 @@ name: Telegram free game alerts
 
 on:
   schedule:
-    - cron: "0 */3 * * *"
+    # Off the hour: GitHub delays or drops scheduled runs at busy times.
+    - cron: "17 */3 * * *"
   workflow_dispatch:
 
 permissions:
